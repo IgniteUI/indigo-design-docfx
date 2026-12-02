@@ -1,0 +1,53 @@
+---
+title: Dialog - デザイン システム コンポーネント
+description: Dialog コンポーネントは、メッセージや警告をモーダル形式でユーザーに表示します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/dialog_demo@2x.png';
+import img2 from '@images/dialog_alert@2x.png';
+import img3 from '@images/dialog_standard@2x.png';
+import img4 from '@images/dialog_custom@2x.png';
+import img5 from '@images/dialog_styling@2x.png';
+import img6 from '@images/dialog_do1@2x.png';
+import img7 from '@images/dialog_dont1@2x.png';
+
+# Dialog (ダイアログ)
+
+Dialog コンポーネントは、メッセージや警告をユーザーに表示、あるいはログインなど直ちに操作が必要なフォームを表示します。Dialog をモーダルに表示してユーザーが完了または閉じるまで次に進めないようにします。Dialog は、[Ignite UI for Angular Dialog Window コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/dialog.html)と視覚的に同じものです。
+
+## Dialog のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## タイプ
+
+Dialog 確認ボタンのみの警告を表示します。キャンセルや確認のメッセージ、あるいは直ちに対応が必要なユーザー ログインなどのコンテナーとして使用します。Button 領域はテンプレート化可能で、ボタンなどを調整できます。Figma では、2 つのアクション ボタンのいずれかを非表示にするには、レイヤー パネルからそれを行う必要があり、自動レイアウトによって領域が自動的に調整されます。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Dialog には、タイトルとメッセージのさまざまなオプション、[Button](/components/button) コンポーネントが提供するすべてのスタイリング オプションを備えた下部のボタン、および背景とエレベーションによるスタイリングの柔軟性があります。
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+カスタム Dialog をデザインする場合、本体セクションに操作のためのボタンは配置せずに既存ダイアログ ボタンを使用します。
+
+| 良い例                            | 悪い例                           |
+| ----------------------------- | ------------------------------- |
+| <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Button](/components/button)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

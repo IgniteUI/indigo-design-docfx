@@ -1,0 +1,113 @@
+---
+title: Select - デザイン システム コンポーネント
+description: Select コンポーネントは、ドロップダウンに配置された項目のリストからの単一選択できます。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キットデザイン システム, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/select_demo@2x.png';
+import img2 from '@images/select_border@2x.png';
+import img3 from '@images/select_box@2x.png';
+import img4 from '@images/select_sizeborder@2x.png';
+import img5 from '@images/select_sizebox@2x.png';
+import img6 from '@images/select_interaction@2x.png';
+import img7 from '@images/select_states@2x.png';
+import img8 from '@images/select_validation@2x.png';
+import img9 from '@images/select_prefix@2x.png';
+import img10 from '@images/select_suffix@2x.png';
+import img11 from '@images/select_prefixandsuffix@2x.png';
+import img12 from '@images/select_styling@2x.png';
+import img13 from '@images/select_do1@2x.png';
+import img14 from '@images/select_dont1@2x.png';
+import img15 from '@images/select_do2@2x.png';
+import img16 from '@images/select_dont2@2x.png';
+
+# Select (選択)
+
+Select コンポーネントを使用して、ユーザーがドロップダウンに配置された項目のスクロール可能なリストから 1 つのオプションを選択できるようにします。Select は、ユーザーがデータを送信するための入力の一種です。シナリオで複数の項目を選択する必要がある場合は、代わりに [Combo](/components/combo) を使用する必要があります。Select は、[Ignite UI for Angular Select コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/select.html)と視覚的に同じものです。
+
+## Select のデモ
+
+Select は、現在の選択を含む入力と、項目を選択できるように表示されるドロップダウンを組み合わせて作成されます。
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Input タイプ
+
+[Input](/components/input) コンポーネントのように Select は border タイプ (単色背景でよりはっきりと表示)、より読みやすくするために鮮明な画像の上に配置する際に最適な box タイプから選択が可能です。
+
+| Border | Box |
+| ------- | ------- |
+| <Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" /> | <Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" /> |
+
+## サイズ
+
+Select コンポーネントには、次の 3 つのサイズがあります。
+
+- Large 
+- Medium 
+- Small
+
+Dropdown は選択されたサイズ バリアントに合わせて自動的に寸法が調整されます。
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## インタラクション状態
+
+Figma では、プロパティ パネルを使用して、border と box タイプの Select Input の両方を Disabled (無効) 状態に設定できます。
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## 状態
+
+Select コンポーネントは Enabled バリアントに対して 5 つの状態 (**Idle**、**Idle & Hover**、**Filled**、**Filled & Hover**、**Focused**) と、3 つのバリデーション状態 (**Success**、**Warn**、**Error**) をサポートします。プロパティ パネルから Select の状態変更や Dropdown の表示切り替えが容易に行え、ネストされた Dropdown コンポーネントではコンテンツのさらに細かな調整が可能です。柔軟性が向上したことにより、Hi-Fi プロトタイプへシームレスにフローする動的なインタラクション デザインの作成が可能です。
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> 
+
+経験豊富なデザイナーは、ユーザー入力を制限して無効な状態を防止するために、検証スタイルを使用します。Select の検証スタイルには統一感のある標準 [Input](/components/input) があり、success (成功)、warning (警告)、error (エラー) を表示する洗練されたデザインを提供します。
+
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> 
+
+Figma では、プロパティ パネルの `State` プロパティを使用して、すべての状態を切り替えることができます。
+
+## Layout (レイアウト)
+
+Select では、テキストとアイコンの組み合わせによるプレフィックスとサフィックスが豊富にサポートされています。Figma では、Prefix または Suffix を削除するには、プロパティ パネルでオンまたはオフに切り替えます。
+
+| Prefix | Suffix | Prefix and Suffix |
+| ------- | ------- | ------- |
+| <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> |  <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> |
+
+## Dropdown (ドロップダウン)
+
+Select は、利用可能なオプションを表示するために、その構造内で Dropdown コンポーネントを利用します。利用可能な構成の詳細については、[Dropdown](/components/dropdown) ページをご覧ください。
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Select は入力とドロップダウン項目でスタイルの組み合わせに柔軟性があります。テキストと入力に対してさまざまなスタイルと色を試すことができます。ドロップダウン項目の場合、背景とテキストの色を変更できます。
+
+<Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+Select を使用する際に入力とドロップダウンは同じ幅で左右の境界線が一致する必要があります。Select がフォーカスされている場合、ユーザーには現在の選択内容が常に通知される必要があるため、ドロップダウンは入力の上または下に表示されますが、入力の上には決して表示されません。リストから項目を選択すると、ドロップダウンが非表示になります。一方、ドロップダウンは、Select 入力と同じ面にある他のコンテンツの上に配置する必要があります。Select は、展開パネルのようにコンテンツをプッシュしません。
+
+| 良い例                                                                           | 悪い例                                                                            |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" /> | <Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> | <Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Combo](/components/combo)
+- [Dropdown](/components/dropdown)
+- [Input](/components/input)
+- [Form パターン](/patterns/form)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

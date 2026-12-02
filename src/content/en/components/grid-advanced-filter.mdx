@@ -1,0 +1,46 @@
+---
+title: Grid Advanced Filter - Grid Feature
+description: The Grid Advanced Filter allows the definition of advanced filtering criteria spanning over multiple Grid columns.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/grid_advanced_filter_demo@2x.png';
+import img2 from '@images/grid_advanced_filter@2x.png';
+import img3 from '@images/grid_advanced_filter_expression@2x.png';
+
+# Grid Advanced Filter
+
+Use the Grid Advanced Filter to specify advanced filtering criteria spanning over multiple Grid columns via a dedicated dialog shown over the Grid. The Grid Advanced Filter is visually identical to [Ignite UI for Angular Grid Advanced Filtering Feature](https://www.infragistics.com/products/ignite-ui-angular/angular/components/grid/advanced-filtering)
+
+## Grid Advanced Filter Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Advanced Filter Feature
+
+The Grid `Advanced Filtering` component under `Grid Features` has one size and represents an overlay shown over the Grid.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Filter Expression State
+
+The Advanced Filter feature comes with an **Empty Filter** Expression by default that can be changed to **Applied Filter** if necessary. In Figma, to change the default empty state you need to find the `Filter Expression State` component in the layers panel and switch the `Type` property of the component from `Empty Filter` to `Applied Filter`. Once this is set up, you may customize it further by specifying desired filtering criteria.
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Toolbar
+
+The Grid Advanced Filter is achieved by adding a Toolbar with an Advanced Filter action that enables the feature for the whole grid.
+
+## Additional Resources
+
+Related topics:
+
+- [Grid](/components/grid)
+- [Grid Row Filter](/components/grid-row-filter)
+- [Grid Excel Style Filter](/components/grid-excel-style-filter)
+- [Grid Toolbar](/components/grid-toolbar)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

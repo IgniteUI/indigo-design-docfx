@@ -1,0 +1,49 @@
+---
+title: Lists - デザイン システム パターン
+description: Lists パターンは、水平および垂直レイアウトで 1 つまたは複数のレベルの情報の一般的なコレクションを体系化するためにリストを使用するさまざまなシナリオを表します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma to HTML, Figma HTML, Figma UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット
+---
+
+import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
+import { Image } from 'astro:assets';
+import img1 from '@images/lists_people@2x.png';
+import img2 from '@images/lists_settings@2x.png';
+import img3 from '@images/list_search_cannotfind@2x.png';
+import img4 from '@images/list_with_avatars@2x.png';
+
+# Lists (リスト)
+
+Lists パターンは、人、ソーシャル メディア ストーリー、複数行リスト要素、設定、最近使用した項目、製品、項目のカテゴリなどの一般的なシナリオを表す水平または垂直レイアウトのデータの体系化されたコレクションのプリセットとして使用します。
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+
+## Empty State (空の状態)
+
+Empty State List パターンを使用して、利用可能な結果がない検索を示します。
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Group of Items (項目のグループ化)
+
+Group of Items List パターンを使用して、グループ化されたまたは体系化された項目を示します。
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+<DocsAside type="warning" title="警告">
+**Figma** では、Lists パターンのいずれかを挿入した後、提供されているよりも多くの項目が必要な場合は、コンポーネントを右クリックした後、`Detach instance` オプションからデタッチする必要があります。場合によっては、適用された自動レイアウトを再利用するために、ネストされたリストを再度デタッチする必要があります。その他の場合は、追加の項目の位置を手動で調整する必要があります。List 内にネストされている他のコンポーネントをデタッチしないことを強くお勧めします。
+</DocsAside>
+
+## その他のリソース
+
+関連トピック:
+
+- [Illustrations](/style/illustrations)
+- [Input](/components/input)
+- [List](/components/list)
+- [Avatar](/components/avatar)
+- [Navbar](/components/navbar)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

@@ -1,0 +1,51 @@
+---
+title: Grid 集計 - グリッド
+description: Grid 集計は、すべてのデータで算出した集計値を各 Grid 列に示します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/grid_summaries_demo@2x.png';
+import img2 from '@images/grid_cell_summary_available@2x.png';
+import img3 from '@images/grid_cell_summary_unavailable@2x.png';
+import img4 from '@images/grid_cell_summary_number@2x.png';
+import img5 from '@images/grid_cell_summary_text@2x.png';
+import img6 from '@images/grid_summaries_styling@2x.png';
+
+# Grid Summaries (グリッドの集計)
+
+Grid Summaries のコンポーネントは、各グリッド列のすべてのデータで算出された集計値を示すために使用します。グリッドの下にある特定のセル集計を挿入して表領域をグリッド構造と一致させますが、含まれる Label と Number は集計値の情報を含みます。Grid 集計は、[Ignite UI for Angular Grid 集計機能](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/grid/summaries.html)と視覚的に同じものです。
+
+## Grid Summaries のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## 状態
+
+Grid Summary Cell は、次のインタラクティブな状態をサポートします。**available** は Label および Number を示します。**unavailable** は、1 つの列に他の列より集計が少ない場合にギャップを埋めます。Figma で状態を切り替えるには、プロパティ パネル内にある専用の `Type` プロパティを使用する必要があります。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## タイプ
+
+Grid Summary Cell には一般的なタイプのプリセットが 2 タイプあり、数値の **Number** と文字列の **Text** に対応する必要があります。
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Grid Summary Cell は、さまざまなオプションを通じてラベル、数値テキスト色、セルの背景色を柔軟にスタイル設定できます。
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## その他のリソース
+
+関連トピック:
+
+- [Grid](/components/grid)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。
+

@@ -1,0 +1,50 @@
+---
+title: Hierarchical Grid - デザイン システム パターン
+description: Hierarchical Grid パターンは、内部にネストされた子グリッドを持つ親レベルのグリッドを表します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
+import { Image } from 'astro:assets';
+import img1 from '@images/hierarchical_grid@2x.png';
+
+# Hierarchical Grid (階層グリッド)
+
+ネストされた子を持つ複雑な Grid 階層とその機能を設計する場合は、開始ポイントとして Hierarchical Grid パターンを使用します。アクティブ セルと、親グリッドと子グリッド間の関係の視覚的表現を備えた、親グリッドとネストされた子グリッドを提供します。
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+すべてのグリッド機能のリスト:
+- [Grid ツールバー](/components/grid-toolbar)
+- [Grid エクスポート](/components/grid-export)
+- [Grid グループ化](/components/grid-grouping)
+- [Grid 列ピン固定](/components/grid-column-pinning)
+- [Grid 列非表示](/components/grid-column-hiding)
+- [Grid 列移動機能](/components/grid-column-moving)
+- [Grid 列サイズ変更](/components/grid-column-resizing)
+- [Grid ソート](/components/grid-sorting)
+- [Grid 行フィルター](/components/grid-row-filter)
+- [Grid Excel スタイル フィルタリング](/components/grid-excel-style-filter)
+- [Grid 高度なフィルタリング](/components/grid-advanced-filter)
+- [Grid 行選択](/components/grid-row-selection)
+- [Grid 編集](/components/grid-editing)
+- [Grid サイズ](/components/grid-sizes)
+- [Grid ページング](/components/grid-paging)
+- [Grid 集計](/components/grid-summaries)
+- [Grid スケルトン](/components/grid-skeleton)
+
+すべての Grid 機能は、各子および親 Grid に適用できます。
+
+
+<DocsAside type="warning" title="警告">
+Figma では、Assets パネルから Hierarchical Grid パターンを挿入した後、提供されているセルの数を変更する必要がある場合のみ、コンポーネントを右クリックして `Detach instance` を選択し、データのすべてのディメンションを表示して、必要な数だけ表示可能なレコードを挿入できます。より多くの階層を表示する必要がある場合は、追加のグリッドを、それらが属する親グリッドの本体内にネストすることもできます。ただし、各コンポーネントおよび機能をデタッチしないでください。
+</DocsAside>
+
+## その他のリソース
+
+関連トピック:
+
+- [Grid](/components/grid)
+- [Hierarchical Grid](/components/hierarchical-grid)
+
+コミュニティに参加して新しいアイデアをご提案ください。

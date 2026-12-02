@@ -1,0 +1,105 @@
+---
+title: Progress - Design System Component
+description: The Progress Component is used to provide a visual indication regarding the status, progress or completion of a task.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Figma to Angular, Export code from Figma, Figma to HTML, Figma HTML, Figma UI kits, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/progress_demo@2x.png';
+import img2 from '@images/progress_circular_determinate@2x.png';
+import img3 from '@images/progress_linear_determinate@2x.png';
+import img4 from '@images/progress_circular_indeterminate@2x.png';
+import img5 from '@images/progress_linear_indeterminate@2x.png';
+import img6 from '@images/progress_default@2x.png';
+import img7 from '@images/progress_info@2x.png';
+import img8 from '@images/progress_success@2x.png';
+import img9 from '@images/progress_warn@2x.png';
+import img10 from '@images/progress_danger@2x.png';
+import img11 from '@images/progress_circular-progress-amount@2x.png';
+import img12 from '@images/progress_linear-progress-amount@2x.png';
+import img13 from '@images/progress_linearstripes@2x.png';
+import img14 from '@images/progress_striped@2x.png';
+import img15 from '@images/progress_clear@2x.png';
+import img16 from '@images/progress_twocolor@2x.png';
+import img17 from '@images/progress_do1@2x.png';
+import img18 from '@images/progress_dont1@2x.png';
+import img19 from '@images/progress_do2@2x.png';
+import img20 from '@images/progress_dont2@2x.png';
+import img21 from '@images/progress_do3@2x.png';
+import img22 from '@images/progress_dont3@2x.png';
+
+# Progress
+
+Use the Progress component to establish clarity and expectancy about the progression and completion of a task that takes longer to finish. It also works very well for scenarios where the exact time of completion is not known and when there is a larger workflow, dependent on the completion of a set of smaller tasks, such as order fulfillment or file upload/download. The Progress component is visually identical to the [Ignite UI for Angular Linear Progress Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/linear_progress) & [Ignite UI for Angular Circular Progress Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/circular_progress)
+
+## Progress Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Shape and Type
+
+Progress indicators inform users about the status of ongoing processes, such as loading an app, submitting a form, or saving updates. The Progress supports two layout shapes to fit the variety of use cases and layout requirements: a **Circular Bar** and a **Linear Bar**. Each of these layouts comes with an additional selection of the type of progression: **Determinate** and **Indeterminate**.
+
+- **Determinate** indicators show the progress of a task or process that has a known duration or expected completion time.
+- **Indeterminate** indicators show that a process is underway but the exact amount of time or progress is unknown.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## State
+
+The Progress can be used in one of the following preset color combinations:
+
+- **Default**: utilizing the base primary color by default
+- **Info**: utilizing the `info` theme color to show the progress
+- **Success**: utilizing the `success` theme color to show the progress
+- **Warn**: utilizing the `warn` theme color to show the progress
+- **Danger**: utilizing the `error` theme color to show the progress
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+
+## Progress Amount
+
+When using a Determinate type of Progress, you can select the Progress Amount from six percentage options. In Figma you can do this from the `Value` property in the right sidebar.
+
+<Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />
+<Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />
+
+## Stripes
+
+When using a Linear Bar layout shape for the Progress component, it will come with an additional option for Stripes over the Fill area. To remove the Stripes, simply use the `Striped` boolean property in Figma.
+
+<Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Progress component offers a high degree of styling flexibility, with various options for customizing the text color, weight, and position. Additionally, the colors of the Progress, Base, Stripes, Fill, and Track can be adjusted as needed, allowing for seamless integration into any design scheme.
+
+<Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" />
+<Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" />
+<Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+In a Circular Bar, always use the actual value for the text label and, when adding more elaborate text in a Linear Bar, provide your best estimate for the state of completion of the task in time/files left, rather than displaying a generic string to the user. However, you may use the Indeterminate variants for both bars to display a Progress without certain and clear completion time.
+
+| Do                                                                                 | Don't                                                                                  |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| <Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" /> | <Image src={img18} densities={[1, 2]} width={Math.round(img18.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img19} densities={[1, 2]} width={Math.round(img19.width / 2)} alt="" class="responsive-img" /> | <Image src={img20} densities={[1, 2]} width={Math.round(img20.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img21} densities={[1, 2]} width={Math.round(img21.width / 2)} alt="" class="responsive-img" /> | <Image src={img22} densities={[1, 2]} width={Math.round(img22.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topic:
+
+- [AV Player Pattern](/patterns/av)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

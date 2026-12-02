@@ -1,0 +1,88 @@
+---
+title: Button Group - デザイン システム コンポーネント
+description: Button Group コンポーネントは、同じコンセプトに属しているシンプルな操作を表すために使用します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/button-group_demo@2x.png';
+import img2 from '@images/button-group_horizontal@2x.png';
+import img3 from '@images/button-group_vertical@2x.png';
+import img4 from '@images/button-group_amount@2x.png';
+import img5 from '@images/button-group_interaction@2x.png';
+import img6 from '@images/button-group_states@2x.png';
+import img7 from '@images/button-group_text@2x.png';
+import img8 from '@images/button-group_icon@2x.png';
+import img9 from '@images/button-group_styling@2x.png';
+import img10 from '@images/button-group_do1@2x.png';
+import img11 from '@images/button-group_dont1@2x.png';
+import img12 from '@images/button-group_do2@2x.png';
+import img13 from '@images/button-group_dont2@2x.png';
+import img14 from '@images/button-group_do3@2x.png';
+import img15 from '@images/button-group_dont3@2x.png';
+
+# Button Group (ボタン グループ)
+
+Button Group コンポーネントを使用して、いくつかの関連機能のトリガーを 1 つのインターフェイス要素に結合します。Button Group は、[Ignite UI for Angular Button Group コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/button-group.html)と視覚的に同じものです。
+
+## Button Group のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## レイアウト
+
+Button Group は、2 方向レイアウトをサポートし、左から右の水平方向、上から下の垂直に配置できます。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## ボタン数
+
+Figma では、ボタン グループは自動レイアウトを使用しているため、必要なボタンの正確な数を選択し、レイヤー パネルでネストされた余分なボタンを非表示にすると、それに応じて調整されます。
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## インタラクション状態
+
+Button Group コンポーネント内の各ボタンは Enabled と Disabled の両方のバリアントをサポートしており、さらに Selected かどうかを切り替えることができます。Figma ではプロパティ パネルのブール操作を使用して、Enabled と Disabled、Selected と Not Selected を切り替えることができます。
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## 状態
+
+Figma では、Button Group コンポーネント内の Enabled ボタンは Idle (アイドル)、Hover (ホバー)、Focused (フォーカス済み) の状態をサポートしており、State プロパティを変更することで切り替えることができます。
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## Button Group レイアウト テンプレート
+
+ボタン グループの各ボタンは、柔軟なアイコンとラベル テンプレートをサポートします。Figma では、Text & Icon Content タイプを選択し、Left Icon と Right Icon のブール値プロパティを使用することでアイコンの表示と非表示を切り替えられます。Icon Button を使用する場合は Content プロパティを Icon に設定します。
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Button Group は、さまざまなオプションを通じて境界線と背景色、各ボタンのアウトライン、背景、テキスト、アイコンの色を柔軟にスタイル設定できます。
+
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+Button のスタイルは統一させます。同じ Button グループ内でテキスト Button とアイコン Button を組合さないようにします。Button Group のサイズはコンテンツに基づいて変更することにより、Button に空スペースが多く残らないようにします。Button Group は、シンプルで関連のある操作のみの表示に使用します。簡単なナビゲーションにも適していないため、[Tabs](/components/tabs) の使用をお勧めします。 
+
+| 良い例                                  | 悪い例                                 |
+| ----------------------------------- | ------------------------------------- |
+| <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> | <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" /> | <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" /> | <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Button](/components/button)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。
+

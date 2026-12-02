@@ -1,0 +1,548 @@
+[
+  {
+    "name": "概要",
+    "header": true
+  },
+  {
+    "name": "はじめに",
+    "href": "getting-started.mdx"
+  },
+  {
+    "name": "クイック ヒント",
+    "href": "quick-tips.mdx",
+    "new": true
+  },
+  {
+    "name": "デザイン システムの使用",
+    "header": true
+  },
+  {
+    "name": "Figma でフレームを作成",
+    "href": "creating-a-frame-in-figma.mdx",
+    "new": true
+  },
+  {
+    "name": "Indigo.Design Figma プラグイン",
+    "href": "plugins/figma-plugin.mdx"
+  },
+  {
+    "name": "スタイル設定",
+    "href": "style/styling-overview.mdx",
+    "updated": true,
+    "items": [
+      {
+        "name": "Colors",
+        "href": "style/colors.mdx"
+      },
+      {
+        "name": "Elevation",
+        "href": "style/elevation.mdx"
+      },
+      {
+        "name": "Material Icons",
+        "href": "style/material-icons.mdx"
+      },
+      {
+        "name": "Typography",
+        "href": "style/typography.mdx"
+      },
+      {
+        "name": "Illustrations",
+        "href": "style/illustrations.mdx"
+      }
+    ]
+  },
+  {
+    "name": "コンポーネント",
+    "href": "components/components-overview.mdx",
+    "items": [
+      {
+        "name": "Accordion",
+        "href": "components/accordion.mdx",
+        "new": true
+      },
+      {
+        "name": "Avatar",
+        "href": "components/avatar.mdx"
+      },
+      {
+        "name": "Badge",
+        "href": "components/badge.mdx"
+      },
+      {
+        "name": "Banner",
+        "href": "components/banner.mdx"
+      },
+      {
+        "name": "Bottom Navigation",
+        "href": "components/bottom-nav.mdx"
+      },
+      {
+        "name": "Button",
+        "href": "components/button.mdx"
+      },
+      {
+        "name": "Button Group",
+        "href": "components/button-group.mdx"
+      },
+      {
+        "name": "Calendar",
+        "href": "components/calendar.mdx"
+      },
+      {
+        "name": "Card",
+        "href": "components/card.mdx",
+        "items": [
+          {
+            "name": "Skeleton Card",
+            "href": "components/card-skeleton.mdx"
+          }
+        ]
+      },
+      {
+        "name": "Carousel",
+        "href": "components/carousel.mdx"
+      },
+      {
+        "name": "チャート",
+        "items": [
+          {
+            "name": "Column Chart",
+            "href": "components/column-chart.mdx"
+          },
+          {
+            "name": "Line Chart",
+            "href": "components/line-chart.mdx"
+          },
+          {
+            "name": "Spline Chart",
+            "href": "components/spline-chart.mdx"
+          },
+          {
+            "name": "Step Chart",
+            "href": "components/step-chart.mdx"
+          },
+          {
+            "name": "Pie Chart",
+            "href": "components/pie-chart.mdx"
+          },
+          {
+            "name": "Skeleton Charts",
+            "href": "components/skeleton-charts.mdx"
+          }
+        ]
+      },
+      {
+        "name": "Checkbox",
+        "href": "components/checkbox.mdx"
+      },
+      {
+        "name": "Chip と Chips Area",
+        "href": "components/chips.mdx"
+      },
+      {
+        "name": "Combo",
+        "href": "components/combo.mdx",
+        "items": [
+          {
+            "name": "Simple Combo",
+            "href": "components/simple-combo.mdx",
+            "new": true
+          }
+        ]
+      },
+      {
+        "name": "Date Picker",
+        "href": "components/date-picker.mdx"
+      },
+      {
+        "name": "Dialog",
+        "href": "components/dialog.mdx"
+      },
+      {
+        "name": "Divider",
+        "href": "components/divider.mdx"
+      },
+      {
+        "name": "Dropdown",
+        "href": "components/dropdown.mdx"
+      },
+      {
+        "name": "Expansion Panel",
+        "href": "components/expansion-panel.mdx"
+      },
+      {
+        "name": "ゲージ",
+        "items": [
+          {
+            "name": "Bullet Graph",
+            "href": "components/bullet-graph.mdx"
+          },
+          {
+            "name": "Linear Gauge",
+            "href": "components/linear-gauge.mdx"
+          },
+          {
+            "name": "Radial Gauge",
+            "href": "components/radial-gauge.mdx"
+          }
+        ]
+      },
+      {
+        "name": "Grid",
+        "href": "components/grid.mdx",
+        "items": [
+          {
+            "name": "ツールバー",
+            "href": "components/grid-toolbar.mdx"
+          },
+          {
+            "name": "エクスポート",
+            "href": "components/grid-export.mdx"
+          },
+          {
+            "name": "グループ化",
+            "href": "components/grid-grouping.mdx"
+          },
+          {
+            "name": "列ピン固定",
+            "href": "components/grid-column-pinning.mdx"
+          },
+          {
+            "name": "列非表示",
+            "href": "components/grid-column-hiding.mdx"
+          },
+          {
+            "name": "列移動",
+            "href": "components/grid-column-moving.mdx"
+          },
+          {
+            "name": "列サイズ変更",
+            "href": "components/grid-column-resizing.mdx"
+          },
+          {
+            "name": "ソート",
+            "href": "components/grid-sorting.mdx"
+          },
+          {
+            "name": "行フィルター",
+            "href": "components/grid-row-filter.mdx"
+          },
+          {
+            "name": "Excel スタイル フィルター",
+            "href": "components/grid-excel-style-filter.mdx"
+          },
+          {
+            "name": "Grid 高度なフィルター",
+            "href": "components/grid-advanced-filter.mdx"
+          },
+          {
+            "name": "行選択",
+            "href": "components/grid-row-selection.mdx"
+          },
+          {
+            "name": "編集",
+            "href": "components/grid-editing.mdx"
+          },
+          {
+            "name": "サイズ",
+            "href": "components/grid-sizes.mdx"
+          },
+          {
+            "name": "ページング",
+            "href": "components/grid-paging.mdx"
+          },
+          {
+            "name": "集計",
+            "href": "components/grid-summaries.mdx"
+          },
+          {
+            "name": "Skeleton Grid",
+            "href": "components/grid-skeleton.mdx"
+          }
+        ]
+      },
+      {
+        "name": "Hyperlink",
+        "href": "components/hyperlink.mdx"
+      },
+      {
+        "name": "Hierarchical Grid",
+        "href": "components/hierarchical-grid.mdx",
+        "items": [
+          {
+            "name": "Skeleton Hierarchical Grid",
+            "href": "components/hierarchical-grid-skeleton.mdx"
+          }
+        ]
+      },
+      {
+        "name": "Icon",
+        "href": "components/icon.mdx"
+      },
+      {
+        "name": "Input",
+        "href": "components/input.mdx"
+      },
+      {
+        "name": "List",
+        "href": "components/list.mdx",
+        "items": [
+          {
+            "name": "List Item",
+            "href": "components/list-item.mdx"
+          },
+          {
+            "name": "Skeleton List",
+            "href": "components/list-skeleton.mdx"
+          }
+        ]
+      },
+      {
+        "name": "Navbar",
+        "href": "components/navbar.mdx"
+      },
+      {
+        "name": "Navigation Drawer",
+        "href": "components/nav-drawer.mdx"
+      },
+      {
+        "name": "Progress",
+        "href": "components/progress.mdx"
+      },
+      {
+        "name": "Radio Group",
+        "href": "components/radio-group.mdx"
+      },
+      {
+        "name": "Rating",
+        "href": "components/rating.mdx",
+        "new": true
+      },
+      {
+        "name": "Select",
+        "href": "components/select.mdx"
+      },
+      {
+        "name": "Slider",
+        "href": "components/slider.mdx"
+      },
+      {
+        "name": "Snackbar",
+        "href": "components/snackbar.mdx"
+      },
+      {
+        "name": "Splitter",
+        "href": "components/splitter.mdx"
+      },
+      {
+        "name": "Stepper",
+        "href": "components/stepper.mdx",
+        "new": true
+      },
+      {
+        "name": "Switch",
+        "href": "components/switch.mdx"
+      },
+      {
+        "name": "Tabs",
+        "href": "components/tabs.mdx"
+      },
+      {
+        "name": "Text Area",
+        "href": "components/textarea.mdx"
+      },
+      {
+        "name": "Time Picker",
+        "href": "components/time-picker.mdx"
+      },
+      {
+        "name": "Toast",
+        "href": "components/toast.mdx"
+      },
+      {
+        "name": "Tooltip",
+        "href": "components/tooltip.mdx"
+      },
+      {
+        "name": "Tree",
+        "href": "components/tree.mdx",
+        "new": true
+      },
+      {
+        "name": "Tree Grid",
+        "href": "components/tree-grid.mdx",
+        "items": [
+          {
+            "name": "Skeleton Tree Grid",
+            "href": "components/tree-grid-skeleton.mdx"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "パターン",
+    "href": "patterns/patterns-overview.mdx",
+    "updated": true,
+    "items": [
+      {
+        "name": "Audio / Video",
+        "href": "patterns/av.mdx"
+      },
+      {
+        "name": "Avatar + Badge",
+        "href": "patterns/avatar-badge.mdx"
+      },
+      {
+        "name": "Bar",
+        "href": "patterns/bar.mdx"
+      },
+      {
+        "name": "Chat",
+        "href": "patterns/chat.mdx"
+      },
+      {
+        "name": "Checkbox Group",
+        "href": "patterns/checkbox-group.mdx"
+      },
+      {
+        "name": "Data Visualizations",
+        "href": "patterns/data-visualizations.mdx"
+      },
+      {
+        "name": "Details",
+        "href": "patterns/details.mdx"
+      },
+      {
+        "name": "Dialogs",
+        "href": "patterns/dialogs.mdx"
+      },
+      {
+        "name": "Empty States",
+        "href": "patterns/empty-states.mdx"
+      },
+      {
+        "name": "File Upload",
+        "href": "patterns/file-upload.mdx"
+      },
+      {
+        "name": "Footers",
+        "href": "patterns/footer.mdx"
+      },
+      {
+        "name": "Forms",
+        "href": "patterns/form.mdx"
+      },
+      {
+        "name": "Grid",
+        "href": "patterns/grid.mdx"
+      },
+      {
+        "name": "Hierarchical Grid",
+        "href": "patterns/hierarchical-grid.mdx"
+      },
+      {
+        "name": "Image Manipulation",
+        "href": "patterns/image-manipulation.mdx"
+      },
+      {
+        "name": "Lists",
+        "href": "patterns/lists.mdx"
+      },
+      {
+        "name": "Menu",
+        "href": "patterns/menu.mdx"
+      },
+      {
+        "name": "Onboarding",
+        "href": "patterns/onboarding.mdx"
+      },
+      {
+        "name": "Pricing Table",
+        "href": "patterns/pricing-table.mdx"
+      },
+      {
+        "name": "Scheduler",
+        "href": "patterns/scheduler.mdx"
+      },
+      {
+        "name": "Social Feed",
+        "href": "patterns/social-feed.mdx"
+      },
+      {
+        "name": "Tiles",
+        "href": "patterns/tiles.mdx"
+      },
+      {
+        "name": "Tree Grid",
+        "href": "patterns/tree-grid.mdx"
+      },
+      {
+        "name": "User Profile",
+        "href": "patterns/user-profile.mdx"
+      }
+    ]
+  },
+  {
+    "name": "レイアウトのベスト プラクティス",
+    "href": "best-layout-practices.mdx",
+    "items": [
+      {
+        "name": "Figma のレスポンシブ レイアウト",
+        "href": "best-layout-practices-figma.mdx"
+      }
+    ]
+  },
+  {
+    "name": "ライブラリを入れ替える方法",
+    "href": "how-to-swap-libraries.mdx",
+    "new": true
+  },
+  {
+    "name": "プロトタイプとユーザビリティ テスト",
+    "header": true
+  },
+  {
+    "name": "はじめてのプロトタイプ作成",
+    "href": "prototyping/creating-a-prototype.mdx"
+  },
+  {
+    "name": "インタラクション オプション",
+    "href": "prototyping/interaction-options.mdx"
+  },
+  {
+    "name": "プロトタイプにコメントを追加",
+    "href": "prototyping/commenting.mdx"
+  },
+  {
+    "name": "ワークスペースでのコラボレーション",
+    "href": "prototyping/workspaces.mdx"
+  },
+  {
+    "name": "ユーザー テストの設定",
+    "href": "prototyping/set-up-a-user-test.mdx"
+  },
+  {
+    "name": "ユーザー テスト結果をレビュー",
+    "href": "prototyping/review-user-testing-results.mdx"
+  },
+  {
+    "name": "コード生成",
+    "header": true
+  },
+  {
+    "name": "レイアウトの生成",
+    "href": "codegen/layout-codegen.mdx",
+    "updated": true
+  },
+  {
+    "name": "その他のリソース",
+    "header": true
+  },
+  {
+    "name": "既知の問題",
+    "href": "known-issues.mdx",
+    "updated": true
+  }
+]

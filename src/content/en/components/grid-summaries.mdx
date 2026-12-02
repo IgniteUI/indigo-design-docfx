@@ -1,0 +1,51 @@
+---
+title: Grid Summaries - Grid Feature
+description: The Grid Summaries allow showing aggregated values calculated over all the data in the respective Grid column.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/grid_summaries_demo@2x.png';
+import img2 from '@images/grid_cell_summary_available@2x.png';
+import img3 from '@images/grid_cell_summary_unavailable@2x.png';
+import img4 from '@images/grid_cell_summary_number@2x.png';
+import img5 from '@images/grid_cell_summary_text@2x.png';
+import img6 from '@images/grid_summaries_styling@2x.png';
+
+# Grid Summaries
+
+Use the Grid Summaries Component to show aggregated values calculated over all the data in the respective Grid column. This is achievable through the insertion of special cells called Summary at the bottom of the Grid to shape up a tabular area matching the Grid structure but containing a Label and Number containing information about the aggregated value. The Grid Summaries is visually identical to the [Ignite UI for Angular Grid Summary Feature](https://www.infragistics.com/products/ignite-ui-angular/angular/components/grid/summaries)
+
+## Grid Summaries Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## State
+
+The Grid Summary Cell supports the following interactive states: **available** which shows a summary Label and Number and **unavailable** which is used to fill the gaps when one column has fewer Summaries than another. In Figma to switch the state you need to use the dedicated `Type` property, located inside the properties panel. 
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Type
+
+The Grid Summary Cell provides presets for the two generic types of data aggregates that it needs to accommodate: **Number** for numeric values and **Text** for strings.
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Grid Summary Cell comes with basic styling flexibility through the various options for its label and number text colors, as well as the cell background color.
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## Additional Resources
+
+Related topic:
+
+- [Grid](/components/grid)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.
+

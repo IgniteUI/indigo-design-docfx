@@ -1,0 +1,160 @@
+---
+title: Combo - Design System Component
+description: The Combo Component allows selection of multiple items from a collection.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Figma to Angular, Export code from Figma, Figma to HTML, Figma UI kits, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma HTML
+---
+
+import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
+import { Image } from 'astro:assets';
+import img1 from '@images/combo_demo@2x.png';
+import img2 from '@images/combo_border@2x.png';
+import img3 from '@images/combo_box@2x.png';
+import img4 from '@images/combo_with_prefix@2x.png';
+import img5 from '@images/combo_with_label@2x.png';
+import img6 from '@images/combo_with_hint@2x.png';
+import img7 from '@images/combo_box_with_prefix@2x.png';
+import img8 from '@images/combo_box_with_label@2x.png';
+import img9 from '@images/combo_box_with_hint@2x.png';
+import img10 from '@images/combo_border_sizes@2x.png';
+import img11 from '@images/combo_box_sizes@2x.png';
+import img12 from '@images/combo_interaction@2x.png';
+import img13 from '@images/combo_states@2x.png';
+import img14 from '@images/combo_success@2x.png';
+import img15 from '@images/combo_warning@2x.png';
+import img16 from '@images/combo_error@2x.png';
+import img17 from '@images/combo_box_success@2x.png';
+import img18 from '@images/combo_box_warning@2x.png';
+import img19 from '@images/combo_box_error@2x.png';
+import img20 from '@images/combo_dropdown_sizes@2x.png';
+import img21 from '@images/combo_dropdown_search_input_states@2x.png';
+import img22 from '@images/combo_header_sizes@2x.png';
+import img23 from '@images/combo_multiselect_item_sizes@2x.png';
+import img24 from '@images/combo_item_idle@2x.png';
+import img25 from '@images/combo_item_hover@2x.png';
+import img26 from '@images/combo_item_focused@2x.png';
+import img27 from '@images/combo_item_idle_disabled@2x.png';
+import img28 from '@images/combo_item_selected@2x.png';
+import img29 from '@images/combo_item_selected_hover@2x.png';
+import img30 from '@images/combo_item_selected_focused@2x.png';
+import img31 from '@images/combo_styling@2x.png';
+import img32 from '@images/combo_do1@2x.png';
+import img33 from '@images/combo_dont1@2x.png';
+import img34 from '@images/combo_do2@2x.png';
+import img35 from '@images/combo_dont2@2x.png';
+
+# Combo
+
+Use the Combo component to allow users to select an option from a predefined list of choices or enter their own value. When the user clicks on the arrow down icon, a Dropdown list of options is displayed, and the user can select one or more of the options, search for a value, or type their own value into the text box. The Combo is visually identical to the [ Ignite UI for Angular Combobox Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/combo)
+
+<DocsAside type="note">
+The Combo has two layout options: Combo with Multiple Select `(Combo)` and [Single Select Combo (Simple Combo) ](/components/simple-combo)
+</DocsAside>
+
+## Combo Demo
+
+The Combo has two pieces: an Input containing the current selection or a placeholder, and a Dropdown that is shown in order to select one or more items.
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Combo Input Type
+
+The Combo Input in Figma provides selection between border type for a more structured perception on solid color backgrounds, and a boxed type that is most appropriate when placed on top of a vivid image to improve readability.
+
+| Border | Box |
+| ------- | ------- |
+| <Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" /> | <Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" /> |
+
+The Combo Input has a Prefix container which can be switched **on** and **off** through the `Prefix Container` boolean property. Label and Hint could also be switched **on** or **off** through their boolean properties.
+
+| With Prefix | With Label | With Hint | 
+| ------- | ------- | ------- |
+| <Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" /> | <Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" /> | <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> | <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> |
+
+## Size
+
+The Combo is available in three sizes:
+- Large
+- Medium
+- Small
+
+The Dropdown automatically adjusts its dimensions to match the selected size variant.
+
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+<Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />
+
+## Interaction State
+
+In Figma, both border and box type Combos can be set to a Disabled state using the properties panel.
+
+<Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />
+
+## State
+
+The Combo component supports five states for the enabled variants: **Idle**, **Idle & Hover**, **Filled**, **Filled & Hover** and **Focused**, as well as three validation states: **Success**, **Warn**, and **Error**. From the properties panel, the user can easily change the Combo's state and toggle the Dropdown’s visibility, while within the nested Dropdown component, the user can further customize its content. These flexibility enhancements afford a more dynamic interaction design that can seamlessly flow into high-fidelity prototyping.
+
+<Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" />
+
+Every experienced designer uses constraints wisely to limit the user input and avoid invalid states, hence the availability of validation styles. Through the available validation styles, the Combo Input is consistent with the standard [Input](/components/input) and equipped for sophisticated designs that display success, warn, and error visuals.
+
+| Success | Warn | Error | 
+| ------- | ------- | ------- |
+| <Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" /> | <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> | <Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" /> | <Image src={img18} densities={[1, 2]} width={Math.round(img18.width / 2)} alt="" class="responsive-img" /> | <Image src={img19} densities={[1, 2]} width={Math.round(img19.width / 2)} alt="" class="responsive-img" /> |
+
+In Figma changing the states is achieved via the `State` property from the properties panel.
+
+## Dropdown Size
+
+The Dropdown used for the Combo comes with the appropriate sizing for Large, Medium and Small Combo similarly to the normal [Dropdown](/components/dropdown) component. The Combo Dropdown can be switched **on** and **off** from a boolean property which can visually affect the input, but this is an expected behaviour.
+
+<Image src={img20} densities={[1, 2]} width={Math.round(img20.width / 2)} alt="" class="responsive-img" />
+
+## Dropdown Search Input
+
+In Figma the Dropdown contains a Search Input that comes with a selection of states and options for layout akin to the standard [Input](/components/input).
+
+<Image src={img21} densities={[1, 2]} width={Math.round(img21.width / 2)} alt="" class="responsive-img" />
+
+## Dropdown Items
+
+The Dropdown used for the Combo supports two types of items: header and multi-select item. Both are available in Large, Medium and Small sizes. Through headers, it is possible to organize items in groups. In Figma, the Dropdown utilizes the auto layout option, which adjusts the layout, once one or more items get hidden from the layers panel.
+
+<Image src={img22} densities={[1, 2]} width={Math.round(img22.width / 2)} alt="" class="responsive-img" />
+<Image src={img23} densities={[1, 2]} width={Math.round(img23.width / 2)} alt="" class="responsive-img" />
+
+## Dropdown Item States
+
+The Dropdown items within the Combo support three different states: **Idle**, **Hover** and **Focused**. **Disabled** and **Selected** states can be switched on and off from boolean properties.
+
+|  | Idle | Hover | Focused | Disabled |
+|  | ---- | ----- | ------- | -------- |
+|  | <Image src={img24} densities={[1, 2]} width={Math.round(img24.width / 2)} alt="" class="responsive-img" /> | <Image src={img25} densities={[1, 2]} width={Math.round(img25.width / 2)} alt="" class="responsive-img" /> | <Image src={img26} densities={[1, 2]} width={Math.round(img26.width / 2)} alt="" class="responsive-img" /> | <Image src={img27} densities={[1, 2]} width={Math.round(img27.width / 2)} alt="" class="responsive-img" /> |
+| Selected | <Image src={img28} densities={[1, 2]} width={Math.round(img28.width / 2)} alt="" class="responsive-img" /> | <Image src={img29} densities={[1, 2]} width={Math.round(img29.width / 2)} alt="" class="responsive-img" /> | <Image src={img30} densities={[1, 2]} width={Math.round(img30.width / 2)} alt="" class="responsive-img" /> |  |
+
+## Styling
+
+The Combo comes with the combined styling flexibility of its input and dropdown pieces. There are options for the input text elements' color, border style and color. For the dropdown one may change the background color, or use the various options related to the items in the Combo Dropdown, such as the Search Input and the items with their background and text colors.
+
+<Image src={img31} densities={[1, 2]} width={Math.round(img31.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+When using the Combo, its input and dropdown should have the same width and their left and right borders should match. Regarding how the dropdown is shown when the Combo is focused, you should always show it on top of the content that follows the Combo triggering its display. Combos don't push content like expansion panels do.
+
+| Do                                                                           | Don't                                                                            |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| <Image src={img32} densities={[1, 2]} width={Math.round(img32.width / 2)} alt="" class="responsive-img" /> | <Image src={img33} densities={[1, 2]} width={Math.round(img33.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img34} densities={[1, 2]} width={Math.round(img34.width / 2)} alt="" class="responsive-img" /> | <Image src={img35} densities={[1, 2]} width={Math.round(img35.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Simple Combo](/components/simple-combo)
+- [Dropdown](/components/dropdown)
+- [Form Pattern](/patterns/form)
+- [Input](/components/input)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

@@ -1,0 +1,5 @@
+---
+// The help root has no page of its own: it goes to Getting Started, as in igniteui-documentation
+// (docs/*/src/pages/index.astro). In dev this is a real 301; on CloudFront an edge rule answers first.
+return Astro.redirect(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/getting-started`, 301);
+---

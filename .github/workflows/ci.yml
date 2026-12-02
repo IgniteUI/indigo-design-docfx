@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master, vNext]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, jp]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build:staging:${{ matrix.lang }}
+      # Linux is case-sensitive like S3, so this is the check that counts.
+      - name: Check links and images
+        run: node scripts/check-built.mjs ${{ matrix.lang }}

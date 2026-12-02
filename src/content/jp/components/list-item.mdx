@@ -1,0 +1,120 @@
+---
+title: List Item - デザイン システム コンポーネント
+description: List Item コンポーネントは、情報とそれに可能なアクションを表示するために使用されます。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma to HTML, Figma HTML, Figma UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット
+---
+
+import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
+import { Image } from 'astro:assets';
+import img1 from '@images/list_item_demo@2x.png';
+import img2 from '@images/list_item_header@2x.png';
+import img3 from '@images/list_item_one-line@2x.png';
+import img4 from '@images/list_item_two-line@2x.png';
+import img5 from '@images/list_item_three-line@2x.png';
+import img6 from '@images/list_item_four-line@2x.png';
+import img7 from '@images/list_item_inactive@2x.png';
+import img8 from '@images/list_item_active@2x.png';
+import img9 from '@images/list_item_primary@2x.png';
+import img10 from '@images/list_item_secondary@2x.png';
+import img11 from '@images/list_item_primary1@2x.png';
+import img12 from '@images/list_item_primary2@2x.png';
+import img13 from '@images/list_item_primary3@2x.png';
+import img14 from '@images/list_item_primary4@2x.png';
+import img15 from '@images/list_item_primary5@2x.png';
+import img16 from '@images/list_item_secondary2@2x.png';
+import img17 from '@images/list_item_secondary3@2x.png';
+import img18 from '@images/list_item_secondary4@2x.png';
+import img19 from '@images/list_item_styling@2x.png';
+import img20 from '@images/list_custom_item_figma@2x.png';
+
+# List Item (リスト項目)
+
+List Item を使用して、テキスト、アイコン、画像、および Switch や Checkbox などのコンポーネントを含む List コンポーネントに繰り返し情報を表示し、ユーザーが可能なアクションを実行できるようにします。List Item は、[Ignite UI for Angular List コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/list.html)と視覚的に同じものです。
+
+## List Item のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## タイプ
+
+Figma では、List Item には次の 3 つのプリセットタイプがあります: グループの見出しを定義する Header、1 行のテキストを含む短い項目の One-line、プライマリおよびセカンダリ テキストをサポートするより高さのある項目の Two-line。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+
+<DocsAside type="info" title="情報">
+リスト項目が **3** または **4** 行で構成されている場合に適切に配置するには、Avatar と Actions を手動で調整して先頭に配置する必要があります。この位置合わせは予期された動作とみなされます。現在、これは Figma **Indigo.Design システム**で可能であり、これらの調整は簡単にアクセスでき、実現可能です。 
+
+この上部の配置を実現するには、`State` フレームと `Thumbnail` フレームを **top left (左上)** に設定する必要があります。まれに、Secondary Actions をテキスト コンテナーと操作アイコンで構成する必要がある場合は、`Secondary Actions` フレームを **top right (右上)** に設定する必要もあります。 
+</DocsAside>
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## 状態
+
+Items は、次のインタラクティブ状態をサポートします: 通常の状態では**非アクティブ**、選択した状態では**アクティブ**です。Figma では、状態は右側のサイドバーの `State` プロパティの下にあります。Header List Item は選択できないため、そのような状態はサポートしません。
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+## 領域
+
+Figma では、List Item には 2 つの異なる領域があります: Avatar やテキストなどの非インタラクティブ コンテンツを使用した Primary Action と、List Item に関連するクイック アクションを使用した Secondary Action。Primary Action と Secondary Action を任意に組み合わせると、リストのすべての項目で一貫して使用する必要がある一意のリスト項目テンプレートが作成されます。
+
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+
+## Figma の Primary Action
+
+Figma の 「Type」 プロパティには、5 つの交換可能な List Item Primary Action があります。List Item は、`Line` プロパティの下にある One-line とTwo-line オプションをサポートしています。
+
+|                              |                                                                                                  |                                                                                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Avatar + Label + Description | <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />     |                                                                                                                                            |
+| Checkbox + Label               | <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />   |  List Item 内の Checkbox には独自のラベルを付けることができないため、Figma のレイヤー パネルでは前後のラベルがオフに切り替わります。 この設定は変更するべきではありません。 |
+| Icon + Label + Desc | <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" />   |                                                                                                                                            |
+| Label + Progress          | <Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" />   | List Item 内の Linear Progress Bar には値ラベルを付けることができません。そのため、Figma のレイヤー パネルでラベルのレイヤーがオフに切り替わります。 この設定は変更するべきではありません。 |                                    
+| Label | <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" />     |                                                                                                                                            |
+
+## Figma の Secondary Action
+
+Figma には、交換可能な List Item Secondary Action が 4 つあります。これらは `Secondary Action` 基本コンポーネントのプロパティで利用でき、ケースや必要に応じて切り替えたり、オン/オフしたりできます。Figma の自動レイアウトは、選択したプロパティに基づいてコンポーネントを自動的に調整します。
+
+|                  |                                                                                                    |                                                                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Badge            | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />   |                                                                                                                                       |
+| Checkbox         | <Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> | List Item 内の Checkbox にはラベルを付けることができないため、Figma のレイヤー パネルでは前後のラベルがオフに切り替わります。 この設定は変更するべきではありません。 |
+| Text and Icon            | <Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" /> | テキストとアイコンは独立して使用できます。Figma では、Text Container のオンとオフを切り替えて、一方または両方のアイコンを非表示にすることができます。                                                                                                                                     |
+| Toggle/Switch             | <Image src={img18} densities={[1, 2]} width={Math.round(img18.width / 2)} alt="" class="responsive-img" /> | List Item 内の Switch にはラベルを付けることができないため、Figma のレイヤー パネルでは前後のラベルがオフに切り替わります。この設定は変更するべきではありません。   |                                                                                                                                          |
+
+## スタイル設定
+
+List Item には、アイコン、テキスなどのさまざまな要素および Avatar、Badge、Checkbox、Icon、Progress、Switch などのコンポーネントで使用できるオプションを通じて、スタイルの柔軟性があり、それぞれに独自のスタイル機能があります。
+
+<Image src={img19} densities={[1, 2]} width={Math.round(img19.width / 2)} alt="" class="responsive-img" />
+
+## Custom List Item コンポーネント
+
+Custom List Item コンポーネントでは、通常の List Item と同じタイプの情報を表示できますが、その中の要素のレイアウトは異なります。Custom List Item は、次の 2 つのインタラクティブな状態をサポートします。 通常の状態では Inactive (非アクティブ)、選択された状態では Active (アクティブ) になります。 
+
+<Image src={img20} densities={[1, 2]} width={Math.round(img20.width / 2)} alt="" class="responsive-img" />
+
+## その他のリソース
+
+関連トピック:
+
+- [Avatar](/components/avatar)
+- [Badge](/components/badge)
+- [Checkbox](/components/checkbox)
+- [Icon](/components/icon)
+- [List](/components/list)
+- [Skeleton List](/components/list-skeleton)
+- [Progress](/components/progress)
+- [Switch](/components/switch)
+- [Lists パターン](/patterns/lists)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

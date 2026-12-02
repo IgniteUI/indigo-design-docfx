@@ -1,0 +1,51 @@
+---
+title: Toast - デザイン システム コンポーネント
+description: Toast コンポーネントは、非インタラクティブな情報メッセージや通知に使用します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma to HTML, Figma HTML, Figma UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/toast_demo@2x.png';
+import img2 from '@images/toast_bottom@2x.png';
+import img3 from '@images/toast_center@2x.png';
+import img4 from '@images/toast_top@2x.png';
+import img5 from '@images/toast_styling@2x.png';
+import img6 from '@images/toast_do1@2x.png';
+import img7 from '@images/toast_dont1@2x.png';
+import img8 from '@images/toast_do2@2x.png';
+import img9 from '@images/toast_dont2@2x.png';
+
+# Toast (トースト)
+
+Toast コンポーネントは、非インタラクティブでユーザーが破棄できない短い情報メッセージや通知を表示します。Toast は、定義した時間間隔の後に自動的に非表示になります。Toast は、[Ignite UI for Angular Toast コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/toast.html)と視覚的に同じものです。
+
+## Toast のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## 位置
+
+Toast は、通知するコンテンツの下部、中央、または上部に向かって相対的に配置する必要があります。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Toast には、背景色とメッセージ テキスト スタイルで使用できるオプションによるスタイル設定の柔軟性があります。ただし、背景との最適なコントラストと読みやすさを維持するために、事前定義された色を使用することをお勧めします。
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+Toast は、常に水平に配置する必要があり、その他の配置はしないようにします。Toast のスタイルは、特徴のある背景色や白や濃い灰色のメッセージ テキストは使用しないようにします。
+
+| 良い例                          | 悪い例                          |
+| ---------------------------- | ------------------------------ |
+| <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+コミュニティに参加して新しいアイデアをご提案ください。

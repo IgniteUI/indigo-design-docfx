@@ -1,0 +1,84 @@
+---
+title: List - デザイン システム コンポーネント
+description: List コンポーネントは、データ行の垂直コレクションをブラウスおよびインタラクションする方法を提供します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma to HTML, Figma HTML, Figma UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/list_demo@2x.png';
+import img2 from '@images/list_one-line_item@2x.png';
+import img3 from '@images/list_two-line_item@2x.png';
+import img4 from '@images/list_styling@2x.png';
+import img5 from '@images/list_do1@2x.png';
+import img6 from '@images/list_dont1@2x.png';
+import img7 from '@images/list_do2@2x.png';
+import img8 from '@images/list_dont2@2x.png';
+import img9 from '@images/list_do3@2x.png';
+import img10 from '@images/list_dont3@2x.png';
+
+# List (リスト)
+
+List コンポーネントは、ユーザーのブラウジングやテキスト、アイコン、画像、ボタンやアバターなどのコンポーネントを含むテンプレート項目の一連の垂直コレクションとのインタラクションを可能にします。List は、[Ignite UI for Angular List コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/list.html)と視覚的に同じものです。
+
+## List のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## タイプ
+
+List は、One-line Item List (1 行項目のリスト) または Two-line Item List (2 行項目のリスト) のプリセットに挿入できます。どちらも最初は **10** 項目を含みます。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Figma で List を使用
+
+リストは、プライマリ データとセカンダリ アクションを含む情報をテキストとアイコンで表す連続した行のグループです。Figma では、Auto Layout を使用してリストを作成します。これにより、コンテンツに基づいてレイアウトと間隔が自動的に調整されます。リストに必要な項目を減らすには、不要な項目を手動で非表示にする必要があります。より多くの項目を含むリストを設計するには、コンテキスト メニューから `Detach Instance` を選択して List コンポーネントをデタッチし、既存の項目を複製してリスト 項目を増やす必要があります。List Item は、常に一貫した水平幅と配置で相対 Header の下に配置し、項目間に隙間がないようにする必要があります。
+
+|  レイヤー         | 使用                                                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🚫 componentVersion &nbsp;  | 禁止されたアイコンで開始する特定のロックされたレイヤー。このレイヤーはコード生成に必要なため、削除または変更しないでください。 |
+| 🚫 metadata   | 禁止されたアイコンで開始する特定のロックされたレイヤー。このレイヤーはコード生成に必要なため、削除または変更しないでください。 |
+| List Header   | リスト ヘッダー 項目のインスタンス                                                                                                                    |
+| 1 Item        | 1 行 / 2 行リスト項目のインスタンス                                                                                                                  |
+| 2 Item        | 1 行 / 2 行リスト項目のインスタンス                                                                                                                  |
+| 3 Item        | 1 行 / 2 行リスト項目のインスタンス                                                                                                                  |
+| 4 Item        | 1 行 / 2 行リスト項目のインスタンス                                                                                                                  |
+| 5 Item        | 1 行 / 2 行リスト項目のインスタンス                                                                                                                  |
+| 6 Item        | 1 行 / 2 行リスト項目のインスタンス                                                                                                                  |
+| 7 Item        | 1 行 / 2 行リスト項目のインスタンス                                                                                                                  |
+| 8 Item        | 1 行 / 2 行リスト項目のインスタンス                                                                                                                  |
+| 9 Item        | 1 行 / 2 行リスト項目のインスタンス                                                                                                                  |
+| 10 Item       | 1 行 / 2 行リスト項目のインスタンス                                                                                                                  |
+
+## スタイル設定
+
+List は、さまざまなオプションを通じて背景色、アイコン、テキストなどの List 項目に使用するさまざまな要素、Avatar、Badge、Checkbox、Icon、Progress、Switch などのコンポーネントなどを柔軟にスタイル設定できます。
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+List および List Items には固有のデザインがありますが、List は同様の項目のコレクションで、通常以下の共通テンプレートを使用します。従って同じリスト内で複数のテンプレートを組み合わせないようにします。要素を非表示にせずに、特定のコンテンツ タイプがない場合にプレースホルダーまたは空要素を表示します。テンプレートを構成する要素は垂直方向に継続的に形成する必要があるため、配置に注意が必要です。
+
+| 良い例                                                                         | 悪い例                                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| <Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" /> | <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> | <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Avatar](/components/avatar)
+- [Badge](/components/badge)
+- [Checkbox](/components/checkbox)
+- [Icon](/components/icon)
+- [List Item](/components/list-item)
+- [Lists パターン](/patterns/lists)
+- [Progress](/components/progress)
+- [Skeleton List](/components/list-skeleton)
+- [Switch](/components/switch)
+
+コミュニティに参加して新しいアイデアをご提案ください。

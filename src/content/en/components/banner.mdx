@@ -1,0 +1,61 @@
+---
+title: Banner - Design System Component
+description: The Banner Component is used to show an interactive information message or notification in a prominent way.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/banner_demo@2x.png';
+import img2 from '@images/banner_message@2x.png';
+import img3 from '@images/banner_actions@2x.png';
+import img4 from '@images/banner_styling@2x.png';
+import img5 from '@images/banner_do1@2x.png';
+import img6 from '@images/banner_dont1@2x.png';
+import img7 from '@images/banner_do2@2x.png';
+import img8 from '@images/banner_dont2@2x.png';
+
+# Banner
+
+Use the Banner component to display a prominent message with optional actions. The Banner is visually identical to the [Ignite UI for Angular Banner Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/banner)
+
+## Banner Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Message
+
+The Banner's message section includes an Icon and a Text field. In Figma, you can toggle the Icon’s visibility using the “Icon” boolean operation from the properties panel.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Actions
+
+By default, the Actions section contains two Button components. In Figma, you can manage the displayed actions by keeping one button, hiding the other from the layers panel, or hiding the entire actions container using the “Actions” boolean operation.
+
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Banner has styling flexibility with options for text, background and border colors, icon glyph and color, as well as the types of buttons with their styling options.
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+Illustrations are used to support the message. Don't use them without a descriptive text to promote the action. Don’t combine buttons with different emphasis, which would promote one action over the other. 
+
+| Do                                                                             | Don't                                                                              |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| <Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" /> | <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | 
+| <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> |<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Button](/components/button)
+- [Icon](/components/icon)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

@@ -1,0 +1,71 @@
+---
+title: Expansion Panel - Design System Component
+description: The Expansion Panel Component provides a summary-details view with built-in functionality to show and hide the details.
+keywords: Design Systems, Design Systems UX, UI kit, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma, Figma to Angular, Export code from Figma, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/expansion_panel_demo@2x.png';
+import img2 from '@images/expansion_panel_active@2x.png';
+import img3 from '@images/expansion_panel_disabled@2x.png';
+import img4 from '@images/expansion_panel_header1@2x.png';
+import img5 from '@images/expansion_panel_header2@2x.png';
+import img6 from '@images/expansion_panel_body@2x.png';
+import img7 from '@images/expansion_panel_styling@2x.png';
+import img8 from '@images/expansion_panel_do1@2x.png';
+import img9 from '@images/expansion_panel_dont1@2x.png';
+
+# Expansion Panel
+
+Use the Expansion Panel Component as a way to preserve screen-space, where you have a lot of text and would like to hide it with the title in the Header giving initial information, and when opened, the Body's content giving more details. The Expansion Panel has two main states - Collapsed and Expanded.
+The Expansion Panel is visually identical to the [Ignite UI for Angular Expansion Panel Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/expansion-panel)
+
+## Expansion Panel Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Header State
+
+The Expansion Panel's Header comes in **Active** and Disabled state. You can switch between them using the Disabled boolean operation in Figma.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+`Active`
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+`Disabled`
+
+## Header Layout
+
+The Expansion Panel's Header Layout consists of Left Expansion Panel Icon, Content including Title and Description, and Right Expansion Panel Icon. In Figma there are Icon and Description properties, which let you modify the layout.
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Body
+
+The Expansion Panel's Body contains a text paragraph that is visible only in expanded state.
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Expansion Panel comes with options for changing both the Header's and Body's background colors, as well as text and icon colors.
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+When using an Expansion Panel, make sure to use icons that give a proper idea of its usage, i.e. that there is more content available when the panel is expanded.
+
+| Do                                                                             | Don't                                                                              |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Icon](/components/icon)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

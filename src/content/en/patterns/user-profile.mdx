@@ -1,0 +1,35 @@
+---
+title: User Profile - Design System Pattern
+description: The User Profile Pattern Components combine various components that display user-related information such as name, personal traits, contact information, etc.
+keywords: Design Systems, Design Systems UX, UI kit, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma, Figma to Angular, Export code from Figma, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/profile_demo@2x.png';
+import img2 from '@images/profile_small@2x.png';
+import img3 from '@images/edit_profile_demo@2x.png';
+
+# User Profile
+
+Use the User Profile Pattern to display user-related information, either as a full-screen detailed page or as a small indication that can be inserted in headers and toolbars.
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" style={{ marginRight: "30px" }} />
+ <div class="divider--half"></div>
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+An editable variant of the User Profile Pattern, nicely laid out with the appropriate Inputs, is also provided. The User Profile Pattern comes with the styling flexibility provided by the Avatar and Inputs that constitute its layout.
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Additional Resources
+
+Related topics:
+
+- [Avatar](/components/avatar)
+- [Button](/components/button)
+- [Input](/components/input)
+- [File Upload Pattern](/patterns/file-upload)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.
+

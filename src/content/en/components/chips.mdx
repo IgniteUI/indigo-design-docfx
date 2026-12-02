@@ -1,0 +1,122 @@
+---
+title: Chip and Chips Area - Design System Component
+description: The Chip Component is an interactive and compact visual shown in an obround. The Chips Area Component represents a collection of Chip Components.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/chip_demo@2x.png';
+import img2 from '@images/chip_size@2x.png';
+import img3 from '@images/chip_type@2x.png';
+import img4 from '@images/chip_interaction@2x.png';
+import img5 from '@images/chip_state@2x.png';
+import img6 from '@images/chip_idle_removable@2x.png';
+import img7 from '@images/chip_large@2x.png';
+import img8 from '@images/chip_prefix@2x.png';
+import img9 from '@images/chip_prefix_suffix@2x.png';
+import img10 from '@images/chip_suffix@2x.png';
+import img11 from '@images/chip_styling@2x.png';
+import img12 from '@images/chips_area_demo@2x.png';
+import img13 from '@images/chips_area_styling@2x.png';
+import img14 from '@images/chip_do1@2x.png';
+import img15 from '@images/chip_dont1@2x.png';
+import img16 from '@images/chip_do2@2x.png';
+import img17 from '@images/chip_dont2@2x.png';
+
+# Chip
+
+ Use the Chip Component as a compact visual shown in an obround to display tags and people information e.g. for the recipients of an email. The Chip is visually identical to the [Ignite UI for Angular Chip Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/chip)
+
+## Chip Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Chip Size
+
+The Chip comes in three sizes:
+
+- Large - Suitable for interactive scenarios e.g. action triggers
+- Medium - Appropriate for short areas such as the recipient field of an email message composer
+- Small - Best for data-dense scenarios such as the values for a cell in the Grid
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Chip Types
+
+The Chip provides two type variants: Default and Primary.
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Interaction State
+
+The Chip can be in an Enabled or Disabled state. In Figma, you can change the state using the Disabled boolean operation from the properties panel.
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## State
+
+When the user interacts with the Chip, it may change from the default **Idle** state to Hover, Focused, and Selected. This affords a more dynamic interaction design that can seamlessly flow into high-fidelity prototyping. In Figma these can be selected from the 'State' property and/or the 'Selected' boolean property in the properties panel.
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Remove Chip
+
+When a chip can be removed, a special cancel icon will appear at the far right to indicate this. In Figma, the remove icon can be shown/hidden using the Remove Icon boolean property.
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## Chip Content
+
+The Chip has rich support for content templating via the prefix and suffix containers allowing to insert icons and text before and after the main label. The icons used in the chip come also in three sizes: Large, Medium and Small.
+
+In Figma, you can show or hide the prefix and suffix icons by using the "Prefix Icon" and "Suffix Icon" properties in the properties panel and the layout will adjust itself accordingly.
+ 
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+`Text`
+
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+`Prefix`
+
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+`Prefix+Suffix`
+
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+`Suffix`
+
+## Chip Styling
+
+The Chip comes with styling flexibility through the various options for the border and background colors, as well as the text and prefix, suffix, selection, and remove icon colors, where applicable.
+
+<Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />
+
+## Chips Area
+
+Use the Chips Area Component to organize a collection of Chips. The Chips Area is identical to the Chip Area used in Ignite UI for Angular, which is explained at length in the [Ignite UI for Angular Chip Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/chip) help topic.
+
+<Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />
+
+The Chips Area comes with the inherent styling flexibility of the Chips.
+
+<Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+When using a Chip, the obround will automatically size itself to fit the content and you only need to adjust the size of the instance accordingly. If the Chip is used as an action trigger for related content avoid using it in scenarios where there is only one available action, or for configurations presenting only one selectable option.
+
+| Do                                                                         | Don't                                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| |
+| <Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" /> | <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> | <Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" /> |
+
+
+
+## Additional Resources
+
+Related topics:
+
+- [Grid](/components/grid)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

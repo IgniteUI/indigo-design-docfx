@@ -1,0 +1,74 @@
+---
+title: Avatar + Badge - デザイン システム パターン
+description: Avatar + Badge パターン コンポーネントは通知およびアラートを表示するために Avatar およびその前に Badge を使用します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/avatar_badge_demo@2x.png';
+import img2 from '@images/avatar_badge_large@2x.png';
+import img3 from '@images/avatar_badge_medium@2x.png';
+import img4 from '@images/avatar_badge_small@2x.png';
+import img5 from '@images/avatar_badge_position@2x.png';
+import img6 from '@images/avatar_badge_details_large@2x.png';
+import img7 from '@images/avatar_badge_details_medium@2x.png';
+import img8 from '@images/avatar_badge_details_small@2x.png';
+import img9 from '@images/avatar_facepile_large@2x.png';
+import img10 from '@images/avatar_facepile_medium@2x.png';
+import img11 from '@images/avatar_facepile_small@2x.png';
+
+# Avatar + Badge (アバター + バッジ)
+
+Avatar + Badge パターンは、ユーザーとその業績や役割を表すために多くのデジタル プラットフォームで一般的に使用されています。Avatar は、ユーザーの小さなグラフィック表現であり、多くの場合、プロフィール写真やアイコンですが、Badge は、達成、警告、または状態を表す短い微妙なメッセージまたは表示とともに使用される小さな視覚要素です。
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+Avatar + Badge パターンは、レイアウトに含まれる Avatar および Badge のスタイル設定をカスタマイズできます。
+
+## サイズ
+
+Avatar + Badge パターンは Avatar と同じサイズをサポートします:
+
+- Large - プロフィール ページに適しています。
+- Medium - カスタム メニューや可視化に適しています。
+- Small - コンタクト リストや繰り返しのシナリオに簡単に組み込めます。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## 位置
+
+Badge は Avatar の 4 つ角のいずれかに配置できます。
+
+- Bottom Left (左下)
+- Bottom Right (右下)
+- Top Left (左上)
+- Top Right (右上)
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## 詳細
+
+Avatar + Badge パターンでは、使用されている Avatar のサイズに基づいて、さまざまなレベルの詳細が提供されます。
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+## Facepile (フェイスパイル)
+
+Facepile は、ユーザーまたは人々のグループを視覚的に表す、デジタル プラットフォームで広く使用されているデザイン要素です。通常、Avatar コンポーネントのセットがコンパクトで美しい形式で表示されます。特に、Facepile は Avatar と同じサイズ Large (大)、Medium (中)、Small (小) をサポートしています。
+
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+<Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />
+
+## その他のリソース
+
+関連トピック:
+
+- [Avatar](/components/avatar)
+- [Badge](/components/badge)
+
+コミュニティに参加して新しいアイデアをご提案ください。

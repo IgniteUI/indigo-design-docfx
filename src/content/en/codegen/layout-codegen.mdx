@@ -1,0 +1,66 @@
+---
+title: Layout Generation
+description: Explanation of how the Figma layout is translated by the parser and generated in App Builder.
+keywords: Design Systems, Design Systems UX, UI kit, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma, Figma to Angular, Export code from Figma, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/figma_autolayout@2x.png';
+import img2 from '@images/figma_to_appbuilder@2x.png';
+
+## Introduction to Figma Parser
+
+The main goal for the Figma parser is to bridge the gap between the Figma design tool and the App Builder. By using the needed heuristics the parsers would try to read what the user would like the app to look like and provide a meaningful representation of how a web developer would try to structure and configure it so it can later be used by the Code Gen to create the actual app and how its code would look like.
+
+## Figma Auto-Layout to common model Flex layout
+
+If a designer uses Auto-Layout in Figma to create a design, the parser will utilize this and consider that to build the layout of the app. If Auto-Layout is not used, the parser will default to absolute layout.
+
+The Figma Auto-Layout is an implementation of Flexbox layouts inside of Figma. While it's exposed in a slightly different way to designers, the intent is to bridge designed-layouts with Web-Layouts.
+
+### Prerequsites
+
+- Designer enables Auto-Layout when creating designs in Figma, starting with setting the whole Frame as Auto-Layout.
+- Makes use of nested Frames, also with Auto-Layout enabled within each Frame.
+
+## Figma Auto-Layout and App Builder
+
+Auto-Layouts are considered to be flex containers, with the appropriate properties. They represent DIV elements with direction, alignment and spacing between the items. All items inside an Auto-Layout are treated as flex items, and should generate the appropriate flex/CSS properties.
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+- Direction: Defines if stacking of child Layers is Horizontal or Vertical
+- Alignment: Can be Top/Top-center/Top-right/Center-left/Center-center/Center-right/Bottom-left/Bottom-center/Bottom-right; Packed/Space-between
+- Spacing (Gap): vertical or horizontal spacing based on direction. Defines the spacing between each child Layer
+- Padding: top & bottom, left & right, custom
+- Overflow: Clipped (boolean), essential Overflow hidden vs. visible
+- Vertical and horizontal resizing for child items: Hug vs. Fill vs. Fixed
+
+### Mapping properties to App Builder
+
+The following example design shows how the frames can be mapped to layouts in app builder.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+
+## Additional Resources
+
+Related topics:
+
+- [Creating a Frame in Figma](/creating-a-frame-in-figma)
+- [Figma Plugin](/plugins/figma-plugin)
+- [Responsive layouts in Figma](/best-layout-practices-figma)
+- [Quick Tips](/quick-tips)
+
+External Links:
+
+- [Ignite UI for Angular](https://www.infragistics.com/products/ignite-ui-angular)
+- [App Builder Overview](https://www.appbuilder.dev/help/app-builder-overview)
+- [Design to Code story](https://www.appbuilder.dev/help/ui-kits/figma)
+- [Responsive Fluid Layouts](https://www.appbuilder.dev/help/how-to/responsive-fluid-layout)
+- [Flex Layouts](https://www.appbuilder.dev/help/flex-layouts/flex-layouts)
+
+
+Our community is active and always welcoming to new ideas.
+
+

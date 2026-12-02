@@ -1,0 +1,42 @@
+---
+title: File Upload - デザイン システム パターン
+description: File Upload パターン コンポーネントはファイルのアップロードまたは挿入のユーザー インターフェイスを提供します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/file-upload_demo@2x.png';
+import img2 from '@images/file-upload_type@2x.png';
+import img3 from '@images/file-upload_content@2x.png';
+
+# File Upload (ファイル アップロード)
+
+File Upload パターンを使用すると、ファイル、画像、添付などのアップロードおよび挿入機能を提供します。
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+File Upload パターンは、レイアウトに含まれる Avatar および Icon Button のスタイル設定をカスタマイズできます。
+
+## タイプ
+
+File Upload パターンはアップロードしたファイルのプレビューのために 2 種類 (Avatar および規格の画像として表示される Document) あります。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## コンテンツ
+
+Document 型の File Upload パターンは、アップロードまたは Document として挿入によく使用されるコンテンツ タイプ (CSV、PDF、Presentation、Spreadsheet および Text) をサポートします。また、様々なアプリケーション シナリオでカスタマイズを有効にするために Attach プリセットの利用が可能です。
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## その他のリソース
+
+関連トピック:
+
+- [Avatar](/components/avatar)
+- [Button](/components/button)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。
+
+

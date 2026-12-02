@@ -1,0 +1,95 @@
+---
+title: Hierarchical Grid - デザイン システム コンポーネント
+description: Hierarchical Grid コンポーネントは、階層的に関連する表形式データのセットを表示および操作する手段を提供します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/hierarchical_grid_demo@2x.png';
+import img2 from '@images/hierarchical_grid_cell_header@2x.png';
+import img3 from '@images/hierarchical_grid_cell_body@2x.png';
+import img4 from '@images/hierarchical_grid_cell_header_large@2x.png';
+import img5 from '@images/hierarchical_grid_cell_header_medium@2x.png';
+import img6 from '@images/hierarchical_grid_cell_header_small@2x.png';
+import img7 from '@images/hierarchical_grid_styling@2x.png';
+import img8 from '@images/hierarchical_grid_do1@2x.png';
+import img9 from '@images/hierarchical_grid_dont1@2x.png';
+
+# Hierarchical Grid (階層グリッド)
+
+Hierarchical Grid コンポーネントを使用して、ユーザーが個別のテーブルに編成された大量の複雑なデータ (階層的に関連する) をブラウスおよびインタラクションできるようにします。階層内の各グリッドは、データを表形式で表示し、[Grid](/components/grid) と同じ機能を提供します。Hierarchical Grid は、[Ignite UI for Angular Hierarchical Grid コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/hierarchicalgrid/hierarchical_grid.html)と視覚的に同じものです。
+
+## Hierarchical Grid のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Figma で Hierarchical Grid を使用
+Grid と同様に、Hierarchical Grid は基本的に、視覚的な階層を形成する列、行、ネストされたグリッドのリピーターです。Hierarchical Grid コンポーネントを使用するには、[Resources] パネルで検索してインスタンスを挿入するだけです。必要に応じて、プロパティ パネルの `Size` プロパティを使用して、サイズを変更できます。レイヤー パネルには、次の構造が表示されます。 
+
+| レイヤー                                | 使用                                                                                                                                                  |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🚫 componentVersion  &nbsp;  | 禁止されたアイコンで開始する特定のロックされたレイヤー。このレイヤーにはコンポーネントの現在のバージョンに関する情報が含まれているため、削除または変更しないでください。  |
+| 🚫 metadata | 禁止されたアイコンで開始する特定のロックされたレイヤー。このレイヤーはコード生成に必要なため、削除または変更しないでください。 |
+| Drill Indication                 | 	アクティブなセル/フォーカスされているセルを示すために使用されるシンボル。                                                                                                       |
+| Grid 2                               | 下部グリッドのすべての列とセルを含みます。                                                                                                                 |
+| Background                                 | 	2 番目のグリッドの背景色を定義します。                                                                            |
+| Grid 1              | 	上部グリッドのすべての列とセルを含みます。                                                                                      |
+
+列またはセルの数を変更したい場合は、レイヤー パネルから不要なものを非表示にするだけです。さらに追加したい場合は、Hierarchical Grid コンポーネントを選択して右クリックし、コンテキスト メニューから [Detach instance] を選択する必要があります。その後、必要な Grid の外観が得られるまで、既存の列の一部を複製できます。階層をさらに表示したい場合は、2 つの Grid フレームのいずれかを複製することもできます。
+
+## セル タイプ
+
+Hierarchical Grid は、3種類の通常のグリッド セル Header、Body および Summary を、階層を整理するために使用される 2 つの追加で拡張します。CollapseAll セルは常に最初の Header Cell として使用され、Header が表示されるグリッドのすべての所属レコードを折りたたむ/展開するための定義済みのアイコンとアクションが付属しています。Expand セルは常にすべての行の最初の Body Cell として使用され、行を折りたたむ/展開するための定義済みのアイコンとアクションが付属しています。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+通常の Header、Body、Summary セルをさまざまなタイプのデータに使用し、さまざまな Hierarchical Grid 機能を有効にするように構成する方法を理解するには、[Grid](/components/grid) トピックを参照してください。
+
+## セル サイズ
+
+CollapseAll セルと Expand セルは、Hierarchical Grid の 3 つのサイズ バリアント (Large、Medium、Small) をサポートします。これらは、サイド プロパティ パネルの `Size` プロパティから変更できます。
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Hierarchical Grid は、さまざま状態の各セル テキスト、アイコン、背景色のスタイル設定や水平および垂直の境界線の非表示など柔軟に変更できます。Drill Indication とグリッドの背景をスタイル設定することもできます。
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+グリッドと同様に、Hierarchical Grid の最も重要な点は、Header および Body セル内のデータの配置です。テキストは常に左揃えにして変数空スペースを右に残し、数値は常に右揃えにして変数空スペースを左に残します。
+
+| 良い例                                                                                                | 悪い例                                                                                                |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Grid](/components/grid)
+- [Grid ツールバー](/components/grid-toolbar)
+- [Grid エクスポート](/components/grid-export)
+- [Grid グループ化](/components/grid-grouping)
+- [Grid 列ピン固定](/components/grid-column-pinning)
+- [Grid 列非表示](/components/grid-column-hiding)
+- [Grid 列移動](/components/grid-column-moving)
+- [Grid 列サイズ変更](/components/grid-column-resizing)
+- [Grid ソート](/components/grid-sorting)
+- [Grid 行フィルター](/components/grid-row-filter)
+- [Grid Excel スタイル フィルター](/components/grid-excel-style-filter)
+- [Grid 行選択](/components/grid-row-selection)
+- [Grid 編集](/components/grid-editing)
+- [Grid サイズ](/components/grid-sizes)
+- [Grid ページング](/components/grid-paging)
+- [Grid 集計](/components/grid-summaries)
+- [Tree Grid](/components/tree-grid)
+- [Skeleton Hierarchical Grid](/components/hierarchical-grid-skeleton)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

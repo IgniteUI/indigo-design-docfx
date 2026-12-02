@@ -1,0 +1,35 @@
+---
+title: Grid Row Filter - Grid Feature
+description: The Grid Row Filter allows the definition of filtering criteria on a Grid column.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/grid_row_filter_demo@2x.png';
+
+# Grid Row Filter
+
+Use the Grid Row Filter to specify filtering criteria on a Grid column via a special type of Header Cell that contains Chips with the filtering conditions. The Grid Row Filter is visually identical to [Ignite UI for Angular Grid Filtering Feature](https://www.infragistics.com/products/ignite-ui-angular/angular/components/grid/filtering)
+
+## Grid Row Filter Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Row Filter Header
+
+In order to indicate that a Grid is filterable via a Row Filter, add a second Header row with Row Filter Header Cells for each of the columns of the Grid within the `Header` group.
+
+## Filter State
+
+In Figma the Row Filtering is one of the Grid Header Cell types, that can be switched from the properties panel. It lets you configure whether a filtering condition has been applied on a given column. There are two distinct types of filtering state: **Row Filter Empty** and **Row Filter Filtered**. You can easily switch between them by adjusting the `Type` property. When set to **Filtered** you may also specify conditions via the [Chip](/components/chips) it contains.
+
+## Additional Resources
+
+Related topics:
+
+- [Grid](/components/grid)
+- [Grid Excel Style Filter](/components/grid-excel-style-filter)
+- [Grid Advanced Filter](/components/grid-advanced-filter)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

@@ -1,0 +1,44 @@
+---
+title: Grid 行選択ー - グリッド機能
+description: Grid 行選択は、Grid に表示される完全なレコードを選択するメカニズムを提供します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/grid_row_selection_demo@2x.png';
+import img2 from '@images/grid_row_selection@2x.png';
+import img3 from '@images/grid_row_selection_all@2x.png';
+
+# Grid Row Selection (グリッドの行選択)
+
+Grid Row Selection を使用して、Grid の左端の列として表示されるチェックボックスのある特別な選択列を介して完全な行を一度に選択します。Grid 行選択は、[Ignite UI for Angular Grid 選択機能](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/grid/selection.html#grid-行選択)と視覚的に同じものです。
+
+## Grid Row Selection のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## 行選択列
+
+Grid 行選択は、最初の列の左側に追加の列を作成し、その Header と Body セルの `Type` を `Row Selection` に設定することで実現できます。選択した行では、行のチェックボックスの状態を `On` に設定して、ヘッダーのチェックボックスの状態を `Indeterminate` に設定する必要があります。すべての行を選択した場合は、行の状態チェックボックスとヘッダーを `On` に設定する必要があります。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+  <div class="divider--half"></div>
+    <div class="divider--half"></div>
+      <div class="divider--half"></div>
+        <div class="divider--half"></div>
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+  <div class="divider--half"></div>
+    <div class="divider--half"></div>
+
+## Row Selection Cell (行選択セル)
+
+Grid は、選択した行に対して特別なタイプの Body Cell を提供します。これを設定すると、セルが選択した行に属していることを示す識別可能なスタイルが適用されます。Figma では、グリッド セル内でネストされた `Cell State` コンポーネントを選択し、プロパティ パネルで `Row Selected` ブール値プロパティをオンにすることでこれを実現できます。
+
+## その他のリソース
+
+関連トピック
+
+- [Grid](/components/grid)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

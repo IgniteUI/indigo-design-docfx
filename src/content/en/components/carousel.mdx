@@ -1,0 +1,51 @@
+---
+title: Carousel - Design System Component
+description: The Carousel Component Symbol allows sequential browsing through a collection of images.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Figma to Angular, Export code from Figma, Figma to HTML, Figma UI kits, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma HTML
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/carousel_demo@2x.png';
+import img2 from '@images/carousel_indicators&slides@2x.png';
+import img3 from '@images/carousel_styling@2x.png';
+import img4 from '@images/carousel_do1@2x.png';
+import img5 from '@images/carousel_dont1@2x.png';
+import img6 from '@images/carousel_do2@2x.png';
+import img7 from '@images/carousel_dont2@2x.png';
+
+# Carousel
+
+Use the Carousel Component to let the user navigate through a collection of images in a sequential fashion, moving to the previous/next one through the arrows on the sides. The Carousel is visually identical to the [Ignite UI for Angular Carousel Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/carousel)
+
+## Carousel Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Indicators and Slides
+
+The Carousel allows you to define up to five slides, each paired with a corresponding indicator dot for seamless navigation. In **Figma**, you can easily adjust the number of indicators by hiding layers, with the layout automatically adapting to reflect the changes.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Carousel comes with styling flexibility through the various options for the navigation buttons background and icon colors, the indicator colors, border colors, and the slide image for the currently active slide, along with button elevation and state where applicable. You should keep in mind that only one indicator may be active at a time.
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+The previous and next navigation buttons of the Carousel should always appear on top of the image slide, and the indicators should have consistent styling, where only the active one should be emphasized.
+
+| Do                                                                                 | Don't                                                                                  |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| <Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" /> | <Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topic:
+
+- [Grid](/components/grid)
+
+Our community is active and always welcoming to new ideas.

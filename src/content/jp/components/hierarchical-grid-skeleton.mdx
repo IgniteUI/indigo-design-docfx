@@ -1,0 +1,64 @@
+---
+title: Skeleton Hierarchical Grid - デザイン システム コンポーネント
+description: Skeleton Hierarchical Grid は、セルにコンテンツを提供するためにデータがバックグラウンドで読み込まれているときに表示される Hierarchical Grid コンポーネントです。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/hierarchical_grid_skeleton_demo@2x.png';
+import img2 from '@images/hierarchical_grid_skeleton_cell_header@2x.png';
+import img3 from '@images/hierarchical_grid_skeleton_cell_body@2x.png';
+import img4 from '@images/hierarchical_grid_skeleton_cell_header_large@2x.png';
+import img5 from '@images/hierarchical_grid_skeleton_cell_header_medium@2x.png';
+import img6 from '@images/hierarchical_grid_skeleton_cell_header_small@2x.png';
+import img7 from '@images/hierarchical_grid_skeleton_initial@2x.png';
+import img8 from '@images/hierarchical_grid_skeleton_expand@2x.png';
+import img9 from '@images/hierarchical_grid_skeleton_do1@2x.png';
+import img10 from '@images/hierarchical_grid_skeleton_dont1@2x.png';
+
+# Skeleton Hierarchical Grid (スケルトン階層グリッド)
+
+Skeleton Hierarchical Grid を使用して、標準の情報と同じタイプの情報をレイアウトしますが、現時点でデータが存在しない場合のアプリケーションの状態も示します。たとえば、データがリモート データ ソースから読み込まれる際、接続が不足しているか、時間がかかる場合などです。Skeleton Hierarchical Grid は、既知のレイアウトの [Hierarchical Grid](/components/hierarchical-grid) を視覚的に表したものですが、表示するデータはありません。
+
+## Skeleton Hierarchical Grid のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## セル タイプ
+
+Skeleton Hierarchical Grid は、Header、Body、Summary の 3 種類のスケルトン セルを拡張し、標準の [Hierarchical Grid](/components/hierarchical-grid) として 2 つの追加のセル、CollapseAll と Expand を追加します。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## セル サイズ
+
+Skeleton CollapseAll セルと Expand セルは、標準の [Hierarchical Grid](/components/hierarchical-grid) と同じ 3 つのサイズ バリアント (Large、Medium、Small) をサポートします。
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## Grid タイプ
+
+Skeleton Hierarchical Grid は、3 つのサイズをサポートし、データの読み込み状態に関してそれぞれのバリエーションを提供します: Hierarchical Grid がデータを読み込むとき、ネストされたグリッドを持つ展開された行がない場合に表示される Initial と、ネストされたグリッドのみがデータを読み込んでいるときに表示される Expand。
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+階層グリッドを作成するときは、同じ階層レベル内で標準セルとスケルトン セルを組み合わせないでください。データは、特定のレベルのすべてのセルとグリッドに存在するか、いずれにも存在しません。標準セルとスケルトン セルの組み合わせは、上記で説明したプリセットなど、非常に限られたユース ケースのセットでのみ適切です。
+
+| 良い例                                                                                                | 悪い例                                                                                                 |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Hierarchical Grid](/components/hierarchical-grid)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

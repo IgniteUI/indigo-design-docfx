@@ -1,0 +1,60 @@
+---
+title: Slider - Design System Component
+description: The Slider Component is used to allow the user to select a single value or a range.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/slider_demo@2x.png';
+import img2 from '@images/slider_onethumb@2x.png';
+import img3 from '@images/slider_enabled@2x.png';
+import img4 from '@images/slider_disabled@2x.png';
+import img5 from '@images/slider_styling@2x.png';
+import img6 from '@images/slider_do1@2x.png';
+import img7 from '@images/slider_dont1@2x.png';
+import img8 from '@images/slider_do2@2x.png';
+import img9 from '@images/slider_dont2@2x.png';
+
+# Slider
+
+Use the Slider Component to allow the user to select a single value or specify a range of values by choosing values for both its ends. The Slider is visually identical to the [Ignite UI for Angular Slider Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/slider/slider)
+
+## Slider Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Type
+
+The Slider allows the user to choose from two types - **Continuous** and **Discrete**. In Figma, you can switch between the two using the `Type` property in the properties panel on the right.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Thumbs
+
+The Slider offers a variant with **One thumb** for selecting a single value and with **Two thumbs** for specifying a range. In Figma, you can switch between the two using the `Variant` property in the properties panel on the right. Further, you can specify the value for the thumbs from the `Lower Thumb` and `Upper Thumb` properties or adjust it manually on the thumb label.
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## State
+
+The Slider supports **Enabled** and **Disabled** states, reflecting the possibility to change the value(s). In Figma, you can switch between the two using the `Disabled` boolean property in the properties panel on the right.
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Slider comes with styling flexibility through the options available for the label background, thumb, track, and base track colors.
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+The Slider track color should always have a higher emphasis than the track base color and both single value and range Sliders should be consistently styled.
+
+| Do                            | Don't                           |
+| ----------------------------- | ------------------------------- |
+| <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> |
+
+Our community is active and always welcoming to new ideas.

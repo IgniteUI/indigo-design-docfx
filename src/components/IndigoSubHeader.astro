@@ -1,0 +1,72 @@
+---
+// The package's docs bar, labelled Indigo.Design, with the DocFX top-bar links
+// (How to Buy, Sign In, Sign Up For Free) beside the search.
+import fs from 'node:fs';
+import path from 'node:path';
+import DocsSubHeader from 'igniteui-astro-components/components/DocsSubHeader.astro';
+import Search from 'igniteui-astro-components/components/Search.astro';
+
+interface Props {
+  pageTitle?: string;
+  currentSlug?: string;
+}
+const { pageTitle, currentSlug } = Astro.props;
+const lang = process.env.DOCS_LANG === 'jp' ? 'jp' : 'en';
+const { links } = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src', 'config', `site.${lang}.json`), 'utf-8')) as {
+  links: { label: string; href: string; cta?: boolean; secondary?: boolean }[];
+};
+---
+
+<DocsSubHeader logoText="Indigo.Design" pageTitle={pageTitle} currentSlug={currentSlug}>
+  <Fragment slot="search">
+    <Search />
+    <nav class="indigo-links" aria-label="Indigo.Design">
+      {links.map((l) => (
+        <a href={l.href} class:list={['indigo-links__link', { 'indigo-links__cta': l.cta && !l.secondary, 'indigo-links__cta--secondary': l.secondary }]}>
+          {l.label}
+        </a>
+      ))}
+    </nav>
+  </Fragment>
+</DocsSubHeader>
+
+<style>
+  .indigo-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    white-space: nowrap;
+  }
+  .indigo-links__link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+  }
+  .indigo-links__link:hover {
+    text-decoration: underline;
+  }
+  .indigo-links__cta,
+  .indigo-links__cta--secondary {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #0d6efd;
+  }
+  .indigo-links__cta {
+    background: #0d6efd;
+    color: #fff;
+  }
+  .indigo-links__cta--secondary {
+    color: #0d6efd;
+  }
+  .indigo-links__cta:hover,
+  .indigo-links__cta--secondary:hover {
+    text-decoration: none;
+    filter: brightness(0.92);
+  }
+  @media (max-width: 1100px) {
+    .indigo-links {
+      display: none;
+    }
+  }
+</style>

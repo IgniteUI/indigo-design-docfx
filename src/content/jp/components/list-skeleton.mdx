@@ -1,0 +1,90 @@
+---
+title: Skeleton List - デザイン システム コンポーネント
+description: Skeleton List は、項目にコンテンツを提供するためにデータがバックグラウンドで読み込まれているときに表示される List コンポーネントの表現です。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma to HTML, Figma HTML, Figma UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/list_skeleton_demo@2x.png';
+import img2 from '@images/list_skeleton_one-line_item@2x.png';
+import img3 from '@images/list_skeleton_two-line_item@2x.png';
+import img4 from '@images/list_skeleton_item_header@2x.png';
+import img5 from '@images/list_skeleton_item_one-line@2x.png';
+import img6 from '@images/list_skeleton_item_two-line@2x.png';
+import img7 from '@images/list_skeleton_item_primary@2x.png';
+import img8 from '@images/list_skeleton_item_secondary@2x.png';
+import img9 from '@images/list_skeleton_item_primary1@2x.png';
+import img10 from '@images/list_skeleton_item_primary2@2x.png';
+import img11 from '@images/list_skeleton_item_primary3@2x.png';
+import img12 from '@images/list_skeleton_item_primary4@2x.png';
+import img13 from '@images/list_skeleton_item_primary5@2x.png';
+import img14 from '@images/list_skeleton_item_secondary3@2x.png';
+import img15 from '@images/list_skeleton_do1@2x.png';
+import img16 from '@images/list_skeleton_dont1@2x.png';
+
+# Skeleton List (スケルトン リスト)
+
+Skeleton List コンポーネントを使用して、標準の情報と同じタイプの情報をレイアウトします。ただし、データが存在しない場合のアプリケーションの状態 (データがリモート データソースからロードされ、接続が切れているか、時間がかかる場合など) も示します。Skeleton List は、既知のレイアウトの [List](/components/list) を視覚的に表したものですが、表示するデータはありません。
+
+## Skeleton List のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## タイプ
+
+Skeleton List は、標準の [List](/components/list) と同じ 2 つのタイプをサポートします: One-line Item List (1 行の項目リスト) と Two-line Item List (2 行の項目リスト)。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Skeleton List Item
+
+Skeleton List Item には、プロパティ パネルの `Line` プロパティの下にある標準の[リスト](/components/list)と同じ 3 つのプリセット タイプ (Header、One-line、Two-line) があります。
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## List Item の領域
+
+Skeleton List Item には、標準 [List](/components/list) のような 2 つの異なる領域があります: Primary Action と Secondary Action。
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+## Primary Action
+
+Figma の 「Type」 プロパティには、5 つの交換可能な Skeleton List Item Primary Action があります。Skeleton List Item Primary Actions は、標準の [List Item](/components/list-item) に似ています。List Item は、`Line` プロパティの下にある One-line と Two-line オプションをサポートしています。
+
+|                              |                                                                                                  |                                                                                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Avatar + Label + Description | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />     |                                                                                                                                            |
+| Checkbox + Label               | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />   |  Primary Action の Checkbox にはラベルを付けることができないため、Figma のレイヤー パネルで前後のラベルがオフになっており、この設定は変更するべきではありません。|
+| Icon + Label + Desc | <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />   |                                                                                                                                            |
+| Label + Progress          | <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />   | |                                                                                                                                            |
+| Label | <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" />     |                                                                                                                                            |
+
+## Figma の Secondary Action
+
+Skeleton List Item の Secondary Action は、`Symbol Overrides` として利用可能な標準の [List Item](/components/list-item) からの対応物で可能なすべてのシナリオを含みます。Figma では、すべてのアクションは間もなく追加される予定です。
+
+|                  |                                                                                                    |                                                                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Text と Icon            | <Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" /> |                                                                                                                                       |
+
+## 使用方法
+
+リスト レイアウトを作成するときは、標準リスト項目と Skeleton List Item を組合さないようにします。データはすべてのリスト項目に存在するか、いずれにも存在しないため、2 つのタイプを同じレイアウト内で使用しないでください。
+
+| 良い例                                                                         | 悪い例                                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> | <Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [List](/components/list)
+- [List Item](/components/list-item)
+
+コミュニティに参加して新しいアイデアをご提案ください。

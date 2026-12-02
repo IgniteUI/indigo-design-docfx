@@ -1,0 +1,64 @@
+---
+title: Divider - デザイン システム コンポーネント
+description: Divider コンポーネントは、コンテンツを水平方向または垂直方向に区切る微妙な線です。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma to HTML, Figma HTML, Figma UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/divider_demo@2x.png';
+import img2 from '@images/divider_horizontal@2x.png';
+import img3 from '@images/divider_vertical@2x.png';
+import img4 from '@images/divider_solid@2x.png';
+import img5 from '@images/divider_dashed@2x.png';
+import img6 from '@images/divider_styling@2x.png';
+import img7 from '@images/divider_do1@2x.png';
+import img8 from '@images/divider_dont1@2x.png';
+
+# Divider (区分線)
+
+Divider コンポーネントは、コンテンツを水平方向または垂直方向に分離し、リストなどのセクションに視覚的にグループ化するために使用される、目立たない微妙な線です。Divider は、コンテンツをより迅速に理解するのに役立ちます。これは、レイアウト要素を空白だけで十分に分離できないシナリオで非常にうまく機能します。Divider は、[Ignite UI for Angular Divider コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/divider.html)と視覚的に同じです。
+
+## Divider のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## 方向
+
+Divider は、次の 2 つの方向をサポートしています: コンテンツ レイアウトに基づいて使用する水平および垂直方向。水平方向の Divider はコンテンツを垂直方向に分離するために使用され、垂直方向の Divider はコンテンツを水平方向に分離するために使用されます。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## タイプ
+
+Divider には、**実線**と破線の 2 つのタイプがあります。**Figma** では、右側のサイドバーの 「Design」 タブの下にある `Type` プロパティから、簡単に切り替えることができます。
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Divider は、線の色を変更することでスタイルを設定できます。
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+Divider は、不要なノイズや蓄積が発生しないように、レイアウトでは慎重に使用する必要があります。グループ化するコンテンツとセクションに応じて長さを調整できます。たとえば、レイアウトの長さ全体にまたがる仕切りや、レイアウトの中央に配置され、一部のレイアウト要素と整列する仕切りなどです。
+
+| 良い例                           | 悪い例                          |
+| ----------------------------- | ------------------------------- |
+| <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> | <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [List](/components/list)
+- [List パターン](/patterns/lists)
+- [Social Feed パターン](/patterns/social-feed)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

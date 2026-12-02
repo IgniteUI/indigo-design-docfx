@@ -1,0 +1,96 @@
+name: Deploy
+
+# vNext deploys to staging, master to production (the branches the Azure DevOps
+# pipelines of indigo-design-docfx used).
+#
+# The help is served from S3 behind CloudFront at /products/indigo-design/help.
+# It must NOT share a bucket root with the marketing site: that site's deploy
+# runs `aws s3 sync dist/ s3://<bucket> --delete` over the whole bucket and would
+# delete this prefix. Give it its own bucket (or origin) and a CloudFront
+# behaviour for /products/indigo-design/help*, with the same index-rewrite
+# function as the main site, so /x is served from /x/index.html.
+#
+# Each GitHub environment (staging, production) needs:
+#   secrets.AWS_DEPLOY_ROLE_ARN            role allowed to write the buckets and invalidate
+#   secrets.S3_BUCKET_NAME                 bucket for www (English)
+#   secrets.CLOUDFRONT_DISTRIBUTION_ID     www distribution
+#   secrets.S3_BUCKET_NAME_JP              bucket for jp.infragistics.com (Japanese)
+#   secrets.CLOUDFRONT_DISTRIBUTION_ID_JP  jp distribution
+# A language whose bucket secret is empty is built but not deployed.
+
+on:
+  push:
+    branches: [master, vNext]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'master' && 'production' || 'staging' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, jp]
+    env:
+      MODE: ${{ github.ref_name == 'master' && 'production' || 'staging' }}
+      PREFIX: products/indigo-design/help
+      BUCKET: ${{ matrix.lang == 'jp' && secrets.S3_BUCKET_NAME_JP || secrets.S3_BUCKET_NAME }}
+      DISTRIBUTION: ${{ matrix.lang == 'jp' && secrets.CLOUDFRONT_DISTRIBUTION_ID_JP || secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build:${MODE}:${{ matrix.lang }}
+      - name: Check links and images
+        run: node scripts/check-built.mjs ${{ matrix.lang }}
+
+      - name: Configure AWS credentials
+        if: env.BUCKET != ''
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+
+      # Fingerprinted files (_astro, which holds every image as WebP or GIF,
+      # _ig-chrome/<build>, pagefind fragments) are immutable. HTML, XML, JSON
+      # and text change under the same name, so they are revalidated. Every
+      # --delete is scoped to this site's prefix and to the files its own filters match.
+      - name: Sync to S3
+        if: env.BUCKET != ''
+        run: |
+          DEST="s3://${BUCKET}/${PREFIX}"
+          aws s3 sync dist/${{ matrix.lang }}/ "$DEST" --delete --size-only \
+            --cache-control "max-age=31536000,public,immutable" \
+            --exclude "*" --include "_astro/*" --include "_ig-chrome/*" \
+            --include "pagefind/fragment/*" --include "pagefind/index/*"
+          aws s3 sync dist/${{ matrix.lang }}/ "$DEST" --delete --size-only \
+            --cache-control "max-age=86400,public" \
+            --exclude "*" --include "favicon.ico"
+          aws s3 sync dist/${{ matrix.lang }}/ "$DEST" --delete \
+            --cache-control "max-age=300,public" \
+            --exclude "*" --include "pagefind/*" --exclude "pagefind/fragment/*" --exclude "pagefind/index/*" \
+            --include "*.json" --include "scripts/*"
+          aws s3 sync dist/${{ matrix.lang }}/ "$DEST" --delete \
+            --cache-control "max-age=300,public" --content-type "text/plain; charset=utf-8" \
+            --exclude "*" --include "*.txt" --include "*.md"
+          aws s3 sync dist/${{ matrix.lang }}/ "$DEST" --delete \
+            --cache-control "no-cache" \
+            --exclude "*" --include "*.html" --include "*.xml"
+
+      - name: Invalidate CloudFront
+        if: env.BUCKET != '' && env.DISTRIBUTION != ''
+        run: |
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" \
+            --paths "/${PREFIX}" "/${PREFIX}/*" --query 'Invalidation.Id' --output text

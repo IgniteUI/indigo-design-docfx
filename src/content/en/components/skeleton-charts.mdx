@@ -1,0 +1,84 @@
+---
+title: Skeleton Charts - Design System Component
+description: The Skeleton Charts are representations of the various Chart components that are shown while data is being loaded in the background to provide content for its series.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/skeleton_charts_column@2x.png';
+import img2 from '@images/skeleton_charts_line@2x.png';
+import img3 from '@images/skeleton_charts_spline@2x.png';
+import img4 from '@images/skeleton_charts_step@2x.png';
+import img5 from '@images/skeleton_charts_pie@2x.png';
+import img6 from '@images/skeleton_charts_title@2x.png';
+import img7 from '@images/skeleton_charts_legend@2x.png';
+import img8 from '@images/skeleton_charts_linearea@2x.png';
+import img9 from '@images/skeleton_charts_splinearea@2x.png';
+import img10 from '@images/skeleton_charts_steparea@2x.png';
+import img11 from '@images/skeleton_charts_do1@2x.png';
+import img12 from '@images/skeleton_charts_dont1@2x.png';
+import img13 from '@images/skeleton_charts_dont2@2x.png';
+
+# Skeleton Charts
+
+Use the Skeleton Charts to display the same type of information that you would in the standard ones, but to also indicate an application state when no data is present at the moment e.g. when series and data values are loaded from a remote data source and there is either lack of connectivity, or it takes some time. The Skeleton Charts are just a visual representation of a Chart with a known type, but without any data to show.
+
+## Skeleton Chart Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Charts
+
+Besides the Column Chart, we also have Skeleton variants for Line, Spline, Step Line and Pie Chart. 
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Title
+
+The title is visible and shows the name of the Skeleton Chart because unlike data it should always be instantly available.
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## Legend
+
+Skeleton Charts come with a Legend which is also in Skeleton state since the amount of series may not be available at first.
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+
+## Chart Type
+
+The Skeleton Line, Spline, and Step Charts come with the option to show area instead of a line, similarly to their data-bound counterparts.
+
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+When using Skeleton Charts in your design avoid assigning series colors other than grayscale ones. Also, don't mix the Skeleton Charts with elements from their data-bound counterparts.
+
+| Do                                                                                                | Don't                                                                                                 |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> | <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> | <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Line Chart](/components/line-chart)
+- [Spline Chart](/components/spline-chart)
+- [Step Chart](/components/step-chart)
+- [Column Chart](/components/column-chart)
+- [Pie Chart](/components/pie-chart)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

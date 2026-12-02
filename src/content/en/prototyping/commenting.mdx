@@ -1,0 +1,53 @@
+---
+title: Exchanging ideas through commenting
+description: Real-time commenting for published Indigo.Design prototypes
+keywords: UX Design, Prototyping, Commenting
+---
+
+import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
+import { Image } from 'astro:assets';
+import img1 from '@images/commenting_1@2x.png';
+import img2 from '@images/commenting_2@2x.png';
+
+#  Commenting on Prototypes
+
+Prototypes you publish have support for real-time commenting. 
+
+<div class="divider--half"></div>
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+
+Anyone you share the prototype link with can use the commenting panel in the prototype viewer and also subscribe to receive email notifications when new comments are added to the prototype.
+
+To enable comments for your prototype you can use the settings section in the commenting panel of the prototype viewer toolbar, or the review and commenting options in the detail panel of your prototype.
+
+<div class="divider--half"></div>
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+
+You can add markers to your comments to visually connect a comment with the UI. Click on the marker and then click on the area where you want to place it over the design. Then, add your comment.
+
+<DocsAside type="note">
+Commenting is not supported for community prototypes.
+</DocsAside>
+
+## Commenting options
+
+Goal | Action
+------------- | -------------
+Allow reviewers to add new comments | Set the share to open for commenting
+Stop reviewers from adding new comments | Set the share to closed for commenting
+Hide a comment from reviewers | Archive comment
+Get or stop receiving email notifications | Turn notifications on/off
+
+##  Learn More
+
+- [Collaborating with Group Workspaces](/prototyping/workspaces)

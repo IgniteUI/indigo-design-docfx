@@ -1,0 +1,90 @@
+---
+title: Dropdown - デザイン システム コンポーネント
+description: Dropdown コンポーネントは、コレクションから単一項目を選択できます。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma to HTML, Figma HTML, Figma UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/dropdown_demo@2x.png';
+import img2 from '@images/dropdown_large@2x.png';
+import img3 from '@images/dropdown_medium@2x.png';
+import img4 from '@images/dropdown_small@2x.png';
+import img5 from '@images/dropdown_header@2x.png';
+import img6 from '@images/dropdown_item@2x.png';
+import img7 from '@images/dropdown_item_idle@2x.png';
+import img8 from '@images/dropdown_item_hover@2x.png';
+import img9 from '@images/dropdown_item_focused@2x.png';
+import img10 from '@images/dropdown_item_disabled@2x.png';
+import img11 from '@images/dropdown_item_selected@2x.png';
+import img12 from '@images/dropdown_item_selected_hover@2x.png';
+import img13 from '@images/dropdown_item_selected_focused@2x.png';
+import img14 from '@images/dropdown_item_label@2x.png';
+import img15 from '@images/dropdown_item_icon@2x.png';
+import img16 from '@images/dropdown_item_two_icons@2x.png';
+import img17 from '@images/dropdown_styling@2x.png';
+import img18 from '@images/dropdown_do1@2x.png';
+import img19 from '@images/dropdown_dont1@2x.png';
+
+# Dropdown (ドロップダウン)
+
+Dropdown コンポーネントでは、ユーザーがスクロール可能なリストでユーザー インタラクションに応じて表示されるコレクションから項目を選択できます。一度に 1 つの項目のみ選択できます。複数の項目を選択する必要がある場合は、代わりに [Combo](/components/combo) を使用してください。Dropdown は、[Ignite UI for Angular Dropdown コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/drop_down.html)と視覚的に同じです。
+
+## Dropdown のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## サイズ
+
+Dropdown には 3 つのサイズがあります: Large、Medium および Small です。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## 項目
+
+Dropdown は 2 つの項目タイプ (header と item) をサポートし、Large、Medium、Small の 3 つのサイズで利用できます。ヘッダーでグループの他の項目を体系化できます。
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## 項目の状態
+
+ドロップダウン項目は、**Idle (アイドル)**、**Hover (ホバー)**、**Disabled (無効)**、**Focused (フォーカス済み)**、**Selected (選択済み)**、**Selected & Hover (選択済みおよびホバー)**、**Selected & Focused (選択済みおよびフォーカス済み)** の 7 つの異なる状態をサポートしています。Figma では、状態は `State` プロパティおよび/または Selected と Disabled のブール値プロパティを変更することで異なるバリアントを実現できます。
+
+|  | Idle | Hover | Focused | Disabled |
+|  | ---- | ----- | ------- | -------- |
+|  | <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> | <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> |
+| 選択済み | <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> | <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" /> | <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" /> |
+
+## 項目レイアウト テンプレート
+
+Dropdown Item は柔軟なアイコンとラベルのテンプレートをサポートします。Figma では、1 つ以上の項目を選択し、`Prefix Icon` および/または `Suffix Icon` プロパティを有効にすることで、Dropdown にプレフィックス アイコンとサフィックス アイコンを追加できます。
+
+<Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" />
+<Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> 
+<Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> 
+
+## スタイル設定
+
+Dropdown には、背景色のスタイルの柔軟性に加えて、項目やヘッダーの背景色やテキストの色など、含まれる要素に関連するさまざまなオプションがあります。
+
+<Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+Dropdown 使用時は、表示をトリガーする項目に従ってコンテンツの最上部に表示する必要があります。ドロップダウンは、展開パネルのようにコンテンツをプッシュしません。
+
+| 良い例                                                                                 | 悪い例                                                                                  |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| <Image src={img18} densities={[1, 2]} width={Math.round(img18.width / 2)} alt="" class="responsive-img" /> | <Image src={img19} densities={[1, 2]} width={Math.round(img19.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Combo](/components/combo)
+- [Select](/components/select)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

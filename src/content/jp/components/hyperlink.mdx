@@ -1,0 +1,53 @@
+---
+title: Hyperlink - デザイン システム コンポーネント
+description: Hyperlink コンポーネントは、テキスト段落で参照を使用できます。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma to HTML, Figma HTML, Figma UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/hyperlink_demo@2x.png';
+import img2 from '@images/hyperlink_sizes@2x.png';
+import img3 from '@images/hyperlink_styling@2x.png';
+import img4 from '@images/hyperlink_do1@2x.png';
+import img5 from '@images/hyperlink_dont1@2x.png';
+
+# Hyperlink (ハイパーリンク)
+
+Hyperlink コンポーネントは、利用規約やプライバシー ポリシーなど段落のテキスト部分のスタイルに関する追加情報へのアクセスを提供します。
+
+## Hyperlink のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## サイズ
+
+Hyperlink には段落のテキストに合わせて 3 サイズ (Body 1、Body 2 および Detail 1) あります。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Url
+
+ハイパーリンクを設定するには、「Create link」 オプションで開くリンクを指定してください。これはデザインに表示されませんが、コード生成サービスによって考慮されます。
+
+## スタイル設定
+
+ハイパーリンクは、**Figma** Indigo.Design UI キットのハイパーリンク メイン コンポーネントからテキストのデフォルトの青色を変更することでスタイルを設定できます。
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+Hyperlink テキスト色には段落で目立つ色を選択します。同じ色や似たような色を使用しないようにして、全体的にデザインの色を統一します。
+
+| 良い例                                                                               | 悪い例                                                                                   |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| <Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" /> | <Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Form パターン](/patterns/form)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

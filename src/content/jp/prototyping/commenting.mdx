@@ -1,0 +1,45 @@
+---
+title: コメントでアイデアを交換
+description: 公開した Indigo.Design プロトタイプに対するリアルタイムのコメント機能。
+keywords: UX デザイン, プロトタイプ, コメント
+---
+
+import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
+import { Image } from 'astro:assets';
+import img1 from '@images/commenting_1@2x.png';
+import img2 from '@images/commenting_2@2x.png';
+
+# コメントでアイデアを交換
+
+公開したプロトタイプは、リアルタイムのコメントをサポートします。
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+<div class="divider--half"></div>
+
+プロトタイプ リンクを共有するとプロトタイプ ビューアーのコメント パネルを使用でき、プロトタイプに新しいにコメントが追加されたときにメール通知を受け取るよう設定することも可能です。
+
+プロトタイプのコメントを有効にするには、プロトタイプ ビューアー ツールバーのコメント パネルの設定セクション、またはプロトタイプの詳細パネルにあるコメント オプションを使用します。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+<div class="divider--half"></div>
+
+コメントにマーカーを追加し、UI とコメントをつなげることができます。マーカーをクリックし、デザイン上でマーカーを置く場所をクリックします。次にコメントを追加します。
+
+<DocsAside type="info" title="情報">
+コメント機能はコミュニティ プロトタイプではサポートされません。
+</DocsAside>
+
+## コメント オプション
+
+目的 | アクション
+------------- | -------------
+レビューアーの新しいコメントの追加を許可 | 共有項目のコメントを許可に設定
+レビューアーの新しいコメントの追加を停止 | 共有項目のコメントを停止に設定
+レビューアーのコメントを非表示 | コメントをアーカイブ
+メール通知の受信または受信停止に設定 | 通知をオンまたはオフに設定
+
+## 関連トピック
+
+- [グループ ワークスペースを使用したコラボレーション](/prototyping/workspaces)

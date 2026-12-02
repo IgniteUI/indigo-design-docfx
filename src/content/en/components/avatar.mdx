@@ -1,0 +1,69 @@
+---
+title: Avatar - Design System Component
+description: The Avatar Component Symbol serves as a graphical representation of personal information.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma to Angular, Export code from Figma, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/avatar_demo@2x.png';
+import img2 from '@images/avatar_content@2x.png';
+import img3 from '@images/avatar_sizes@2x.png';
+import img4 from '@images/avatar_type@2x.png';
+import img5 from '@images/avatar_styling@2x.png';
+import img6 from '@images/avatar_do1@2x.png';
+import img7 from '@images/avatar_dont1@2x.png';
+
+# Avatar
+
+The Avatar component is used as a graphical representation of a person, featuring options like a profile picture or image, an icon, or a string with initials. The Avatar is visually identical to the [Ignite UI for Angular Avatar Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/avatar)
+
+## Avatar Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Type
+
+The Avatar supports various content types, including an image, initials as a string, or an icon.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Size
+
+The Avatar is available in three sizes:
+- Large: Ideal for profile pages.
+- Medium: Perfect for custom menus and visualizations.
+- Small: Suited for contact lists and repetitive scenarios.
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Shape
+
+The Avatar component is available in three shapes: square, circle, and rounded.
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Avatar offers styling flexibility with options to customize the background color, initials and their text style, as well as the icon and its color, where applicable.
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+When using an Avatar with initials or icons, ensure their colors contrast well with the Avatar’s background. Avoid low-contrast combinations, such as similar shades of the same color or those that cause chromatic aberrations.
+
+| Do                                                                             | Don't                                                                              |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Avatar + Badge](/patterns/avatar-badge)
+- [Card](/components/card)
+- [File Upload](/patterns/file-upload)
+- [User Profile](/patterns/user-profile)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.
