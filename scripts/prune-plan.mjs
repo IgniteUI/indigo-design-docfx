@@ -36,7 +36,13 @@ if (!fs.existsSync(path.join(args.dist, 'index.html')) || !fs.existsSync(path.jo
 }
 
 const keys = fs.readFileSync(args.keys, 'utf-8').split(/\r?\n/).map((k) => k.trim()).filter(Boolean);
-const previous = fs.existsSync(args.state) ? JSON.parse(fs.readFileSync(args.state, 'utf-8') || '{}') : {};
+// Read directly (no exists check first): a missing state file means no files are waiting yet.
+let previous = {};
+try {
+  previous = JSON.parse(fs.readFileSync(args.state, 'utf-8') || '{}');
+} catch (err) {
+  if (err.code !== 'ENOENT') throw err;
+}
 const next = {};
 const remove = [];
 
