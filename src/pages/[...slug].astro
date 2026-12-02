@@ -4,7 +4,6 @@ import DocsLayout from 'igniteui-astro-components/layouts/DocsLayout.astro';
 import DocsSidebar from 'igniteui-astro-components/components/DocsSidebar/DocsSidebar.astro';
 import DocsToc from 'igniteui-astro-components/components/DocsToc.astro';
 import PageHead from '../components/PageHead.astro';
-import GtmNoscript from '../components/GtmNoscript.astro';
 import IndigoSubHeader from '../components/IndigoSubHeader.astro';
 import '../styles/indigo.css';
 
@@ -20,7 +19,6 @@ const currentSlug = entry.id.replace(/\.(md|mdx)$/i, '');
 ---
 
 <DocsLayout title={title} description={description} keywords={keywords} currentSlug={currentSlug}>
-  <GtmNoscript />
   <PageHead slot="head" title={title} description={description} slug={currentSlug} />
   <IndigoSubHeader slot="subheader" pageTitle={title} currentSlug={currentSlug} />
   <DocsSidebar slot="sidebar" currentSlug={currentSlug} />

@@ -42,6 +42,8 @@ process.env.DOCS_BASE = BASE;
 process.env.DOCS_BUILD_MODE = mode;
 process.env.DOCS_ENV = mode;
 process.env.DOCS_LANG = lang;
+// The project root, for components that read files: never the working directory.
+process.env.INDIGO_ROOT = ROOT;
 process.env.DOCS_HOSTS = JSON.stringify({ en: HOSTS.en[mode], jp: HOSTS.jp[mode] });
 
 // Cookie consent before GTM, then GTM, then the banner (Marketing-Infragistics docs/CONSENT-EMBEDDING.md).
@@ -57,6 +59,12 @@ const consentHead: HeadEntry[] = consentHost
   : [];
 const gtmHead: HeadEntry[] = [
   { tag: 'script', content: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');` },
+  // Moving between pages swaps the page without a load (Astro's ClientRouter), so report each one
+  // with the event the DocFX site sent for the same case (igniteui-docfx-template router.ts).
+  {
+    tag: 'script',
+    content: "(function(){if(window.__igdSpaPageview)return;window.__igdSpaPageview=1;var first=true;document.addEventListener('astro:page-load',function(){if(first){first=false;return}(window.dataLayer=window.dataLayer||[]).push({event:'trackSPAPageview',pagePath:location.pathname,pageTitle:document.title})})})();",
+  },
 ];
 const consentUi: HeadEntry[] = consentHost
   ? [
@@ -107,6 +115,18 @@ export default defineConfig({
     }),
   },
   integrations: [
+    // First, so its build step sets <html lang> before siteMetaIntegration's runs Pagefind,
+    // which picks the search language (and Japanese word splitting) from that attribute.
+    indigoSite({
+      imageRoots: (lang === 'jp' ? ['jp', 'shared'] : ['shared']).map((d) => path.join(ROOT, 'src', 'images', d)),
+      base: BASE,
+      htmlLang: lang === 'jp' ? 'ja' : 'en',
+      gtmId,
+      // The Japanese DocFX template added this banner to every page with 3+ h2 headings.
+      ...(lang === 'jp'
+        ? { ctaBanner: { image: 'https://static.infragistics.com/marketing/Blog-in-content-ads/jp/indigo-design-transofrm-sketch-xd-01.gif', href: 'https://www.infragistics.com/products/indigo-design' } }
+        : {}),
+    }),
     withoutInjectedRoutes(
       siteMetaIntegration({
         title: lang === 'jp' ? 'Indigo.Design ヘルプ' : 'Indigo.Design Help',
@@ -131,15 +151,6 @@ export default defineConfig({
     mdx(),
     // The marketing site's exported header and footer, for both languages.
     igChrome({ snapshot: path.join(ROOT, 'ig-chrome', mode === 'production' ? 'production' : 'staging') }),
-    indigoSite({
-      imageRoots: (lang === 'jp' ? ['jp', 'shared'] : ['shared']).map((d) => path.join(ROOT, 'src', 'images', d)),
-      base: BASE,
-      htmlLang: lang === 'jp' ? 'ja' : 'en',
-      // The Japanese DocFX template added this banner to every page with 3+ h2 headings.
-      ...(lang === 'jp'
-        ? { ctaBanner: { image: 'https://static.infragistics.com/marketing/Blog-in-content-ads/jp/indigo-design-transofrm-sketch-xd-01.gif', href: 'https://www.infragistics.com/products/indigo-design' } }
-        : {}),
-    }),
   ],
   vite: {
     server: { fs: { strict: false } },

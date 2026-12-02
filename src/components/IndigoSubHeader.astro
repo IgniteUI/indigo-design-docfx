@@ -12,7 +12,7 @@ interface Props {
 }
 const { pageTitle, currentSlug } = Astro.props;
 const lang = process.env.DOCS_LANG === 'jp' ? 'jp' : 'en';
-const { links } = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src', 'config', `site.${lang}.json`), 'utf-8')) as {
+const { links } = JSON.parse(fs.readFileSync(path.join(process.env.INDIGO_ROOT!, 'src', 'config', `site.${lang}.json`), 'utf-8')) as {
   links: { label: string; href: string; cta?: boolean; secondary?: boolean }[];
 };
 ---

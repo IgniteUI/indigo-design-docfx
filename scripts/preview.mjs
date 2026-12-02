@@ -31,7 +31,8 @@ function existsExact(file) {
 }
 
 http.createServer((req, res) => {
-  const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
+  let url;
+  try { url = decodeURIComponent((req.url ?? '/').split('?')[0]); } catch { res.writeHead(400); return res.end('Bad request'); }
   // As the CloudFront rule will: the help root (and anything outside it) goes to getting-started.
   if (!url.startsWith(`${BASE}/`) || url === `${BASE}/`) { res.writeHead(301, { Location: `${BASE}/getting-started` }); return res.end(); }
   const rel = url.slice(BASE.length).replace(/^\/+/, '');

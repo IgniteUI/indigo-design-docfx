@@ -21,7 +21,7 @@ npm run dev                  # English, http://localhost:4321/products/indigo-de
 npm run dev:jp               # Japanese
 npm run build:staging:en     # or build:production:en, build:staging:jp, build:production:jp → dist/<lang>
 npm run preview              # serves dist/en the way S3 + CloudFront will (preview:jp for Japanese)
-npm run check:built          # every internal link and image resolves, with exact case
+npm run check:built          # every internal and relative link and image resolves, with exact case
 ```
 
 ## Where things are
@@ -34,10 +34,10 @@ npm run check:built          # every internal link and image resolves, with exac
 | `src/images/shared/` | The image sources, used by both languages (1,117 files, 54 MB). Paths are lower-case (S3 is case-sensitive) |
 | `src/images/jp/` | The Japanese screenshots that differ from the English ones; they win in the Japanese build |
 | `src/pages/` | The page route, the sitemap, the help root (redirects to getting-started) and the 404 page |
-| `src/components/` | The docs bar, the per-page head (canonical, hreflang, JSON-LD), the GTM noscript |
-| `integrations/indigo-site.ts` | Resolves `@images/…` (Japanese override first), sets `<html lang>`, adds the Japanese banner, and works around the package gaps below |
+| `src/components/` | The docs bar and the per-page head (canonical, hreflang, JSON-LD) |
+| `integrations/indigo-site.ts` | Resolves `@images/…` (Japanese override first), sets `<html lang>`, puts the GTM `<noscript>` right after `<body>`, adds the Japanese banner, and works around the package gaps below |
 | `ig-chrome/` | The header/footer snapshot (`staging/`, `production/`) |
-| `scripts/` | The preview server, the built-site check, the chrome sync |
+| `scripts/` | The preview server, the built-site check, the chrome sync, the deploy's prune plan |
 
 ### Writing a page
 
@@ -70,12 +70,13 @@ Make sure the Size variant matches the Grid.
 
 ### Known content issues
 
-Carried over from the DocFX site, where they are broken too:
-- `jp/components/step-chart`: `step_chart_title.png` doesn't exist (English uses `step_chart_no_title.png`).
-- `jp/components/text`: two links to `codegen/data-binding`, a page that doesn't exist in either language.
-- 2,218 images have no `alt` text (`alt=""` now).
+- 2,218 images have no `alt` text (`alt=""` now), as on the DocFX site; they need a writer.
+- `sync-themes-plugin` exists only in Japanese, so it has no `hreflang` alternates
+  (`src/components/PageHead.astro` adds them only for pages in both languages).
 
-`check:built` fails on the first two for Japanese until they're fixed.
+Use inline links to other pages (`[text](/prototyping/workspaces)`): the link plugin doesn't
+rewrite reference-style definitions (`[id]: page.md`), and `check:built` reports any link to a
+`.md` file.
 
 ### Dev server speed
 
@@ -106,7 +107,10 @@ help must not share a bucket root with the marketing site**: that site's deploy 
 `aws s3 sync dist/ s3://<bucket> --delete` over the whole bucket and would delete this prefix.
 It needs its own bucket or origin, and a CloudFront behaviour for `/products/indigo-design/help*`
 (today that path goes to the old IIS server). The secrets it needs are listed at the top of the
-workflow; until they are set, it builds without deploying.
+workflow; until they are set, it builds without deploying. Each language deploys only to its own
+bucket. Fingerprinted files (`_astro/`, `_ig-chrome/`, Pagefind's index, fragments and
+`.pf_meta`) go up first, HTML last, so a deploy never removes a file that a cached page or search
+index still uses. Fingerprinted files a build no longer uses are deleted a week after that build (`scripts/prune-plan.mjs`, state in `s3://<bucket>/_deploy-state/`). Only `master` and `vNext` deploy, one deploy per environment at a time.
 
 ### Redirects
 
@@ -151,8 +155,23 @@ as Marketing-Infragistics `docs/CONSENT-EMBEDDING.md` describes, loaded from www
 local ones included (astro-staging answers only on the office network). The footer's Cookie Settings
 button is enabled. **Japanese pages load GTM (the Japanese container) with no consent engine,** as
 the DocFX site did. Its tags fire, the Twitter pixel among them, and the footer's Cookie Settings
-link stays hidden. Whether Japanese should load the www consent engine too is open; see the
-top-level README.
+link stays hidden. Whether Japanese should load the www consent engine too is open.
+
+Analytics: moving between pages doesn't reload the page (Astro's ClientRouter), so each one is
+reported to GTM as `{ event: 'trackSPAPageview', pagePath, pageTitle }`, the event the DocFX site
+sent for the same case; the containers' existing triggers keep working.
+
+## Security
+
+- `npm audit` is clean. `igniteui-theming` 29 depends on a `zod` with a known memory-exhaustion
+  bug (GHSA-mrhx-c7xc-m3w5), used only by its MCP server, which this site never runs; an
+  `overrides` entry in `package.json` puts it on a fixed `zod` 4. Drop it once
+  `igniteui-astro-components` allows a newer `igniteui-theming`.
+- Third-party actions are pinned to a commit (`aws-actions/configure-aws-credentials`).
+- CodeQL flags `scripts/chrome-sync.mjs` for writing fetched data to files
+  (`js/http-to-file-access`). That is its job: it writes the marketing site's header and footer
+  after validating them with the package's `parseFragment()`. The same alerts are dismissed as
+  "won't fix" in `api-docs` and `igniteui-documentation`.
 
 ## Gaps in igniteui-astro-components 1.8.1 this project works around
 

@@ -34,6 +34,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import {
   parseFragment,
   ASSET_TOKEN,
@@ -117,7 +118,7 @@ function makeReader(source) {
   };
 }
 
-/** A collision-free, flat file name for an image path: /assets/logos/fw-react.svg -> assets-logos-fw-react.svg */
+/** A flat file name for an image path: /assets/logos/fw-react.svg -> assets-logos-fw-react.svg (collisions: uniqueName) */
 const mediaName = (pathname) =>
   pathname.startsWith("/assets/chrome/media/")
     ? pathname.slice("/assets/chrome/media/".length)
@@ -176,11 +177,22 @@ async function main() {
   /* Every image on the source host the markup or CSS loads: absolute URLs on
    * the source origin, and root-relative ones (the CSS uses those). */
   const images = new Map(); // pathname -> media file name
+  const taken = new Map(); // media file name -> pathname
+  // Flattening can map two paths to one name (/a-b/c.svg, /a/b-c.svg): the second gets a hash.
+  const uniqueName = (pathname) => {
+    let name = mediaName(pathname);
+    if (taken.has(name) && taken.get(name) !== pathname) {
+      const hash = createHash("sha1").update(pathname).digest("hex").slice(0, 8);
+      name = name.replace(/(\.[^.]*)?$/, (ext) => `-${hash}${ext}`);
+    }
+    taken.set(name, pathname);
+    return name;
+  };
   const collect = (text, pattern) => {
     for (const m of text.matchAll(pattern)) {
       const url = new URL(m[1].replace(/&amp;/g, "&"), origin);
-      if (url.origin === origin && IMAGE_EXT.test(url.pathname))
-        images.set(url.pathname, mediaName(url.pathname));
+      if (url.origin === origin && IMAGE_EXT.test(url.pathname) && !images.has(url.pathname))
+        images.set(url.pathname, uniqueName(url.pathname));
     }
   };
   const escapedOrigin = origin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -19,6 +19,8 @@ export interface IndigoSiteOptions {
   htmlLang: string;
   /** An image banner placed before the third h2 of every article, as the Japanese DocFX site did. */
   ctaBanner?: { image: string; href: string };
+  /** The GTM container whose <noscript> iframe goes right after <body> on every page. */
+  gtmId?: string;
 }
 
 function insertCtaBanner(html: string, { image, href }: { image: string; href: string }): string {
@@ -60,8 +62,12 @@ function imagesAlias(roots: string[]) {
  * imports, sets <html lang>, and adds the Japanese promo banner. Images that are not imports
  * (only the ones whose file is missing) get the base path, so check-built can report them.
  */
-export function indigoSite({ imageRoots, base, htmlLang, ctaBanner }: IndigoSiteOptions): AstroIntegration {
+export function indigoSite({ imageRoots, base, htmlLang, ctaBanner, gtmId }: IndigoSiteOptions): AstroIntegration {
   const prefix = base.replace(/\/$/, '');
+  // DocsLayout has no slot at the start of <body>, where GTM wants its noscript tag.
+  const gtmNoscript = gtmId
+    ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`
+    : '';
   return {
     name: 'indigo-site',
     hooks: {
@@ -74,6 +80,7 @@ export function indigoSite({ imageRoots, base, htmlLang, ctaBanner }: IndigoSite
           let next = html
             .replace(/\bsrc="(\/images\/[^"]*)"/g, (_, u) => `src="${prefix}${u}"`)
             .replace(/<html lang="en"/, `<html lang="${htmlLang}"`);
+          if (gtmNoscript && !next.includes('googletagmanager.com/ns.html')) next = next.replace(/<body[^>]*>/, (tag) => tag + gtmNoscript);
           if (ctaBanner) next = insertCtaBanner(next, ctaBanner);
           if (next !== html) fs.writeFileSync(file, next);
         }
