@@ -1,0 +1,73 @@
+---
+title: Skeleton Tree Grid - デザイン システム コンポーネント
+description: Skeleton Tree Grid は、階層データがバックグラウンドで読み込まれているときに表示される Tree Grid コンポーネントであり、セルに表形式でコンテンツを提供します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/tree_grid_skeleton_demo@2x.png';
+import img2 from '@images/tree_grid_skeleton_column_cell@2x.png';
+import img3 from '@images/tree_grid_skeleton_column_cell_large@2x.png';
+import img4 from '@images/tree_grid_skeleton_column_cell_medium@2x.png';
+import img5 from '@images/tree_grid_skeleton_column_cell_small@2x.png';
+import img6 from '@images/tree_grid_skeleton_cell_body_root_level@2x.png';
+import img7 from '@images/tree_grid_skeleton_cell_body_child_level@2x.png';
+import img8 from '@images/tree_grid_skeleton_cell_body_grandchild_level@2x.png';
+import img9 from '@images/tree_grid_skeleton_initial@2x.png';
+import img10 from '@images/tree_grid_skeleton_expand@2x.png';
+import img11 from '@images/tree_grid_skeleton_do1@2x.png';
+import img12 from '@images/tree_grid_skeleton_dont1@2x.png';
+
+# Skeleton Tree Grid (スケレトン ツリー グリッド)
+
+Skeleton Tree Grid を使用して、標準の情報と同じタイプの情報をレイアウトしますが、現時点でデータが存在しない場合のアプリケーションの状態も示します。たとえば、データがリモート データ ソースから読み込まれる際、接続が不足しているか、時間がかかる場合などです。Skeleton Tree Grid は、既知のレイアウトの [Tree Grid](/components/tree-grid) を視覚的に表したものですが、表示するデータはありません。
+
+## Skeleton Tree Grid のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## セル タイプ
+
+Skeleton Tree Grid は、Header、Body、Summary の 3 種類のスケルトン セルを拡張し、標準の [Tree Grid](/components/tree-grid) として 1 つの追加の TreeColumn セルを追加します。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## セル サイズ
+
+Skeleton Tree Grid の TreeColumn セルは、標準の [Tree Grid](/components/tree-grid) と同じ 3 つのサイズ バリアント (Large、Medium、Small) をサポートします。
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## セルの深さ
+
+Skeleton Tree Grid の TreeColumn セルは、データ階層のレベルについて、標準の [Tree Grid](/components/tree-grid) と同じ視覚的表示をサポートします。これは、Root Level、Child Level、または Grandchild Level です。Column 1 からセルを選択した後、Figma でそれらを切り替えるには、レイヤー パネルでその内部のレベル ベース コンポーネントに移動し、`Level` プロパティを使用します。
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+## Grid タイプ
+
+Skeleton Tree Grid は、3 つのサイズをサポートし、データの読み込み状態に関してそれぞれのバリエーションを提供します: Tree Grid がデータを読み込むとき、拡張された Root Level の行がない場合に表示される Initial と、Root Level が展開され、その子のデータの読み込みを開始すると表示される Expand。
+
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+Tree Grid を作成するときは、同じ階層レベル内で標準セルとスケルトン セルを組み合わせないでください。データは、特定のレベルのすべての行とセルに存在するか、いずれにも存在しません。標準セルとスケルトン セルの組み合わせは、上記で説明したプリセットなど、非常に限られたユース ケースのセットでのみ適切です。
+
+| 良い例                                                                                                | 悪い例                                                                                                 |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> | <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Tree Grid](/components/tree-grid)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

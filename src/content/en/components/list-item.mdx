@@ -1,0 +1,121 @@
+---
+title: List Item - Design System Component
+description: The List Item Component is used to display information and possible actions to it.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Figma to Angular, Export code from Figma, Figma to HTML, Figma HTML, Figma UI kits, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular
+---
+
+import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
+import { Image } from 'astro:assets';
+import img1 from '@images/list_item_demo@2x.png';
+import img2 from '@images/list_item_header@2x.png';
+import img3 from '@images/list_item_one-line@2x.png';
+import img4 from '@images/list_item_two-line@2x.png';
+import img5 from '@images/list_item_three-line@2x.png';
+import img6 from '@images/list_item_four-line@2x.png';
+import img7 from '@images/list_item_inactive@2x.png';
+import img8 from '@images/list_item_active@2x.png';
+import img9 from '@images/list_item_primary@2x.png';
+import img10 from '@images/list_item_secondary@2x.png';
+import img11 from '@images/list_item_primary1@2x.png';
+import img12 from '@images/list_item_primary2@2x.png';
+import img13 from '@images/list_item_primary3@2x.png';
+import img14 from '@images/list_item_primary4@2x.png';
+import img15 from '@images/list_item_primary5@2x.png';
+import img16 from '@images/list_item_secondary2@2x.png';
+import img17 from '@images/list_item_secondary3@2x.png';
+import img18 from '@images/list_item_secondary4@2x.png';
+import img19 from '@images/list_item_styling@2x.png';
+import img20 from '@images/list_custom_item_figma@2x.png';
+
+# List Item
+
+Use the List Item to display a repeated piece of information in the List component with text, icons, and images and components such as Switch and Checkbox, among others, to allow users to take possible actions. The List Item is visually identical to the building blocks of the [Ignite UI for Angular List Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/list)
+
+## List Item Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Type
+
+In Figma the List Item comes in three preset types: Header for defining the headings of groups, One-line for shorter items with only one line of primary text, and Two-line for taller items supporting primary and secondary text.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+
+<DocsAside type="note">
+To ensure proper alignment in cases where a list item consists of **three** or **four** lines, manual adjustment of the Avatar and Actions is required to align them to the top. This alignment is considered the expected behavior. Currently, this is possible and available in Figma **Indigo.Design System** and these adjustments are easily accessible and feasible.
+
+To achieve this top alignment, you should set the `State` and `Thumbnail` frames to **top left**. In rare cases where the Secondary Actions need to consist of a text container and an action icon, you should also set the `Secondary Actions` frame to **top right**.
+</DocsAside>
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+
+## State
+
+The Items support the following interactive states: **inactive** for the normal state and **active** for the selected state. In Figma the states can be found under `State` property in the right sidebar. The Header List Item is not selectable so it provides no support for such states.
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+## Area
+
+In Figma the List Item has two distinct areas: Primary Action with non-interactive content such as Avatar and text, and Secondary Action with quick actions related to the List Item. Any combination of a Primary and Secondary action creates a unique list item template that should be used consistently across all items of a List.
+
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+
+## Primary Action in Figma
+
+There are 5 interchangeable List Item Primary Actions available under `Type` property in Figma. The List Item supports One-line and Two-line options which can be found under `Line` property.
+
+|                              |                                                                                                  |                                                                                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Avatar + Label + Description | <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />     |                                                                                                                                            |
+| Checkbox + Label               | <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />   |  Checkbox inside a List Item can not have its own label, therefore, the before and after labels are toggled off in the layers panel in Figma. This setting should not be changed! |
+| Icon + Label + Desc | <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" />   |                                                                                                                                            |
+| Label + Progress          | <Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" />   | Linear Progress Bar inside a List Item can not have a value label, therefore, the layer of the label is toggled off in the layers panel in Figma. This setting should not be changed! |                                    
+| Label | <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" />     |                                                                                                                                            |
+
+## Secondary Action in Figma
+
+There are 4 interchangeable List Item Secondary Actions in Figma. Тhey are available under the `Secondary Action` base component properties where they can be switched and turned on and off, depending on the case and needs. The auto layout in Figma will automatically adjust the component based on the selected properties.
+
+|                  |                                                                                                    |                                                                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Badge            | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />   |                                                                                                                                       |
+| Checkbox         | <Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> | Checkbox inside a List Item can not have a label, therefore, the before and after labels are toggled off in the layers panel in Figma. This setting should not be changed! |
+| Text and Icon            | <Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" /> | Text and Icons could be used independently. In Figma, you can turn on and off the Text Container and hide one or both icons.                                                                                                                                     |
+| Toggle/Switch             | <Image src={img18} densities={[1, 2]} width={Math.round(img18.width / 2)} alt="" class="responsive-img" /> | Switch inside a List Item can not have a label, therefore, the before and after labels are toggled off in the layers panel in Figma. This setting should not be changed!   |                                                                                                                                          |
+
+## Styling
+
+The List Item comes with styling flexibility through the options available for the different elements used in it, such as icons, text and components like Avatar, Badge, Checkbox, Icon, Progress, Switch, etc., each with its own styling capabilities.
+
+<Image src={img19} densities={[1, 2]} width={Math.round(img19.width / 2)} alt="" class="responsive-img" />
+
+## Custom List Item Component
+
+The Custom List Item Component could display the same type of information that you would in a normal List Item but with different layout of the elements in it. The Custom List Item supports 2 interactive states: Inactive for the normal state and Active for the selected state.
+
+<Image src={img20} densities={[1, 2]} width={Math.round(img20.width / 2)} alt="" class="responsive-img" />
+
+## Additional Resources
+
+Related topics:
+
+- [Avatar](/components/avatar)
+- [Badge](/components/badge)
+- [Checkbox](/components/checkbox)
+- [Icon](/components/icon)
+- [List](/components/list)
+- [Skeleton List](/components/list-skeleton)
+- [Progress](/components/progress)
+- [Switch](/components/switch)
+- [Lists Pattern](/patterns/lists)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

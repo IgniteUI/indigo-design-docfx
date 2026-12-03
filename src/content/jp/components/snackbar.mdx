@@ -1,0 +1,42 @@
+---
+title: Snackbar - デザイン システム コンポーネント
+description: Snackbar コンポーネントは、短い通知やユーザーの最近の操作を示すことができます。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma to HTML, Figma UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット, Figma HTML
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/snackbar_demo@2x.png';
+import img2 from '@images/snackbar_styling@2x.png';
+import img3 from '@images/snackbar_do1@2x.png';
+import img4 from '@images/snackbar_dont1@2x.png';
+import img5 from '@images/snackbar_do2@2x.png';
+import img6 from '@images/snackbar_dont2@2x.png';
+import img7 from '@images/snackbar_do3@2x.png';
+import img8 from '@images/snackbar_dont3@2x.png';
+
+# Snackbar (スナックバー)
+
+Snackbar コンポーネントは、短い通知の表示やリストの記録の追加または削除など最近の操作の表示するためのオプションを提供します。オプションは、元に戻すなどのシンプルな追加操作をトリガーします。Snackbar は、[Ignite UI for Angular Snackbar コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/snackbar.html)と視覚的に同じものです。
+
+## Snackbar のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Snackbar には、メッセージのテキストの色、操作ボタン、背景色に使用できるオプションを通じて、スタイルの柔軟性があります。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+Snackbar は、その他のコンテンツの一番上に表示されるため、アプリケーションのメイン ナビゲーション上には配置しないでください。メッセージとコントラストがある操作ボタンを強調するためのスタイルを選択し、最新のボタンのみ表示して列に複数の Snackbars を積み重ねないようにします。
+
+| 良い例                              | 悪い例                             |
+| ------------------------------- | --------------------------------- |
+| <Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" /> | <Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" /> | <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> | <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> |
+
+コミュニティに参加して新しいアイデアをご提案ください。
+

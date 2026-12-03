@@ -1,0 +1,48 @@
+---
+title: Splitter - Design System Component
+description: The Splitter Component creates layouts split into panes that may be resized, expanded, and collapsed.
+keywords: Design Systems, Design Systems UX, UI kit, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma, Figma to Angular, Export code from Figma, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/splitter_demo@2x.png';
+import img2 from '@images/splitter_orientation@2x.png';
+import img3 from '@images/splitter_nested_panes@2x.png';
+import img4 from '@images/splitter_styling@2x.png';
+
+# Splitter
+
+Use the Splitter Component to create dynamic layouts split into vertically or horizontally arranged panes. Panes are separated by the splitter bars that allow dragging to resize or expand/collapse them. The Splitter is visually identical to the [Ignite UI for Angular Splitter Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/splitter).
+
+## Splitter Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Orientation
+
+The Splitter supports two orientations: **Vertical** and **Horizontal**. The vertical splitter is used to split panes horizontally, and the horizontal splitter is used to split panes vertically.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Nested Panes
+
+The Splitter consists of at least one bar and two panes. The panes are placeholders, and the splitter bar is between them to allow resizing by dragging its handle or expand/collapse by clicking the arrow icons on the bar. You can nest splitter components to create more elaborate layouts in a fashion like it is shown below.
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Splitter can be styled by changing the color of the icons.
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+  <div class="divider--half"></div>
+
+  ## Additional Resources
+
+Related topics:
+
+- [Icon](/components/icon)
+  <div class="divider--half"></div>
+  
+Our community is active and always welcoming to new ideas.

@@ -1,0 +1,46 @@
+---
+title: Grid 高度なフィルター - Grid 機能
+description: Grid 高度なフィルターは、複数の Grid 列にまたがる高度なフィルタリング条件の定義を可能にします。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/grid_advanced_filter_demo@2x.png';
+import img2 from '@images/grid_advanced_filter@2x.png';
+import img3 from '@images/grid_advanced_filter_expression@2x.png';
+
+# Grid Advanced Filter (グリッドの高度なフィルター)
+
+Grid Advanced Filter を使用すると、Grid 上に表示されるダイアログで複数の Grid 列にまたがる高度なフィルター条件を指定できます。Grid 高度なフィルターは、[Ignite UI for Angular Grid 高度なフィルタリング機能](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/grid/advanced-filtering.html)と視覚的に同じものです。
+
+## Grid Advanced Filter のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## 高度なフィルター機能
+
+`Grid Features` の `Advanced Filtering` コンポーネントは 1 つのサイズで提供され、Grid の上にオーバーレイとして表示されます。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## フィルター式状態
+
+高度なフィルター機能には、デフォルトで **Empty Filter** 式があり、必要に応じて **Applied Filter** に変更できます。Figma でデフォルトの空の状態を変更するには、レイヤー パネルで `Filter Expression State` コンポーネントを見つけて、コンポーネントの `Type` プロパティを `Empty Filter` から `Applied Filter` に切り替える必要があります。これを設定したら、必要なフィルタリング基準を指定してさらにカスタマイズできます。
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## ツールバー
+
+Grid 高度なフィルターは、Grid 全体の機能を有効にする Advanced Filter 操作を備えた Toolbar を追加することで実現されます。
+
+## その他のリソース
+
+関連トピック:
+
+- [Grid](/components/grid)
+- [Grid 行フィルター](/components/grid-row-filter)
+- [Grid Excel スタイル フィルター](/components/grid-excel-style-filter)
+- [Grid ツールバー](/components/grid-toolbar)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

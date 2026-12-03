@@ -1,0 +1,55 @@
+---
+// Canonical, hreflang, Open Graph and the TechArticle + BreadcrumbList JSON-LD the DocFX template emitted.
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  title: string;
+  description?: string | null;
+  slug: string;
+}
+const { title, description, slug } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const hosts = JSON.parse(process.env.DOCS_HOSTS ?? '{}') as { en: string; jp: string };
+const lang = process.env.DOCS_LANG === 'jp' ? 'jp' : 'en';
+const url = (l: 'en' | 'jp') => `${hosts[l]}${base}/${slug}`;
+const canonical = url(lang);
+const helpHome = `${hosts[lang]}${base}/getting-started`;
+// Alternates only when the page exists in both languages (jp has pages en doesn't).
+const other = lang === 'jp' ? 'en' : 'jp';
+const inBoth = ['.mdx', '.md'].some((ext) => fs.existsSync(path.join(process.env.INDIGO_ROOT!, 'src', 'content', other, `${slug}${ext}`)));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    ...(description ? { description } : {}),
+    url: canonical,
+    inLanguage: lang === 'jp' ? 'ja' : 'en',
+    publisher: { '@type': 'Organization', name: 'Infragistics', url: 'https://www.infragistics.com' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Indigo.Design', item: helpHome },
+      { '@type': 'ListItem', position: 2, name: title, item: canonical },
+    ],
+  },
+];
+---
+
+<link rel="canonical" href={canonical} />
+{inBoth && (
+  <>
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="ja" href={url('jp')} />
+    <link rel="alternate" hreflang="x-default" href={url('en')} />
+  </>
+)}
+<meta property="og:type" content="article" />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonical} />
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

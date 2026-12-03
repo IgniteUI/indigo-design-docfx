@@ -1,0 +1,53 @@
+---
+title: Dialog - Design System Component
+description: The Dialog Component is used to show a message or alert to the user in a modal fashion.
+keywords: Design Systems, Design Systems UX, UI kit, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma, Figma to Angular, Export code from Figma, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/dialog_demo@2x.png';
+import img2 from '@images/dialog_alert@2x.png';
+import img3 from '@images/dialog_standard@2x.png';
+import img4 from '@images/dialog_custom@2x.png';
+import img5 from '@images/dialog_styling@2x.png';
+import img6 from '@images/dialog_do1@2x.png';
+import img7 from '@images/dialog_dont1@2x.png';
+
+# Dialog
+
+Use the Dialog Component to show a message or alert to the user, allowing him to take action accordingly or to present a form that requires immediate action before proceeding, such as a login. The Dialog is displayed modally, meaning that the user has to complete or close it before moving on. The Dialog is visually identical to the [Ignite UI for Angular Dialog Window Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/dialog)
+
+## Dialog Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Types
+
+The Dialog can be used to show an alert with only a confirming button, a message with cancellation and confirmation, or as a container for action that needs immediate attention, such as a user logging into his account. Its Button area is templatable, allowing you, for example, to adjust the buttons. In Figma, in order to hide one of the two action buttons, you need to do that from the layers panel and the auto layout will adjust the area automatically.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Dialog comes with styling flexibility through the various options for its title and message, the buttons at the bottom with all the styling options that [Button](/components/button) component provides, as well as the background and elevation.
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+When designing a custom Dialog, avoid placing buttons in the body section and use the existing dialog buttons for your actions instead.
+
+| Do                            | Don't                           |
+| ----------------------------- | ------------------------------- |
+| <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Button](/components/button)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

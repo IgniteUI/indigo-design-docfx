@@ -1,0 +1,115 @@
+name: _Deploy one language (reusable)
+
+# Called by deploy.yml once per language, so one language's failed build never holds back the
+# other's deploy. Builds and checks the site, uploads it as an artifact, then, in a separate job
+# that runs none of this repository's code, dispatches the deploy to IgniteUI/igniteui-actions.
+
+on:
+  workflow_call:
+    inputs:
+      lang:
+        description: 'en or jp'
+        required: true
+        type: string
+    secrets:
+      IGNITEUI_GITHUB_APP_CLIENT_ID:
+        description: 'GitHub App allowed to dispatch to IgniteUI/igniteui-actions'
+        required: true
+      IGNITEUI_GITHUB_APP_PRIVATE_KEY:
+        required: true
+
+permissions: {}
+
+env:
+  BUILD_TYPE: ${{ github.ref == 'refs/heads/master' && 'production' || 'staging' }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Build
+        env:
+          LANG_CODE: ${{ inputs.lang }}
+        run: npm run "build:${BUILD_TYPE}:${LANG_CODE}"
+      - name: Check links and images
+        env:
+          LANG_CODE: ${{ inputs.lang }}
+        run: node scripts/check-built.mjs "$LANG_CODE"
+
+      # The deploy deletes what the build no longer has, and igniteui-actions checks the build
+      # again before it does. This fails here first, so a broken build never leaves this repo.
+      - name: Check the build produced a site
+        env:
+          DIST_DIR: dist/${{ inputs.lang }}
+        run: |
+          test -f "$DIST_DIR/index.html" || { echo "::error::$DIST_DIR/index.html is missing"; exit 1; }
+          test -f "$DIST_DIR/sitemap.xml" || { echo "::error::$DIST_DIR/sitemap.xml is missing"; exit 1; }
+          pages=$(find "$DIST_DIR" -name '*.html' | wc -l)
+          echo "built $pages HTML files"
+          [ "$pages" -ge 50 ] || { echo "::error::only $pages HTML files built, expected at least 50"; exit 1; }
+
+      - name: Upload the site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-indigo-${{ inputs.lang }}
+          path: dist/${{ inputs.lang }}
+          # igniteui-actions downloads it later and may wait for the previous deploy or for an
+          # approval.
+          retention-days: 7
+          if-no-files-found: error
+          include-hidden-files: true
+          # A re-run of this job finds the first attempt's artifact still on the run.
+          overwrite: true
+
+  trigger:
+    # igniteui-actions finds this job by its full name, "<lang> / Dispatch the deploy": keep it.
+    name: Dispatch the deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Get a token for igniteui-actions
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ secrets.IGNITEUI_GITHUB_APP_CLIENT_ID }}
+          private-key: ${{ secrets.IGNITEUI_GITHUB_APP_PRIVATE_KEY }}
+          owner: IgniteUI
+          repositories: igniteui-actions
+          # A dispatch needs only this; without it the token gets every permission the App has.
+          permission-contents: write
+
+      - name: Start the deploy in IgniteUI/igniteui-actions
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          LOCALE: ${{ inputs.lang }}
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            const { LOCALE, BUILD_TYPE } = process.env;
+            await github.rest.repos.createDispatchEvent({
+              owner: 'IgniteUI',
+              repo: 'igniteui-actions',
+              event_type: 'indigo-design-docs-s3-cd',
+              client_payload: {
+                environment: BUILD_TYPE,
+                locale: LOCALE,
+                artifact_name: `site-indigo-${LOCALE}`,
+                repository: context.repo.owner + '/' + context.repo.repo,
+                run_id: String(context.runId),
+                calling_branch: context.ref,
+              },
+            });

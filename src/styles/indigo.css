@@ -1,0 +1,41 @@
+/* The DocFX content's own classes. */
+
+/* A 12px spacer between sections, as in igniteui-docfx-template. */
+.divider--half {
+  display: block;
+  height: 12px;
+}
+
+.responsive-img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Fixes for igniteui-astro-components 1.8.1 on a site that isn't Ignite UI. */
+
+/* The package doesn't reset <body>: its default 8px margin left a white band around the
+   header, docs bar and footer, and its default font is Times New Roman. */
+body {
+  margin: 0;
+  font-family: var(--igd-font-sans, aktiv-grotesk, sans-serif);
+}
+
+/* DocsLayout shows the Ignite UI logo above every page unless the platform is WinUI/Uno. */
+.igniteui-page-logo {
+  display: none;
+}
+
+/* The docs bar is width 100% plus padding, so it is 24px wider than a phone screen. */
+.igd-docs-subheader {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* The page body has no font of its own; use the package's. */
+.indigo-links {
+  font-family: var(--igd-font-sans, aktiv-grotesk, sans-serif);
+}
+
+.dfx-seo-banner {
+  margin-block: 2rem;
+}

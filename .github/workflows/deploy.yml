@@ -1,0 +1,43 @@
+name: Deploy
+
+
+on:
+  push:
+    branches: [master, vNext]
+  workflow_dispatch:
+
+permissions: {}
+
+# One run per branch at a time, so a branch's pushes dispatch in order. A newer run waits for
+# the running one and replaces any older one still waiting; it includes that one's changes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  en:
+    # igniteui-actions finds this language's job as "en / Dispatch the deploy": keep the name.
+    name: en
+    # Only vNext (staging) and master (production) deploy; a run on any other ref does nothing.
+    if: github.ref == 'refs/heads/vNext' || github.ref == 'refs/heads/master'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_deploy-site.yml
+    with:
+      lang: en
+    secrets:
+      IGNITEUI_GITHUB_APP_CLIENT_ID: ${{ secrets.IGNITEUI_GITHUB_APP_CLIENT_ID }}
+      IGNITEUI_GITHUB_APP_PRIVATE_KEY: ${{ secrets.IGNITEUI_GITHUB_APP_PRIVATE_KEY }}
+
+  jp:
+    # igniteui-actions finds this language's job as "jp / Dispatch the deploy": keep the name.
+    name: jp
+    if: github.ref == 'refs/heads/vNext' || github.ref == 'refs/heads/master'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_deploy-site.yml
+    with:
+      lang: jp
+    secrets:
+      IGNITEUI_GITHUB_APP_CLIENT_ID: ${{ secrets.IGNITEUI_GITHUB_APP_CLIENT_ID }}
+      IGNITEUI_GITHUB_APP_PRIVATE_KEY: ${{ secrets.IGNITEUI_GITHUB_APP_PRIVATE_KEY }}

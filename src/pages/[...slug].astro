@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocsLayout from 'igniteui-astro-components/layouts/DocsLayout.astro';
+import DocsSidebar from 'igniteui-astro-components/components/DocsSidebar/DocsSidebar.astro';
+import DocsToc from 'igniteui-astro-components/components/DocsToc.astro';
+import PageHead from '../components/PageHead.astro';
+import IndigoSubHeader from '../components/IndigoSubHeader.astro';
+import '../styles/indigo.css';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((entry) => ({ params: { slug: entry.id.replace(/\.(md|mdx)$/i, '') }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { title, description, keywords } = entry.data as { title: string; description?: string | null; keywords?: string | null };
+const currentSlug = entry.id.replace(/\.(md|mdx)$/i, '');
+---
+
+<DocsLayout title={title} description={description} keywords={keywords} currentSlug={currentSlug}>
+  <PageHead slot="head" title={title} description={description} slug={currentSlug} />
+  <IndigoSubHeader slot="subheader" pageTitle={title} currentSlug={currentSlug} />
+  <DocsSidebar slot="sidebar" currentSlug={currentSlug} />
+  <DocsToc slot="toc" headings={headings} offsetTarget=".docs-subheader" />
+  <Content />
+</DocsLayout>

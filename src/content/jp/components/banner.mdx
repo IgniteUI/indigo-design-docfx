@@ -1,0 +1,60 @@
+---
+title: Banner - デザイン システム コンポーネント
+description: Banner コンポーネントは、インタラクティブな情報メッセージまたは通知を目立つ方法で表示するために使用されます。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/banner_demo@2x.png';
+import img2 from '@images/banner_message@2x.png';
+import img3 from '@images/banner_actions@2x.png';
+import img4 from '@images/banner_styling@2x.png';
+import img5 from '@images/banner_do1@2x.png';
+import img6 from '@images/banner_dont1@2x.png';
+import img7 from '@images/banner_do2@2x.png';
+import img8 from '@images/banner_dont2@2x.png';
+
+# Banner (バナー)
+
+Banner コンポーネントを使用して、オプションのアクション付きで目立つメッセージを表示します。Banner は、[Ignite UI for Angular Banner コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/banner)と視覚的に同じです。
+
+## Banner のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Message (メッセージ)
+
+Banner のメッセージ セクションは、Icon (アイコン) と Text field (テキスト フィールド) が含まれています。Figma では、プロパティ パネルから 「Icon」 ブール演算を使用して、アイコンの表示/非表示を切り替えることができます。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Actions (アクション)
+
+デフォルトでは、Actions セクションには 2 つのボタン コンポーネントが含まれています。Figma では、ボタンを 1 つ残し、レイヤー パネルから他のボタンを非表示にしたり、「Actions」 ブール演算を使用してアクション コンテナー全体を非表示にしたりすることで、表示されるアクションを管理できます。
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Banner は、テキスト、背景と境界線の色、アイコンのグリフと色、およびスタイル設定オプションを備えたボタン タイプのオプションを通じて柔軟にスタイル設定ができます。
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+イラストレーションはメッセージをサポートするために使用されます。アクションを宣伝するために説明文なしでそれらを使用しないでください。強調の異なるボタンを組み合わせないでください。これにより、あるアクションが他のアクションよりも促進されます。
+
+| 良い例                                                                             | 悪い例                                                                              |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| <Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" /> | <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | 
+| <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> |<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Button](/components/button)
+- [Icon](/components/icon)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

@@ -1,0 +1,75 @@
+---
+title: Bottom Navigation - Design System Component
+description: The Bottom Navigation Component is used to design simple application-level navigation.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/bottom-nav_demo@2x.png';
+import img2 from '@images/bottom-nav_items2@2x.png';
+import img3 from '@images/bottom-nav_items3@2x.png';
+import img4 from '@images/bottom-nav_items4@2x.png';
+import img5 from '@images/bottom-nav_items5@2x.png';
+import img6 from '@images/bottom-nav_item_state@2x.png';
+import img7 from '@images/bottom-nav_items3_icons@2x.png';
+import img8 from '@images/bottom-nav_styling@2x.png';
+import img9 from '@images/bottom-nav_do1@2x.png';
+import img10 from '@images/bottom-nav_dont1@2x.png';
+import img11 from '@images/bottom-nav_do2@2x.png';
+import img12 from '@images/bottom-nav_dont2@2x.png';
+
+# Bottom Navigation
+
+Use the Bottom Navigation Component to implement application-level navigation by placing it at the bottom of the screen with up to five items that allow browsing between their associated views. The Bottom Navigation is visually identical to the [Ignite UI for Angular Bottom Navigation Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/tabbar)
+
+## Bottom Navigation Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Items Amount
+
+In Figma, the Bottom Navigation uses auto layout allowing it to adjust accordingly when one or more of its items are hidden from the layers panel. Bear in mind that the maximum number of items is limited to 5 and if you need to design application-level navigation with more items or views, consider using the [Navigation Drawer](/components/nav-drawer) instead.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Item State
+
+The Bottom Navigation consists of items that support **Active**, Inactive and Disabled states. In Figma, these items are nested `.Base components` inside the main Bottom Navigation component. To make changes, you have to select one or more items and modify their `State` through the Properties panel. In a Bottom Navigation there is always one Active item, and an arbitrary number of Inactive and Disabled ones.
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## Item Content Template
+
+The Bottom Navigation items come as a combination of icon and text by default. In Figma, you can switch on/off the label using the boolean operation from the Properties panel, once one or multiple items are selected.
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Bottom Navigation comes with styling flexibility through the various options for the background color, as well as the item label and icon colors.
+
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+The Bottom Navigation always appears on top of other content, and the shadow it casts is a crucial visual element. Make sure that you always place its layer over those representing the screen content and under no circumstances should you remove the shadow it casts.
+
+| Do                                                                                     | Don't                                                                                      |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> | <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Navigation Drawer](/components/nav-drawer)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

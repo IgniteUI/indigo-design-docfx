@@ -1,0 +1,65 @@
+---
+title: Checkbox - デザイン システム コンポーネント
+description: Checkbox コンポーネントは、ユーザーが選択にマークできる機能を提供します。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/checkbox_demo@2x.png';
+import img2 from '@images/checkbox_interaction_state@2x.png';
+import img3 from '@images/checkbox_label_after@2x.png';
+import img4 from '@images/checkbox_label_before@2x.png';
+import img5 from '@images/checkbox_selection@2x.png';
+import img6 from '@images/checkbox_styling@2x.png';
+import img7 from '@images/checkbox_do1@2x.png';
+import img8 from '@images/checkbox_dont1@2x.png';
+
+# Checkbox (チェックボックス)
+
+Checkbox コンポーネントは、設定の変更やフォームでの同意などに最もよく利用されます。Checkbox は、[Ignite UI for Angular Checkbox コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/checkbox.html)と視覚的に同じものです。
+
+## Checkbox のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## インタラクション状態
+
+Checkbox は、有効または無効の状態で挿入できます。Figma では、以下のプロパティを単独または組み合わせて適用することもできます: Hover (ホバー)、Focused (フォーカス済み)、Invalid (無効状態)。これらはプロパティ パネルで切り替えることができます。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## レイアウト テンプレート
+
+Figma では、「Label Position」 プロパティを使用して、ラベルの位置を変更できます。
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## 状態
+
+Checkbox は、**オン**/オフと不確定状態があります。Figma ではプロパティ パネルの 「State」 プロパティで選択状態を切り替えることができます。
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Checkbox には、チェックと塗りつぶしの色のさまざまなオプション、およびラベルの位置と色を設定するメカニズムによるスタイルの柔軟性があります。
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+多くの Checkboxes を列グループに配置する必要がある場合にリストをすばやく簡単にスキャンできます。チェックボックスは単一行に隣接して配置できますが、複数列に配置しないようにします。
+
+| 良い例                                                                             | 悪い例                                                                                 |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> | <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [Form パターン](/patterns/form)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。

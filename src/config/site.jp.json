@@ -1,0 +1,33 @@
+{
+  "links": [
+    {
+      "label": "購入",
+      "href": "https://jp.infragistics.com/products/indigo-design/pricing"
+    },
+    {
+      "label": "ログイン",
+      "href": "https://cloud.indigo.design/login",
+      "cta": true,
+      "secondary": true
+    },
+    {
+      "label": "サインアップ",
+      "href": "https://cloud.indigo.design/register",
+      "cta": true
+    }
+  ],
+  "environment": {
+    "development": {
+      "infragisticsBaseUrl": "https://jp.staging.infragistics.com",
+      "GTMContainerId": "GTM-WLXLBZD"
+    },
+    "staging": {
+      "infragisticsBaseUrl": "https://jp.staging.infragistics.com",
+      "GTMContainerId": "GTM-NCKNPN"
+    },
+    "production": {
+      "infragisticsBaseUrl": "https://jp.infragistics.com",
+      "GTMContainerId": "GTM-T65CF7"
+    }
+  }
+}

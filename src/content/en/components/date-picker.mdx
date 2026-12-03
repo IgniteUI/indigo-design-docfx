@@ -1,0 +1,157 @@
+---
+title: Date Picker - Design System Component
+description: The Date Picker Component is used as a visual representation of calendar dates providing the necessary mechanisms for date picking.
+keywords: Design Systems, Design Systems UX, UI kit, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma, Figma to Angular, Export code from Figma, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/datepicker_demo@2x.png';
+import img2 from '@images/datepicker_type@2x.png';
+import img3 from '@images/datepicker_dialogsize@2x.png';
+import img4 from '@images/datepicker_dropdownsize@2x.png';
+import img5 from '@images/datepicker_border@2x.png';
+import img6 from '@images/datepicker_box@2x.png';
+import img7 from '@images/datepicker_inputsize@2x.png';
+import img8 from '@images/datepicker_states@2x.png';
+import img9 from '@images/datepicker_horizontal@2x.png';
+import img10 from '@images/datepicker_vertical@2x.png';
+import img11 from '@images/datepicker_dropdown@2x.png';
+import img12 from '@images/datepicker_actions@2x.png';
+import img13 from '@images/datepicker_multi_horiz@2x.png';
+import img14 from '@images/datepicker_multi_vert@2x.png';
+import img15 from '@images/datepicker_month@2x.png';
+import img16 from '@images/datepicker_year@2x.png';
+import img17 from '@images/datepicker_monday@2x.png';
+import img18 from '@images/datepicker_weeknumbers@2x.png';
+import img19 from '@images/datepicker_selection@2x.png';
+import img20 from '@images/datepicker_range@2x.png';
+import img21 from '@images/datepicker_styling@2x.png';
+import img22 from '@images/datepicker_do1@2x.png';
+import img23 from '@images/datepicker_dont1@2x.png';
+import img24 from '@images/datepicker_do2@2x.png';
+import img25 from '@images/datepicker_dont2@2x.png';
+
+# Date Picker
+
+Use the Date Picker Component to represent a date visually and provide appropriate means for its display in forms and selection from a dropdown or dialog. The Date Picker is visually identical to the [Ignite UI for Angular Date Picker Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/date_picker)
+
+## Date Picker Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Date Picker Type
+
+In Figma the user has the option to select either a dialog or a dropdown Date Picker via the `Type` property in the property panel.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Date Picker Sizing
+
+All Date Picker types are available in three sizes:
+- Large
+- Medium
+- Small
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## Date Picker Input
+
+You may insert a Date Picker Input in your forms to indicate fields for selecting a date. It supports variants for Dialog and Dropdown that will be shown upon user interaction.
+
+## Date Picker Input Type
+
+ In Figma the user can choose between two distinct Date Picker Input types: border style for a more structured perception on solid color backgrounds and boxed style which is most appropriate when the component is placed on top of a vivid image to improve the readability of its content.
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## Date Picker Input Sizing
+
+All Date Picker input types come in three sizes in order to match the corresponding sizes of the Date Picker component:
+- Large
+- Medium
+- Small
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+
+## Date Picker Input States
+
+The Date Picker input supports seven user interaction states: **Idle**, **Idle & Hover**, **Idle & Disabled**, **Filled**, **Filled & Hover**, **Filled & Disabled** and **Focused**, along with three validation states: **Success**, **Warn** and **Error**.
+
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+## Date Picker Layout
+
+The Date Picker supports a Dialog layout with Horizontal and Vertical orientation, as well as a Dropdown layout to facilitate different modes of picking dates, casting different shadows to be more easily distinguished from each other. Notice that Dialog layouts come with a Header that you may hide in Figma by switching off the boolean `Header` property and the layout will adjust itself accordingly thanks to the added auto layout.
+
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+<Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />
+
+In Figma, you can display action buttons at the bottom of the Date Picker by enabling the `Action Buttons` boolean property.
+
+<Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />
+
+## Multiview Variants
+
+The Date Picker includes a Multiview option to display two months side by side. In Figma, you can enable this with the `Multiview` boolean property and select either horizontal or vertical orientation using the `Orientation` property.
+
+<Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" />
+<Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" />
+
+## Content
+
+In Figma the Date Picker offers a `View` property that allows you to switch between Day, Month, or Year views, making it easier to display each major date segment.
+
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+<Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" />
+<Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" />
+
+## Week Start
+
+We support the two most common scenarios for first day of the week: Sunday and Monday. In Figma you can select the start of the week from the `Week Start` property.
+
+<Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />
+<Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" />
+
+## Week Numbers
+
+The Date Picker has the same built-in support for Week Numbers as the Calendar. If you prefer not to show this part of the UI, simply switch off the boolean `Week Numbers` property in Figma and the layout will adjust itself accordingly thanks to the added auto layout.
+
+<Image src={img18} densities={[1, 2]} width={Math.round(img18.width / 2)} alt="" class="responsive-img" />
+
+## Selection
+
+Akin to the Calendar, the Date Picker lets you pick between three selection modes: **Single Day** limiting the user to be able to select only one date, **Multiple Days** allowing selection of random dates, and **Range** providing means to select all dates between a start and end date.
+
+<Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />
+<Image src={img19} densities={[1, 2]} width={Math.round(img19.width / 2)} alt="" class="responsive-img" />
+<Image src={img20} densities={[1, 2]} width={Math.round(img20.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Date Picker comes with styling flexibility through the various options for header background and title colors, as well as text colors for the selected and current date, month or year.
+
+<Image src={img21} densities={[1, 2]} width={Math.round(img21.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+As a good practice, dim the rest of the UI only when you use the  Dialog type Date Picker.
+
+| Do                                                                                     | Don't                                                                                      |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| <Image src={img22} densities={[1, 2]} width={Math.round(img22.width / 2)} alt="" class="responsive-img" /> | <Image src={img23} densities={[1, 2]} width={Math.round(img23.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img24} densities={[1, 2]} width={Math.round(img24.width / 2)} alt="" class="responsive-img" /> | <Image src={img25} densities={[1, 2]} width={Math.round(img25.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Calendar](/components/calendar)
+- [Input](/components/input)
+- [Time Picker](/components/time-picker)
+- [Form Pattern](/patterns/form)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

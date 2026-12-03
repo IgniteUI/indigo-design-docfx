@@ -1,0 +1,100 @@
+---
+title: Button - Design System Component
+description: The Button Component is used to represent a simple action.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/button_demo@2x.png';
+import img2 from '@images/button_types@2x.png';
+import img3 from '@images/button_sizes@2x.png';
+import img4 from '@images/button_disabled@2x.png';
+import img5 from '@images/button_states@2x.png';
+import img6 from '@images/button_templates@2x.png';
+import img7 from '@images/button_styling@2x.png';
+import img8 from '@images/button_do1@2x.png';
+import img9 from '@images/button_dont1@2x.png';
+import img10 from '@images/button_do2@2x.png';
+import img11 from '@images/button_dont2@2x.png';
+import img12 from '@images/button_do3@2x.png';
+import img13 from '@images/button_dont3@2x.png';
+
+# Button
+
+Use the Button Component to represent the trigger for a simple action that the user can take. Buttons are used in cards, dialogs, forms, and many other components and patterns. The Button is visually identical to the [Ignite UI for Angular Button Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/button)
+
+## Button Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Type
+
+Five types of Buttons are supported:
+
+- A more prominent **Contained Button** with color fill and shadow that emphasizes an action.
+- A less prominent **Outlined Button** with color outline appropriate for the majority of actions.
+- A very subtle **Flat Button** that is typically used for the least important actions.
+- A very prominent **Floating Action Button (Fab)** with color fill and shadow that is used once per screen to strongly emphasize the main action.
+- An **Icon Button** for actions that are represented only with an icon. Icon Buttons can also be Contained, Outlined, Flat and Fab type.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Size
+
+All Button types are available in three sizes:
+- Large
+- Medium
+- Small
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Interaction States
+
+You may also insert each button in a disabled state because they all support both Enabled and Disabled variants. In Figma you can switch between the two using a boolean operation from the properties panel.
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## States
+
+In Figma the Enabled buttons support **Idle**, Hover, Focused and Focused & Hover states which can be switched between by changing the `State` property.
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Layout Template
+
+Contained, Outlined, Flat, and Floating Action Buttons support flexible icon and label templates. In Figma, to show or hide the icons, you can use the `Left Icon` and `Right Icon` boolean properties. If you want to have an Icon Button, you can set the `Content` property to Icon.
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Buttons come with styling flexibility through the various options for the background, label, and icon colors.
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+When the content of a Button contains a label, it must be uppercase and with a thicker (usually Medium or Semi-bold) font treatment. When more than one Button is needed for a layout, size them with equal height and arrange them on the same horizontal plane next to each other with sufficient space on both sides to avoid erroneous taps and clicks. In such layouts, avoid combining the different types of buttons. Preferably, you'll want to choose one and use it consistently for all actions that belong in that section of the UI.
+
+| Do                                                                             | Don't                                                                              |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> | <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" /> | <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Button Group](/components/button-group)
+- [Card](/components/card)
+- [Dialog](/components/dialog)
+- [Snackbar](/components/snackbar)
+- [Time Picker](/components/time-picker)
+- [AV Player Pattern](/patterns/av)
+- [File Upload Pattern](/patterns/file-upload)
+- [Form Pattern](/patterns/form)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.
+

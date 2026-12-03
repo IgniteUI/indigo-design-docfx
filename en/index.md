@@ -1,3 +1,0 @@
----
-title: Infragistics Design System
----

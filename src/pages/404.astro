@@ -1,0 +1,18 @@
+---
+import DocsLayout from 'igniteui-astro-components/layouts/DocsLayout.astro';
+import IndigoSubHeader from '../components/IndigoSubHeader.astro';
+import '../styles/indigo.css';
+
+const jp = process.env.DOCS_LANG === 'jp';
+const start = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/getting-started`;
+---
+
+<DocsLayout title={jp ? 'ページが見つかりません' : 'Page not found'} hasSidebar={false} is404>
+  <meta slot="head" name="robots" content="noindex" />
+  <IndigoSubHeader slot="subheader" />
+  <h1>{jp ? 'ページが見つかりません' : 'Page not found'}</h1>
+  <p>
+    {jp ? 'このページは移動または削除されました。' : 'This page has moved or no longer exists.'}
+    <a href={start}>{jp ? 'はじめに' : 'Go to Getting Started'}</a>
+  </p>
+</DocsLayout>

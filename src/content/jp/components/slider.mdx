@@ -1,0 +1,60 @@
+---
+title: Slider - デザイン システム コンポーネント
+description: Slider コンポーネントは、ユーザーの単一の値や範囲の選択をサポートします。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular デザイン システム, Figma からコードをエクスポート, Angular 用のデザイン キット, Figma HTML, Figma to HTML, Figma UI キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/slider_demo@2x.png';
+import img2 from '@images/slider_onethumb@2x.png';
+import img3 from '@images/slider_enabled@2x.png';
+import img4 from '@images/slider_disabled@2x.png';
+import img5 from '@images/slider_styling@2x.png';
+import img6 from '@images/slider_do1@2x.png';
+import img7 from '@images/slider_dont1@2x.png';
+import img8 from '@images/slider_do2@2x.png';
+import img9 from '@images/slider_dont2@2x.png';
+
+# Slider (スライダー)
+
+Slider コンポーネントは、単一値の選択や両値の最後を選択して値範囲の指定が可能です。Slider は、[Ignite UI for Angular Slider コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/slider/slider.html)と視覚的に同じものです。
+
+## Slider のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## タイプ
+
+Slider を使用すると、ユーザーは 2 つのタイプ - **Continuous (連続)** と Discrete (離散不連続) - から選択できます。Figma では、右側のプロパティ パネルの `Type` プロパティを使用して切り替えることができます。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## つまみ
+
+Slider は、単一値の選択に**つまみ**と範囲を指定するための **2 つのつまみ**を提供します。Figma では、右側のプロパティ パネルの `Variant` プロパティを使用して切り替えることができます。また、`Lower Thumb` プロパティと `Upper Thumb` プロパティからつまみの値を指定したり、つまみのラベルで手動で調整したりすることもできます。
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## 状態
+
+Slider は、値の変更が可能かどうかを設定する **Enabled (有効)**/**Disabled (無効)** の状態をサポートします。Figma では、右側のプロパティ パネルの `Disabled` ブール値プロパティを使用して、2 つを切り替えることができます。
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Slider は、さまざまなオプションを通じてラベル背景、つまみ、トラック、ベース トラックの色を柔軟にスタイル設定できます。
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+Slider トラックの色は、常にトラックのベースの色よりも強調する必要があり、単一値と範囲の両方の Sliders は一貫してスタイルを設定する必要があります。
+
+| 良い例                            | 悪い例                           |
+| ----------------------------- | ------------------------------- |
+| <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> |
+
+コミュニティに参加して新しいアイデアをご提案ください。

@@ -1,0 +1,112 @@
+---
+title: Select - Design System Component
+description: The Select Component allows a single selection from a list of items placed in a dropdown.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/select_demo@2x.png';
+import img2 from '@images/select_border@2x.png';
+import img3 from '@images/select_box@2x.png';
+import img4 from '@images/select_sizeborder@2x.png';
+import img5 from '@images/select_sizebox@2x.png';
+import img6 from '@images/select_interaction@2x.png';
+import img7 from '@images/select_states@2x.png';
+import img8 from '@images/select_validation@2x.png';
+import img9 from '@images/select_prefix@2x.png';
+import img10 from '@images/select_suffix@2x.png';
+import img11 from '@images/select_prefixandsuffix@2x.png';
+import img12 from '@images/select_styling@2x.png';
+import img13 from '@images/select_do1@2x.png';
+import img14 from '@images/select_dont1@2x.png';
+import img15 from '@images/select_do2@2x.png';
+import img16 from '@images/select_dont2@2x.png';
+
+# Select
+
+Use the Select Component to let the user choose a single option from a scrollable list of items placed in a dropdown. The Select is a type of input for users to submit data. If your scenario requires the selection of multiple items, you should use the [Combo](/components/combo) instead. The Select is visually identical to the [Ignite UI for Angular Select Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/select).
+
+## Select Demo
+
+The Select is built by combining an input containing the current selection with a dropdown that appears to let you select an item.
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Input Type
+
+The Select supports the same two input types typical for the [Input](/components/input) component: a border type for a more structured perception on solid color backgrounds, and a boxed type that is most appropriate when placed on top of a vivid image to improve readability.
+
+| Border | Box |
+| ------- | ------- |
+| <Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" /> | <Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" /> |
+
+## Size
+
+The Select component is available in three sizes:
+- Large 
+- Medium 
+- Small
+
+The Dropdown automatically adjusts its dimensions to match the selected size variant.
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Interaction State
+
+In Figma, both border and box type Select inputs can be set to a Disabled state using the properties panel.
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## State
+
+The Select component supports five states for the enabled variants: **Idle**, **Idle & Hover**, **Filled**, **Filled & Hover** and **Focused**, as well as three validation states: **Success**, **Warn**, and **Error**. From the properties panel, you can easily change the Select’s state and toggle the Dropdown’s visibility, while within the nested Dropdown component, you can further customize its content. These flexibility enhancements afford a more dynamic interaction design that can seamlessly flow into high-fidelity prototyping.
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> 
+
+Every experienced designer uses constraints wisely to limit the user input and avoid invalid states, hence the availability of validation styles. Through the available validation styles, the Select is consistent with the standard [Input](/components/input) and equipped for sophisticated designs that display success, warning, and error visuals.
+
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> 
+
+In Figma you can switch between all the states using the `State` property from the properties panel.
+
+## Layout
+
+The Select has rich support for Prefix and Suffix through a combination of text and icons. In Figma, removing the Prefix or Suffix can be achieved in the properties panel by switching them on or off.
+
+| Prefix | Suffix | Prefix and Suffix |
+| ------- | ------- | ------- |
+| <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> |  <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> |
+
+## Dropdown
+
+The Select utilizes the Dropdown component in its structure, in order to display available options. If you'd like to learn more about its available configurations, visit the [Dropdown](/components/dropdown) page.
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Select comes with the combined styling flexibility of its input and dropdown items. The user can experiment with different styles and colors for the text and for the input. For the dropdown items, one may change their background and text colors.
+
+<Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+When using the Select, its input and dropdown should have the same width and their left and right borders should match. When the Select is focused, the dropdown is shown above or below the input, never over the input, since the user should always be informed about the current selection. Once an item from the list is selected, the dropdown gets hidden. The dropdown on the other hand should be on top of other content that is on the same surface as the Select input. The Select doesn't push content as the expansion panel does.
+
+| Do                                                                           | Don't                                                                            |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" /> | <Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> | <Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Combo](/components/combo)
+- [Dropdown](/components/dropdown)
+- [Input](/components/input)
+- [Form Pattern](/patterns/form)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

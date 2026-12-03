@@ -1,0 +1,152 @@
+---
+title: インタラクション オプション
+description: ホットスポット、ユーザー操作、ナビゲーション、トランジションを説明します。
+keywords: UX デザイン, プロトタイプ, コメント, インタラクション
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/interaction_options_1@2x.png';
+import img2 from '@images/interaction_options_hotspot_tooltip@2x.png';
+import img3 from '@images/interaction_options_hotspot_duplicate@2x.png';
+import img4 from '@images/interaction_options_navigate@2x.png';
+import img5 from '@images/interaction_options_goback@2x.png';
+import img6 from '@images/interaction_options_openurl@2x.png';
+import img7 from '@images/interaction_options_interaction_panel@2x.png';
+import img8 from '@images/interaction_options_durations@2x.png';
+
+# インタラクション オプション
+
+このトピックはインタラクションについて説明します。以下は主なトピックです。
+
+- [ホットスポット](#ホットスポット)
+- [ユーザー操作](#ユーザー操作)
+- [ナビゲーション](#ナビゲーション)
+- [トランジション](#トランジション)
+
+<br />
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+<br />
+
+プロトタイプの作成と公開については、「[プロトタイプの作成](/prototyping/creating-a-prototype)」 トピックを参照してください。
+
+## ホットスポット
+
+ホットスポットは、ユーザーがプロトタイプでナビゲーションをトリガーできるスクリーンのエリアです。
+
+### ホットスポットの作成
+
+ホットスポットの作成は、スクリーンのポイント上にクリック + ドラッグします。
+
+<div class="divider--half"></div>
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+
+ホットスポットを重ねる場合は、CTRL + クリック + ドラッグします。
+
+### ホットスポットの複製
+
+プロトタイプの複数のスクリーンで繰り返しインタラクションを使用できます。
+手順は、ホットスポットを作成、次にインタラクションを追加して複製します。
+
+<div class="divider--half"></div>
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+
+## ユーザー操作
+
+インタラクションは、プロトタイプでナビゲーションをトリガーするユーザー操作です。
+
+### ユーザー操作とは?
+
+以下のインタラクションが可能です。
+
+- タップ
+- スワイプ
+- 長押し
+- ダブル タップ
+
+## ナビゲーション
+
+ユーザーがインタラクティブに操作した場合のプロトタイプの動作です。
+
+### 他のスクリーンへ移動
+
+よく利用されているインタラクションは、プロトタイプ内の他のスクリーンへの移動です。
+
+<div class="divider--half"></div>
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+
+### 戻る
+
+プロトタイプのナビゲーション履歴で前のスクリーンへ移動します。
+
+<div class="divider--half"></div>
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+
+### URL を開く
+
+プロトタイプ以外の URL へ移動します。
+
+<div class="divider--half"></div>
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+
+## トランジション
+
+プロトタイプのスクリーン間のトランジションに使用するアニメーションを選択します。アニメーション トランジションを使用しないという選択もできます。
+
+- なし
+- フェード
+- 反転
+- スライド
+- プッシュ
+
+<div class="divider--half"></div>
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+
+アニメーションを反転、スライド、プッシュする方向も選択できます。
+
+### 期間
+
+スクリーン間をトランジションする期間を選択します。
+
+- 遅い: 450 ミリ秒
+- 標準: 300 ミリ秒
+- 速い: 150 ミリ秒
+
+<div class="divider--half"></div>
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>
+<div class="divider--half"></div>

@@ -1,0 +1,89 @@
+---
+title: Dropdown - Design System Component
+description: The Dropdown Component allows selection of a single item from a collection.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Figma to Angular, Export code from Figma, Figma to HTML, Figma HTML, Figma UI kits, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/dropdown_demo@2x.png';
+import img2 from '@images/dropdown_large@2x.png';
+import img3 from '@images/dropdown_medium@2x.png';
+import img4 from '@images/dropdown_small@2x.png';
+import img5 from '@images/dropdown_header_item@2x.png';
+import img6 from '@images/dropdown_item_idle@2x.png';
+import img7 from '@images/dropdown_item_hover@2x.png';
+import img8 from '@images/dropdown_item_focused@2x.png';
+import img9 from '@images/dropdown_item_disabled@2x.png';
+import img10 from '@images/dropdown_item_selected@2x.png';
+import img11 from '@images/dropdown_item_selected_hover@2x.png';
+import img12 from '@images/dropdown_item_selected_focused@2x.png';
+import img13 from '@images/dropdown_item_label@2x.png';
+import img14 from '@images/dropdown_item_icon@2x.png';
+import img15 from '@images/dropdown_item_two_icons@2x.png';
+import img16 from '@images/dropdown_styling@2x.png';
+import img17 from '@images/dropdown_do1@2x.png';
+import img18 from '@images/dropdown_dont1@2x.png';
+
+# Dropdown
+
+Use the Dropdown Component to let the user select an item from a collection that is displayed upon user interaction in a scrollable list. Only one item can be selected at a time and if your scenario requires the selection of multiple items, you should use the [Combo](/components/combo) instead. The Dropdown is visually identical to the [Ignite UI for Angular Dropdown Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/drop_down)
+
+## Dropdown Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Sizes
+
+The Dropdown comes in three sizes: Large, Medium, and Small.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## Items
+
+The Dropdown supports two types of items: header and item, which are available in three sizes: Large, Medium and Small. Through headers it is possible to organize the other items in groups.
+
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Item States
+
+The Dropdown items support seven different states: **Idle**, **Hover**, **Disabled**, **Focused**, **Selected**, **Selected & Hover** and **Selected & Focused**. In Figma the states are different variants that can be achieved by changing the `State` property and/or the boolean properties for Selected and Disabled.
+
+|  | Idle | Hover | Focused | Disabled |
+|  | ---- | ----- | ------- | -------- |
+|  | <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> | <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> |
+| Selected | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> | <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> | <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" /> |
+
+
+## Item Layout Template
+
+The Dropdown Item supports flexible icon and label templating. In Figma, you can add prefix and suffix icons to your Dropdown by selecting one or more items and enabling the `Prefix Icon` and/or `Suffix Icon` properties.
+
+<Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" />
+<Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" /> 
+<Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> 
+
+## Styling
+
+The Dropdown comes with styling flexibility for its background color, as well as various options related to the elements it contains such as item and header background and text colors.
+
+<Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+When using the Dropdown you should always show it on top of the content that follows the item which triggers its display. Dropdowns don't push content like an expansion panel would.
+
+| Do                                                                                 | Don't                                                                                  |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| <Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" /> | <Image src={img18} densities={[1, 2]} width={Math.round(img18.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Combo](/components/combo)
+- [Select](/components/select)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

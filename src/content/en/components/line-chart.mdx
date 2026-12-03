@@ -1,0 +1,112 @@
+---
+title: Line Chart - Design System Component
+description: The Line Chart Component shows data as a series of points connected by straight lines.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Ignite UI for Angular, Figma to Angular, Angular, Angular Design System, Export code from Figma, Design Kits for Angular, Figma HTML, Figma to HTML, Figma UI kits
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/line_chart_demo@2x.png';
+import img2 from '@images/line_chart_no_title@2x.png';
+import img3 from '@images/line_chart_legend_square@2x.png';
+import img4 from '@images/line_chart_legend_circle@2x.png';
+import img5 from '@images/line_chart_legend_line@2x.png';
+import img6 from '@images/line_area_chart_three_series@2x.png';
+import img7 from '@images/line_area_chart_tooltip-off@2x.png';
+import img8 from '@images/line_area_chart_tooltip-on@2x.png';
+import img9 from '@images/line_chart_yaxis@2x.png';
+import img10 from '@images/line_chart_gridlines@2x.png';
+import img11 from '@images/line_chart_one_series@2x.png';
+import img12 from '@images/line_chart_two_series@2x.png';
+import img13 from '@images/line_chart_three_series@2x.png';
+import img14 from '@images/line_chart_styling@2x.png';
+import img15 from '@images/line_chart_do1@2x.png';
+import img16 from '@images/line_chart_dont1@2x.png';
+
+# Line Chart
+
+ A Line Chart is a type of category line graph that shows the continuous data values represented by points connected by straight line segments of one or more quantities over a period of time. It’s often used to show trends and perform comparative analysis. The Y-Axis (labels on the left side) shows numeric values, while the X-Axis (labels at the bottom) shows a time-series or comparison category. You can include one or more data sets to compare, which would render as multiple lines in the chart. The Line Chart is identical to the [Spline Chart](/components/spline-chart) in all aspects except that the line connecting data points does not have spline interpolation and smoothing for improved presentation of data. The Line Chart is visually identical to the [Ignite UI for Angular Line Chart Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/charts/types/line-chart)
+
+
+
+## Line Chart Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+The Line Chart has Title, Legend, and Chart Area, where you may choose between Idle and Hover states. It also supports two chart types: Line and Area with a number of Series Amount configurations and allows to adjust the Legend accordingly.
+
+## Title
+
+The Line Chart has a title that can be changed or hidden if not needed. In Figma you can hide the title by switching off the `Title` boolean property and thanks to the auto layout feature, the chart's layout will adjust itself accordingly.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Legend
+
+The Line Chart comes with a Legend to show the number of series in it and what they represent. The Legend in Figma is built using auto layout, meaning you can show/hide series items from the layers panel and the content will adjust itself accordingly. You can also fully hide it by switching off the boolean property `Legend`. Legend items' shape is also configurable via the `Icon Type` property of the Series and can be set to Square, Circle or Line.
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Chart Type
+
+The Chart Type allows switching between **Line** and **Area**, from the `Area Fill` boolean property. The latter one has the area between the X-axis and the line filled with the series' color. Area charts are used to represent how big of a change there is and what the trend is over time.
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+## State
+
+The Line Chart has two states - Idle and Hover. In Figma you can switch between the two states by selecting the nested Chart Type component from the layers panel and switching on/off the boolean property `Hover Tooltip` from the properties panel. In the Hover state a tooltip, giving information about the series' values at this point, is shown upon hovering over a data point.
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+## Y-Axis
+
+The Y-axis of the Line Chart comprises of a Title, Labels, and the Axis itself. The Title and the Labels are configurable and to hide a label simply hide it from the layers panel in Figma. By default, the Y-axis is hidden. To make it visible go to the layers panel, find the Y-axis line and show it. If you want to hide all elements at once, hide the nested Y-axis component from the layers panel.
+
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+
+## Gridlines
+
+The Line Chart has built-in Gridlines to make it easier to visually trace a data point to a value on the Y-axis. In Figma you can show/hide them by selecting the nested Chart Type component and switching on/off the boolean property `Gridlines` from the properties panel.
+
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+
+## Series Amount
+
+The Line Chart comes with a selection of **one**, **two**, and **three** (by default) series that will be rendered in the Chart Area. This is also valid for the Area type. You can show/hide as many series as you need by selecting the nested Chart Type component in the layers panel and switching on/off the boolean properties for the series and the series markers (e.g. `Series 3` and `Series 3 Markers`). You should also adjust the series appropriately in the legend by showing/hiding them from the layers panel.
+
+<Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />
+<div class="divider--half"></div>
+<Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+First and foremost, the Line Chart lets you change the color of the series. It is recommended to use only colors from the palette for data visualizations with nuances named series.1, series.2 and so on till series.10. You may also change the colors of the vertical and horizontal axis, the gridlines, as well as the chart area background and border colors. Titles, labels, annotation values etc. are also customizable via the available text styles in the **Indigo.Design System**.
+
+<Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+Use the Line Chart when you have a continuous data set and want to see the amount of change over a period of time. If you use time to represent the change in the category you should always set it on the horizontal axis. Always start the Y-Axis at 0 so data comparison is accurate and order time-series data from left to right. Use proper aspect ratio to minimize dramatic slope drops. When there is more than one series in the chart they should use different colors to be distinguishable. Using a legend to signify what they represent is considered to be best practice.
+
+
+ | Do                                                                                             | Don't                                                                                              |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> | <Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> | 
+
+## Additional Resources
+
+Related topics:
+
+- [Spline Chart](/components/spline-chart)
+- [Step Chart](/components/step-chart)
+- [Column Chart](/components/column-chart)
+- [Pie Chart](/components/pie-chart)
+- [Skeleton Charts](/components/skeleton-charts)
+
+Our community is active and always welcoming to new ideas.

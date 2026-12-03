@@ -1,0 +1,84 @@
+---
+title: List - Design System Component
+description: The List Component provides means to browse and interact with a vertical collection of rows of data.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Figma to Angular, Export code from Figma, Figma to HTML, Figma HTML, Figma UI kits, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/list_demo@2x.png';
+import img2 from '@images/list_one-line_item@2x.png';
+import img3 from '@images/list_two-line_item@2x.png';
+import img4 from '@images/list_styling@2x.png';
+import img5 from '@images/list_do1@2x.png';
+import img6 from '@images/list_dont1@2x.png';
+import img7 from '@images/list_do2@2x.png';
+import img8 from '@images/list_dont2@2x.png';
+import img9 from '@images/list_do3@2x.png';
+import img10 from '@images/list_dont3@2x.png';
+
+# List
+
+Use the List Component to let the user browse and interact with a continuous, vertical collection of templatable items containing text, icons, and images, as well as components such as buttons and avatars among others. The List is visually identical to the [Ignite UI for Angular List Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/list)
+
+## List Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Type
+
+The List can be inserted in a preset with One-line Item List or with Two-line Item List, both initially containing **ten** items.
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Using the List in Figma
+
+Lists are a continuous group of rows showing information containing primary data and secondary actions, represented by text and icons. In Figma, Auto Layout is used to create the list, which automatically adjusts the layout and spacing based on the content. If a list requires fewer items, the unnecessary items should be hidden manually. To design a list with more items, the List component needs to be detached by selecting `Detach Instance` from the contextual menu and then increasing the list items by duplicating an existing one. Always place List Items under their relative Headers with consistent horizontal width and alignment, and make sure there are no gaps between the items.
+
+| Layer         | Use                                                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🚫 componentVersion &nbsp;  | A special locked layer starting with a prohibited icon. This layer is required by the code generation and you should avoid deleting or modifying it. |
+| 🚫 metadata   | A special locked layer starting with a prohibited icon. This layer is required by the code generation and you should avoid deleting or modifying it. |
+| List Header   | An instance of a list header item                                                                                                                    |
+| 1 Item        | An instance of a one-line/two-line list item                                                                                                                  |
+| 2 Item        | An instance of a one-line/two-line list item                                                                                                                  |
+| 3 Item        | An instance of a one-line/two-line list item                                                                                                                  |
+| 4 Item        | An instance of a one-line/two-line list item                                                                                                                  |
+| 5 Item        | An instance of a one-line/two-line list item                                                                                                                  |
+| 6 Item        | An instance of a one-line/two-line list item                                                                                                                  |
+| 7 Item        | An instance of a one-line/two-line list item                                                                                                                  |
+| 8 Item        | An instance of a one-line/two-line list item                                                                                                                  |
+| 9 Item        | An instance of a one-line/two-line list item                                                                                                                  |
+| 10 Item       | An instance of a one-line/two-line list item                                                                                                                  |
+
+## Styling
+
+The List comes with styling flexibility through the options available for background color and the different elements used in the List Items, such as icons and text, as well as components like Avatar, Badge, Checkbox, Icon, Progress, Switch, etc. with their own styling capabilities.
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+The List and List Items have their own design specifics, but most importantly, one should always remember that the List is a collection of similar items usually following a common template. Therefore, avoid combining multiple templates within the same list. Also, avoid hiding elements, and instead provide placeholders or empty elements if a certain type of content is missing. Last but not least, pay special attention to the alignment of the elements constituting the template, as they must be able to form perceived vertical continuity.
+
+| Do                                                                         | Don't                                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| <Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" /> | <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> | <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Avatar](/components/avatar)
+- [Badge](/components/badge)
+- [Checkbox](/components/checkbox)
+- [Icon](/components/icon)
+- [List Item](/components/list-item)
+- [Lists Pattern](/patterns/lists)
+- [Progress](/components/progress)
+- [Skeleton List](/components/list-skeleton)
+- [Switch](/components/switch)
+
+Our community is active and always welcoming to new ideas.

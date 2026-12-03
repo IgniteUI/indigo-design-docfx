@@ -1,0 +1,120 @@
+---
+title: Card - Design System Component
+description: The Card Component Symbol contains images and text outlining a single object, enhanced with relevant actions.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Figma to Angular, Export code from Figma, Figma to HTML, Figma UI kits, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma HTML
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/card_demo@2x.png';
+import img2 from '@images/card_media_image@2x.png';
+import img3 from '@images/card_header@2x.png';
+import img4 from '@images/card_content@2x.png';
+import img5 from '@images/card_actions_buttons_icons@2x.png';
+import img6 from '@images/card_media_worldmap@2x.png';
+import img7 from '@images/card_media_nav@2x.png';
+import img8 from '@images/card_content_paragraph@2x.png';
+import img9 from '@images/card_content_array@2x.png';
+import img10 from '@images/card_actions_just_buttons_icons@2x.png';
+import img11 from '@images/card_actions_icons_buttons@2x.png';
+import img12 from '@images/card_actions_just_icons_buttons@2x.png';
+import img13 from '@images/card_actions_buttons_right@2x.png';
+import img14 from '@images/card_actions_buttons_left@2x.png';
+import img15 from '@images/card_actions_just_buttons_right@2x.png';
+import img16 from '@images/card_actions_just_buttons_left@2x.png';
+import img17 from '@images/card_actions_icons_right@2x.png';
+import img18 from '@images/card_actions_icons_left@2x.png';
+import img19 from '@images/card_actions_just_icons_right@2x.png';
+import img20 from '@images/card_actions_just_icons_left@2x.png';
+import img21 from '@images/card_styling@2x.png';
+import img22 from '@images/card_do1@2x.png';
+import img23 from '@images/card_dont1@2x.png';
+import img24 from '@images/card_do2@2x.png';
+import img25 from '@images/card_dont2@2x.png';
+
+# Card
+
+Use the Card Component to display information for a single object through an image, map, or other media content, as well as text, allowing relevant quick actions to be triggered such as sharing, liking, bookmarking, etc. It usually works as an overview and entry point for more detailed information. Cards with various content and layout can be combined to create a dashboard. The Card is visually identical to the [Ignite UI for Angular Card Component](https://www.infragistics.com/products/ignite-ui-angular/angular/components/card)
+
+## Card Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Areas
+
+The Card has four distinct areas: `image` at the top to show picture or map media, `header` which holds a combination of thumbnail Avatar, Title, and Subtitle, `content` which holds text paragraphs and an image array detailing the Card, and `actions` which serve as a toolbar with quick actions related to the Card.
+
+|         |                                                                                                |
+| ------- | ---------------------------------------------------------------------------------------------- |
+| image   | <Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" /> |
+| header  | <Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" /> |
+| content | <Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" /> |
+| actions | <Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" /> |
+
+## Image
+
+The image area supports collection of nine variants: 6 continent maps for the populated world areas, one World Map, one Navigation Map, and an Image.
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Header
+
+The Card header supports various layouts, including an Avatar Thumbnail, Title, and Subtitle elements.
+In Figma, the auto layout adjusts the card layout based on the selected properties for the `header` element from the side panel.
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Content
+
+The content supports a Paragraph for a short description text and an Array of shortcuts like Contacts.
+
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+
+## Actions
+
+- In **Figma**, the Card actions come in four different layouts: **Buttons+Icons**, the inverse **Icons+Buttons** both containing two Flat buttons and three Icons, and variants with **Only Buttons** and **Only Icons**. Every layout has a Justified variant which ensures that the elements are evenly spaced and are built with constraints for responsive behavior. The other four use auto layout for automatic layout adjustments. Additionally, there is a `Content Position` property that allows you to define the positions of the Buttons and Icons specifically for the **Only Buttons** and **Only Icons** variants.
+
+|                   |  Justified Actions **Off**                                            |  Justified Actions **On**                                             |
+| ----------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Buttons + Icons   | <Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" /> | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> |
+| Icons + Buttons   | <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> | <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" /> |
+| Only Buttons      | <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" /> <div class="divider--half"></div> <Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" /> | <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> <div class="divider--half"></div> <Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> |
+| Only Icons        | <Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" /> <div class="divider--half"></div> <Image src={img18} densities={[1, 2]} width={Math.round(img18.width / 2)} alt="" class="responsive-img" /> | <Image src={img19} densities={[1, 2]} width={Math.round(img19.width / 2)} alt="" class="responsive-img" /> <div class="divider--half"></div> <Image src={img20} densities={[1, 2]} width={Math.round(img20.width / 2)} alt="" class="responsive-img" /> |
+
+
+## Card Layout
+
+Through the use of auto layout in Figma, the Card can produce various layouts by excluding certain areas or elements within them to support a variety of distinct cards based upon the same Component initially.
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Styling
+
+The Card comes with styling flexibility through the various options available for image, header, content, and actions areas such as text styles, icon types, and colors, as well as button colors and the possibility to choose a Card background color.
+
+<Image src={img21} densities={[1, 2]} width={Math.round(img21.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+The Card usually works as an overview UI and an entry point for more detailed information. Avoid clogging it with too much information and as you create dashboards with it, size and arrange the Cards consistently in order to form a layout grid with equal horizontal and vertical gaps between cards.
+
+| Do                                                                         | Don't                                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| <Image src={img22} densities={[1, 2]} width={Math.round(img22.width / 2)} alt="" class="responsive-img" /> | <Image src={img23} densities={[1, 2]} width={Math.round(img23.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img24} densities={[1, 2]} width={Math.round(img24.width / 2)} alt="" class="responsive-img" /> | <Image src={img25} densities={[1, 2]} width={Math.round(img25.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Avatar](/components/avatar)
+- [Button](/components/button)
+- [Icon](/components/icon)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

@@ -1,0 +1,33 @@
+{
+  "links": [
+    {
+      "label": "How to Buy",
+      "href": "https://www.infragistics.com/products/indigo-design/pricing"
+    },
+    {
+      "label": "Sign In",
+      "href": "https://cloud.indigo.design/login",
+      "cta": true,
+      "secondary": true
+    },
+    {
+      "label": "Sign Up For Free",
+      "href": "https://cloud.indigo.design/register",
+      "cta": true
+    }
+  ],
+  "environment": {
+    "development": {
+      "infragisticsBaseUrl": "https://staging.infragistics.com",
+      "GTMContainerId": "GTM-WLXLBZD"
+    },
+    "staging": {
+      "infragisticsBaseUrl": "https://staging.infragistics.com",
+      "GTMContainerId": "GTM-NCKNPN"
+    },
+    "production": {
+      "infragisticsBaseUrl": "https://www.infragistics.com",
+      "GTMContainerId": "GTM-T65CF7"
+    }
+  }
+}

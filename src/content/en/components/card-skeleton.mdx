@@ -1,0 +1,91 @@
+---
+title: Skeleton Card - Design System Component
+description: The Skeleton Card is a representation of a Card component that is shown while data is being loaded in the background to provide content for a collection of cards.
+keywords: Design Systems, Design Systems UX, UI kit, Figma, Figma to Angular, Export code from Figma, Figma to HTML, Figma UI kits, Ignite UI for Angular, Angular, Angular Design System, Design Kits for Angular, Figma HTML
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/card_skeleton_demo@2x.png';
+import img2 from '@images/card_skeleton_media@2x.png';
+import img3 from '@images/card_skeleton_header@2x.png';
+import img4 from '@images/card_skeleton_content_paragraph@2x.png';
+import img5 from '@images/card_skeleton_content_array@2x.png';
+import img6 from '@images/card_skeleton_actions_buttons_icons@2x.png';
+import img7 from '@images/card_skeleton_actions_just_buttons_icons@2x.png';
+import img8 from '@images/card_skeleton_actions_icons_buttons@2x.png';
+import img9 from '@images/card_skeleton_actions_just_icons_buttons@2x.png';
+import img10 from '@images/card_skeleton_actions_buttons_right@2x.png';
+import img11 from '@images/card_skeleton_actions_buttons_left@2x.png';
+import img12 from '@images/card_skeleton_actions_just_buttons_right@2x.png';
+import img13 from '@images/card_skeleton_actions_just_buttons_left@2x.png';
+import img14 from '@images/card_skeleton_actions_icons_right@2x.png';
+import img15 from '@images/card_skeleton_actions_icons_left@2x.png';
+import img16 from '@images/card_skeleton_actions_just_icons_right@2x.png';
+import img17 from '@images/card_skeleton_actions_just_icons_left@2x.png';
+import img18 from '@images/card_skeleton_do@2x.png';
+import img19 from '@images/card_skeleton_dont@2x.png';
+
+# Skeleton Card
+
+Use the Skeleton Card Component to layout the same type of information that you would in the standard one, but to also indicate an application state when no data is present at the moment e.g. when data is loaded from a remote data source and there is either lack of connectivity, or it takes some time. The Skeleton Card is just a visual representation of a [Card](/components/card) with a known layout, but without any data to show.
+
+## Skeleton Card Demo
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Areas
+
+The Skeleton Card supports the same four areas like the standard [Card](/components/card): `image`, `header`, `content`, and `actions`. 
+
+## Image
+
+The skeleton image area supports an Image, covering the maps available in the standard [Card](/components/card).
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+
+## Header
+
+The skeleton header is consistent with that of the standard [Card](/components/card).
+
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+
+## Content
+
+The content area supports a Paragraph for a short description text and an Array of shortcuts like Contacts.
+
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## Actions
+
+The skeleton actions map to the same layouts that can be found in the standard [Card](/components/card). They are also defined with auto layout in Figma, letting you select the type from the Design tab in the right sidebar.
+
+|                   |  Justified Actions **Off**                                            |  Justified Actions **On**                                             |
+| ----------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Buttons + Icons   | <Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" /> | <Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" /> |
+| Icons + Buttons   | <Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" /> | <Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" /> |
+| Only Buttons      | <Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" /> <div class="divider--half"></div> <Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" /> | <Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" /> <div class="divider--half"></div> <Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" /> |
+| Only Icons        | <Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" /> <div class="divider--half"></div> <Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" /> | <Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" /> <div class="divider--half"></div> <Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" /> |
+
+## Skeleton Card Layout
+
+Through the use of an auto layout in Figma, the Skeleton Card can produce various layouts by excluding certain areas or elements to allow the creation of a variety of cards based upon the same Component initially in a similar way like the standard [Card](/components/card) does.
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## Usage
+
+When creating layouts with multiple cards, avoid combining standard and skeleton cards. Data is either present for all cards, or for none of them, thus the two types should not be used within the same grid layout.
+
+| Do                                                                         | Don't                                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| <Image src={img18} densities={[1, 2]} width={Math.round(img18.width / 2)} alt="" class="responsive-img" /> | <Image src={img19} densities={[1, 2]} width={Math.round(img19.width / 2)} alt="" class="responsive-img" /> |
+
+## Additional Resources
+
+Related topics:
+
+- [Card](/components/card)
+  <div class="divider--half"></div>
+
+Our community is active and always welcoming to new ideas.

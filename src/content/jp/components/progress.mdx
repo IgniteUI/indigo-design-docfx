@@ -1,0 +1,105 @@
+---
+title: Progress - デザイン システム コンポーネント
+description: Progress コンポーネントは、タスクの状態、進捗、完了をビジュアルで示すインジケーターです。
+keywords: デザイン システム, デザイン システム UX, UI キット, Figma, Figma to Angular, Figma からコードをエクスポート, Figma to HTML, Figma HTML, Figma UI キット, Ignite UI for Angular, Angular, Angular デザイン システム, Angular 用のデザイン キット
+---
+
+import { Image } from 'astro:assets';
+import img1 from '@images/progress_demo@2x.png';
+import img2 from '@images/progress_circular_determinate@2x.png';
+import img3 from '@images/progress_linear_determinate@2x.png';
+import img4 from '@images/progress_circular_indeterminate@2x.png';
+import img5 from '@images/progress_linear_indeterminate@2x.png';
+import img6 from '@images/progress_default@2x.png';
+import img7 from '@images/progress_info@2x.png';
+import img8 from '@images/progress_success@2x.png';
+import img9 from '@images/progress_warn@2x.png';
+import img10 from '@images/progress_danger@2x.png';
+import img11 from '@images/progress_circular-progress-amount@2x.png';
+import img12 from '@images/progress_linear-progress-amount@2x.png';
+import img13 from '@images/progress_linearstripes@2x.png';
+import img14 from '@images/progress_striped@2x.png';
+import img15 from '@images/progress_clear@2x.png';
+import img16 from '@images/progress_twocolor@2x.png';
+import img17 from '@images/progress_do1@2x.png';
+import img18 from '@images/progress_dont1@2x.png';
+import img19 from '@images/progress_do2@2x.png';
+import img20 from '@images/progress_dont2@2x.png';
+import img21 from '@images/progress_do3@2x.png';
+import img22 from '@images/progress_dont3@2x.png';
+
+# Progress (プログレス)
+
+Progress コンポーネントは、タスクの進行状況について明確に示し、長くかかるタスクの完了予測を示します。また、正確な完了時刻がわからないシナリオや、注文の履行やファイルのアップロード / ダウンロードなどの一連の小さなタスクの完了に応じて、より大きなワークフローがある場合にも非常に効果的です。Progress コンポーネントは、[Ignite UI for Angular Linear Progress コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/linear_progress.html)および [Ignite UI for Angular Circular Progress コンポーネント](https://jp.infragistics.com/products/ignite-ui-angular/angular/components/circular_progress.html)と視覚的に同じものです。
+
+## Progress のデモ
+
+<Image src={img1} densities={[1, 2]} width={Math.round(img1.width / 2)} alt="" class="responsive-img" />
+
+## 形状とタイプ
+
+進行状況インジケーターは、アプリの読み込み、フォームの送信、更新の保存など、進行中のプロセスのステータスをユーザーに通知します。Progress は、さまざまなユースケースとレイアウト要件に適合する 2 つのレイアウト形状をサポートしています: **Circular Bar** と **Linear Bar**。これらの各レイアウトには、進行のタイプの追加の選択が付属しています: **Determinate (確定)** および **Indeterminate (不確定)**。
+
+- **Determinate** インジケーターは、既知の期間または予想される完了時間を持つタスクまたはプロセスの進行状況を示します。
+- **Indeterminate** インジケーターは、プロセスが進行中であることを示しますが、正確な時間や進行状況は不明です。
+
+<Image src={img2} densities={[1, 2]} width={Math.round(img2.width / 2)} alt="" class="responsive-img" />
+<Image src={img3} densities={[1, 2]} width={Math.round(img3.width / 2)} alt="" class="responsive-img" />
+<Image src={img4} densities={[1, 2]} width={Math.round(img4.width / 2)} alt="" class="responsive-img" />
+<Image src={img5} densities={[1, 2]} width={Math.round(img5.width / 2)} alt="" class="responsive-img" />
+
+## 状態
+
+Progress は、以下のプリセット カラーの組み合わせの 1 つを使用できます。
+
+- **Default**: デフォルトで基本原色を利用します。
+- **Info**: `info` テーマ カラーを使用して進行状況を表示
+- **Success**: `success` テーマの色を使用して進行状況を表示します。
+- **Warn**: `warn` テーマの色を使用して進行状況を表示します。
+- **Danger**: `error` テーマ カラーを使用して進行状況を表示
+
+<Image src={img6} densities={[1, 2]} width={Math.round(img6.width / 2)} alt="" class="responsive-img" />
+<Image src={img7} densities={[1, 2]} width={Math.round(img7.width / 2)} alt="" class="responsive-img" />
+<Image src={img8} densities={[1, 2]} width={Math.round(img8.width / 2)} alt="" class="responsive-img" />
+<Image src={img9} densities={[1, 2]} width={Math.round(img9.width / 2)} alt="" class="responsive-img" />
+<Image src={img10} densities={[1, 2]} width={Math.round(img10.width / 2)} alt="" class="responsive-img" />
+
+## Progress の量
+
+確定タイプの Progress を使用する場合、6 種類のパーセント値を Value として選択できます。Figma では、右側のサイドバーにある `Value` プロパティからバリアントを選択できます。
+
+<Image src={img11} densities={[1, 2]} width={Math.round(img11.width / 2)} alt="" class="responsive-img" />
+<Image src={img12} densities={[1, 2]} width={Math.round(img12.width / 2)} alt="" class="responsive-img" />
+
+## ストライプ
+
+Progress コンポーネントに Linear Bar レイアウト形状を使用する場合、Fill 領域のストライプの追加オプションが付属します。Stripes を削除するには、Figma の `Striped` ブール値プロパティを使用します。
+
+<Image src={img13} densities={[1, 2]} width={Math.round(img13.width / 2)} alt="" class="responsive-img" />
+
+## スタイル設定
+
+Progress コンポーネントは、テキストの色、太さ、および位置をカスタマイズするためのさまざまなオプションがあり、高い自由度を持つスタイリングが可能です。さらに、Progress、Base、Stripes、Fill、および Track の色を必要に応じて調整できるため、あらゆるデザイン スキームにシームレスに統合できます。
+
+<Image src={img14} densities={[1, 2]} width={Math.round(img14.width / 2)} alt="" class="responsive-img" />
+<Image src={img15} densities={[1, 2]} width={Math.round(img15.width / 2)} alt="" class="responsive-img" />
+<Image src={img16} densities={[1, 2]} width={Math.round(img16.width / 2)} alt="" class="responsive-img" />
+
+## 使用方法
+
+Circular Bar は常にテキスト ラベルの実際の値を使用し、Linear Bar は一般的な文字列をユーザーに表示するのではなく、残りの時間とファイルに基づいてタスクの完了状況の正確な予測を提供します。ただし、両方のバーに不確定バリアントを使用して、確実で明確な完了時間を表示せずに Progress を表示することができます。
+
+| 良い例                                                                             | 悪い例                                                                                 |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| <Image src={img17} densities={[1, 2]} width={Math.round(img17.width / 2)} alt="" class="responsive-img" /> | <Image src={img18} densities={[1, 2]} width={Math.round(img18.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img19} densities={[1, 2]} width={Math.round(img19.width / 2)} alt="" class="responsive-img" /> | <Image src={img20} densities={[1, 2]} width={Math.round(img20.width / 2)} alt="" class="responsive-img" /> |
+| <Image src={img21} densities={[1, 2]} width={Math.round(img21.width / 2)} alt="" class="responsive-img" /> | <Image src={img22} densities={[1, 2]} width={Math.round(img22.width / 2)} alt="" class="responsive-img" /> |
+
+## その他のリソース
+
+関連トピック:
+
+- [AV Player パターン](/patterns/av)
+  <div class="divider--half"></div>
+
+コミュニティに参加して新しいアイデアをご提案ください。
