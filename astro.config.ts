@@ -27,8 +27,8 @@ if (!['en', 'jp'].includes(lang)) throw new Error(`Invalid DOCS_LANG "${lang}"`)
 
 export const BASE = '/products/indigo-design/help';
 const HOSTS = {
-  en: { development: 'http://localhost:4321', staging: 'https://astro-staging.infragistics.com', production: 'https://www.infragistics.com' },
-  jp: { development: 'http://localhost:4321', staging: 'https://astro-staging-jp.infragistics.com', production: 'https://jp.infragistics.com' },
+  en: { development: 'http://localhost:4321', staging: 'https://staging.infragistics.com', production: 'https://www.infragistics.com' },
+  jp: { development: 'http://localhost:4321', staging: 'https://jp.staging.infragistics.com', production: 'https://jp.infragistics.com' },
 };
 const site = `${HOSTS[lang][mode]}${BASE}`;
 

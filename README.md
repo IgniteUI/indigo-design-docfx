@@ -33,11 +33,11 @@ npm run check:built          # every internal and relative link and image resolv
 | `src/config/site.<lang>.json` | The three docs-bar links (How to Buy, Sign In, Sign Up For Free) and the GTM container per environment |
 | `src/images/shared/` | The image sources, used by both languages (1,117 files, 54 MB). Paths are lower-case (S3 is case-sensitive) |
 | `src/images/jp/` | The Japanese screenshots that differ from the English ones; they win in the Japanese build |
-| `src/pages/` | The page route, the sitemap, the help root (redirects to getting-started) and the 404 page |
+| `src/pages/` | The page route, the sitemap, the help root (redirects to getting-started) and the 404 page (shown by `npm run preview`; on www and jp the site's own 404 page answers, from CloudFront) |
 | `src/components/` | The docs bar and the per-page head (canonical, hreflang, JSON-LD) |
 | `integrations/indigo-site.ts` | Resolves `@images/…` (Japanese override first), sets `<html lang>`, puts the GTM `<noscript>` right after `<body>`, adds the Japanese banner, and works around the package gaps below |
 | `ig-chrome/` | The header/footer snapshot (`staging/`, `production/`) |
-| `scripts/` | The preview server, the built-site check, the chrome sync, the deploy's prune plan |
+| `scripts/` | The preview server, the built-site check, the chrome sync |
 
 ### Writing a page
 
@@ -78,53 +78,34 @@ Use inline links to other pages (`[text](/prototyping/workspaces)`): the link pl
 rewrite reference-style definitions (`[id]: page.md`), and `check:built` reports any link to a
 `.md` file.
 
-### Dev server speed
-
-The sidebar, search and "On this page" are web components. The package hides them until their
-script has run (`:not(:defined) { opacity: 0 }`), so until then a page shows only its header, docs
-bar and text. Three things made that wait long in dev, all fixed in `astro.config.ts`:
-
-- `igniteui-webcomponents` was served as ~1,100 separate files (the package imports it from raw
-  `.astro` files, which Vite doesn't scan): it is pre-bundled (`optimizeDeps.include`).
-- Astro's page-transition modules were found only on the first request, so Vite re-bundled and
-  reloaded the page: they are pre-bundled too.
-- Vite held the first request ~3 seconds while it scanned the project: `optimizeDeps.noDiscovery`.
-  A new client-side dependency must now be added to `optimizeDeps.include` by hand.
-
-A page now appears complete in under a second. The first page after `npm run dev` still takes
-about 4 seconds (the package's Sass theme compiles once per server start). Built pages show the
-sidebar in about 0.5 seconds.
 
 ## Hosting: S3 and CloudFront
 
-`build.format: 'directory'` and `trailingSlash: 'never'`, as the main site:
-`getting-started/index.html` is served at `/products/indigo-design/help/getting-started` by the
-CloudFront index-rewrite function.
+The help deploys as the Ignite UI docs do. Builds:
+`.github/workflows/deploy.yml` builds each language on `vNext` (staging) and `master`
+(production) on its own (`_deploy-site.yml`), checks it, uploads it as an artifact
+(`site-indigo-en`, `site-indigo-jp`) and sends a `repository_dispatch`
+to the internal `igniteui-actions`, with the GitHub App. There, `indigo-design-docs-cd.yml` checks this run (repository,
+workflow file, branch, event), signs in to AWS with OIDC, uploads to
+`<en|jp>/products/indigo-design/help/` in the docs bucket, invalidates, and then deletes what the
+build no longer has.
 
-`.github/workflows/deploy.yml` builds both languages and syncs each to
-`s3://<bucket>/products/indigo-design/help/`: `vNext` → staging, `master` → production. **The
-help must not share a bucket root with the marketing site**: that site's deploy runs
-`aws s3 sync dist/ s3://<bucket> --delete` over the whole bucket and would delete this prefix.
-It needs its own bucket or origin, and a CloudFront behaviour for `/products/indigo-design/help*`
-(today that path goes to the old IIS server). The secrets it needs are listed at the top of the
-workflow; until they are set, it builds without deploying. Each language deploys only to its own
-bucket. Fingerprinted files (`_astro/`, `_ig-chrome/`, Pagefind's index, fragments and
-`.pf_meta`) go up first, HTML last, so a deploy never removes a file that a cached page or search
-index still uses. Fingerprinted files a build no longer uses are deleted a week after that build (`scripts/prune-plan.mjs`, state in `s3://<bucket>/_deploy-state/`). Only `master` and `vNext` deploy, one deploy per environment at a time.
+The staging hosts in `astro.config.ts` are the docs' (`staging.infragistics.com`,
+`jp.staging.infragistics.com`): igniteui-actions checks every sitemap URL against them.
 
 ### Redirects
 
-Redirects live only in CloudFront, never in this repo. The pages have no `.html` addresses, and
-App Builder's old help pages are redirected by App Builder's own rules (to www.appbuilder.dev). Two
-rules, 301, on www and jp.infragistics.com alike:
+Redirects live only in CloudFront, never in this repo.
 
-| From | To |
-|---|---|
-| `/products/indigo-design/help`, `…/help/`, `…/help/index` | `/products/indigo-design/help/getting-started` |
-| `/indigo-docfx/<page>` (the old physical folder, which also served every page) | `/products/indigo-design/help/<page>` |
 
-The help root also has a page of its own, `src/pages/index.astro`, so that `npm run dev` and
-`npm run preview` open Getting Started without CloudFront.
+| From | To | Where |
+|---|---|---|
+| `/products/indigo-design/help`, `…/help/`, `…/help/index` | `/products/indigo-design/help/getting-started` | www, jp |
+| `…/help/<page>/`, `…/help/<page>.html`, `…/help/<page>/index[.html]` | `/products/indigo-design/help/<page>` | www, jp |
+| `/indigo-docfx/<page>[.html]` (the old physical folder, which also served every page) | `/products/indigo-design/help/<page>` | www only |
+
+`npm run preview` follows the same rules. The help root also has a page of its own,
+`src/pages/index.astro`, so that `npm run dev` opens Getting Started without CloudFront.
 
 ## The header and footer
 
@@ -132,46 +113,11 @@ The help root also has a page of its own, `src/pages/index.astro`, so that `npm 
 otherwise. `ig-chrome/staging` starts as a copy of production; astro-staging is reachable only
 from the office.
 
-To keep them current, the marketing site's deploy has to open the sync pull requests here.
-That means adding this repository to the `sync-chrome` matrix in Marketing-Infragistics
-`.github/workflows/deploy.yml`, and installing the chrome-sync GitHub App on it:
+Refresh them by hand: `npm run chrome:sync:production` (and `chrome:sync:staging` from the office
+network). An automatic sync from the marketing site's deploy is not planned for now.
 
-```yaml
-          - owner: IgniteUI
-            repo: indigo-design-documentation
-            base: vNext
-```
+**Japanese pages use the English header and footer.**.
 
-By hand: `npm run chrome:sync:production` (and `chrome:sync:staging` from the office network).
-
-**Japanese pages use the English header and footer.** For Japanese builds the package would skip
-the export and fetch `jp.infragistics.com/navigation`, which now returns 404 (the live Japanese
-Ignite UI docs have no header because of it). So `astro.config.ts` passes `navLang: 'en'` to the
-package for both languages; the page language (`<html lang="ja">`, labels, banner) comes from
-`DOCS_LANG`.
-
-Cookie consent (English): the deny-all default, `consent-bootstrap.js`, GTM, then the banner,
-as Marketing-Infragistics `docs/CONSENT-EMBEDDING.md` describes, loaded from www in every build,
-local ones included (astro-staging answers only on the office network). The footer's Cookie Settings
-button is enabled. **Japanese pages load GTM (the Japanese container) with no consent engine,** as
-the DocFX site did. Its tags fire, the Twitter pixel among them, and the footer's Cookie Settings
-link stays hidden. Whether Japanese should load the www consent engine too is open.
-
-Analytics: moving between pages doesn't reload the page (Astro's ClientRouter), so each one is
-reported to GTM as `{ event: 'trackSPAPageview', pagePath, pageTitle }`, the event the DocFX site
-sent for the same case; the containers' existing triggers keep working.
-
-## Security
-
-- `npm audit` is clean. `igniteui-theming` 29 depends on a `zod` with a known memory-exhaustion
-  bug (GHSA-mrhx-c7xc-m3w5), used only by its MCP server, which this site never runs; an
-  `overrides` entry in `package.json` puts it on a fixed `zod` 4. Drop it once
-  `igniteui-astro-components` allows a newer `igniteui-theming`.
-- Third-party actions are pinned to a commit (`aws-actions/configure-aws-credentials`).
-- CodeQL flags `scripts/chrome-sync.mjs` for writing fetched data to files
-  (`js/http-to-file-access`). That is its job: it writes the marketing site's header and footer
-  after validating them with the package's `parseFragment()`. The same alerts are dismissed as
-  "won't fix" in `api-docs` and `igniteui-documentation`.
 
 ## Gaps in igniteui-astro-components 1.8.1 this project works around
 

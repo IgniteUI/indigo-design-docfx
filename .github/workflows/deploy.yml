@@ -1,149 +1,43 @@
 name: Deploy
 
-# vNext deploys to staging, master to production (the branches the Azure DevOps
-# pipelines of indigo-design-docfx used).
-#
-# The help is served from S3 behind CloudFront at /products/indigo-design/help.
-# It must NOT share a bucket root with the marketing site: that site's deploy
-# runs `aws s3 sync dist/ s3://<bucket> --delete` over the whole bucket and would
-# delete this prefix. Give it its own bucket (or origin) and a CloudFront
-# behaviour for /products/indigo-design/help*, with the same index-rewrite
-# function as the main site, so /x is served from /x/index.html.
-#
-# Each GitHub environment (staging, production) needs:
-#   secrets.AWS_DEPLOY_ROLE_ARN            role allowed to write the buckets and invalidate
-#   secrets.S3_BUCKET_NAME                 bucket for www (English)
-#   secrets.CLOUDFRONT_DISTRIBUTION_ID     www distribution
-#   secrets.S3_BUCKET_NAME_JP              bucket for jp.infragistics.com (Japanese)
-#   secrets.CLOUDFRONT_DISTRIBUTION_ID_JP  jp distribution
-# A language whose bucket secret is empty is built but not deployed.
-# The role needs s3:ListBucket, GetObject, PutObject and DeleteObject on the bucket
-# (the prune keeps its state in s3://<bucket>/_deploy-state/), and
-# cloudfront:CreateInvalidation on the distribution.
 
 on:
   push:
     branches: [master, vNext]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  id-token: write
+permissions: {}
 
-# One deploy per environment at a time: both write the same bucket prefix. Other branches
-# get a group of their own, so a manual run there (which deploys nothing) can't cancel a
-# queued vNext or master deploy.
+# One run per branch at a time, so a branch's pushes dispatch in order. A newer run waits for
+# the running one and replaces any older one still waiting; it includes that one's changes.
 concurrency:
-  group: deploy-${{ (github.ref_name == 'master' && 'production') || (github.ref_name == 'vNext' && 'staging') || github.ref_name }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    # Only master and vNext deploy; a manual run on any other branch does nothing.
-    if: github.ref_name == 'master' || github.ref_name == 'vNext'
-    runs-on: ubuntu-latest
-    environment: ${{ github.ref_name == 'master' && 'production' || 'staging' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        lang: [en, jp]
-    env:
-      MODE: ${{ github.ref_name == 'master' && 'production' || 'staging' }}
-      PREFIX: products/indigo-design/help
-      # Per language with no fallback: `a && b || c` would hand jp the English bucket
-      # whenever the jp secret is empty, and its --delete would replace the English help.
-      BUCKET: ${{ matrix.lang == 'jp' && secrets.S3_BUCKET_NAME_JP || matrix.lang == 'en' && secrets.S3_BUCKET_NAME || '' }}
-      DISTRIBUTION: ${{ matrix.lang == 'jp' && secrets.CLOUDFRONT_DISTRIBUTION_ID_JP || matrix.lang == 'en' && secrets.CLOUDFRONT_DISTRIBUTION_ID || '' }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '24'
-          cache: npm
-      - run: npm ci
-      - name: Build
-        run: npm run build:${MODE}:${{ matrix.lang }}
-      - name: Check links and images
-        run: node scripts/check-built.mjs ${{ matrix.lang }}
+  en:
+    # igniteui-actions finds this language's job as "en / Dispatch the deploy": keep the name.
+    name: en
+    # Only vNext (staging) and master (production) deploy; a run on any other ref does nothing.
+    if: github.ref == 'refs/heads/vNext' || github.ref == 'refs/heads/master'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_deploy-site.yml
+    with:
+      lang: en
+    secrets:
+      IGNITEUI_GITHUB_APP_CLIENT_ID: ${{ secrets.IGNITEUI_GITHUB_APP_CLIENT_ID }}
+      IGNITEUI_GITHUB_APP_PRIVATE_KEY: ${{ secrets.IGNITEUI_GITHUB_APP_PRIVATE_KEY }}
 
-      - name: Configure AWS credentials
-        if: env.BUCKET != ''
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
-        with:
-          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: us-east-1
-
-      # Order matters: new fingerprinted files first, then the files that point at them,
-      # HTML last. Fingerprinted files (_astro, which holds every image as WebP or GIF,
-      # _ig-chrome/<build>, the pagefind fragments, index, filters and pf_meta) are
-      # immutable and are not deleted here: cached HTML and a cached pagefind-entry.json keep
-      # using the previous build's files during and after a deploy ("Prune" removes them a
-      # week after a build stops using them). HTML, XML, JSON and text change under the same
-      # name, so they are revalidated. The second pass takes every file the other passes
-      # don't (favicon, anything added to public/). Every --delete is scoped to this site's
-      # prefix and to the files its own filters match.
-      - name: Sync to S3
-        if: env.BUCKET != ''
-        shell: bash
-        run: |
-          DEST="s3://${BUCKET}/${PREFIX}"
-          aws s3 sync dist/${{ matrix.lang }}/ "$DEST" --size-only \
-            --cache-control "max-age=31536000,public,immutable" \
-            --exclude "*" --include "_astro/*" --include "_ig-chrome/*" \
-            --include "pagefind/fragment/*" --include "pagefind/index/*" \
-            --include "pagefind/filter/*" --include "pagefind/*.pf_meta"
-          aws s3 sync dist/${{ matrix.lang }}/ "$DEST" --delete \
-            --cache-control "max-age=86400,public" \
-            --exclude "_astro/*" --exclude "_ig-chrome/*" --exclude "pagefind/*" --exclude "scripts/*" \
-            --exclude "*.html" --exclude "*.xml" --exclude "*.json" --exclude "*.txt" --exclude "*.md"
-          aws s3 sync dist/${{ matrix.lang }}/ "$DEST" --delete \
-            --cache-control "max-age=300,public" \
-            --exclude "*" --include "pagefind/*" --exclude "pagefind/fragment/*" --exclude "pagefind/index/*" \
-            --exclude "pagefind/filter/*" --exclude "pagefind/*.pf_meta" \
-            --include "*.json" --include "scripts/*"
-          aws s3 sync dist/${{ matrix.lang }}/ "$DEST" --delete \
-            --cache-control "max-age=300,public" --content-type "text/plain; charset=utf-8" \
-            --exclude "*" --include "*.txt" --include "*.md"
-          aws s3 sync dist/${{ matrix.lang }}/ "$DEST" --delete \
-            --cache-control "no-cache" \
-            --exclude "*" --include "*.html" --include "*.xml"
-
-      - name: Invalidate CloudFront
-        if: env.BUCKET != '' && env.DISTRIBUTION != ''
-        run: |
-          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" \
-            --paths "/${PREFIX}" "/${PREFIX}/*" --query 'Invalidation.Id' --output text
-
-      # Fingerprinted files from earlier builds, deleted a week after a build stopped using
-      # them (scripts/prune-plan.mjs). When each file was first found unused is kept in a
-      # state file outside the site's prefix, so the HTML sync's --delete never touches it.
-      # The upload date can't be used: an old file a build has just dropped would go at once.
-      # shell: bash turns on pipefail, so a failed listing fails the step.
-      - name: Prune superseded fingerprinted files
-        if: env.BUCKET != ''
-        shell: bash
-        run: |
-          STATE="s3://${BUCKET}/_deploy-state/${PREFIX//\//-}.json"
-          : > keys.txt
-          for dir in _astro _ig-chrome pagefind; do
-            aws s3api list-objects-v2 --bucket "$BUCKET" --prefix "${PREFIX}/${dir}/" \
-              --query 'Contents[].Key' --output text > part.txt
-            tr '\t' '\n' < part.txt | { grep -v -e '^None$' -e '^$' || true; } >> keys.txt
-          done
-          # No state yet only when the object is missing (404); any other error fails the step,
-          # or every file's clock would restart on each deploy and nothing would ever go.
-          if err=$(aws s3 cp "$STATE" state.json 2>&1); then :
-          elif grep -qE '\(404\)|Not Found|NoSuchKey' <<< "$err"; then echo '{}' > state.json
-          else echo "$err" >&2; exit 1; fi
-          node scripts/prune-plan.mjs --dist "dist/${{ matrix.lang }}" --prefix "$PREFIX" \
-            --keys keys.txt --state state.json --days 7 > delete.txt
-          # Batches of up to 1000 keys per request.
-          split -l 1000 delete.txt batch-
-          for batch in batch-*; do
-            [ -s "$batch" ] || continue
-            node -e 'const keys=require("fs").readFileSync(process.argv[1],"utf8").split("\n").filter(Boolean);process.stdout.write(JSON.stringify({Objects:keys.map((Key)=>({Key})),Quiet:true}))' "$batch" > batch.json
-            failed=$(aws s3api delete-objects --bucket "$BUCKET" --delete file://batch.json --query 'Errors' --output text)
-            if [ -n "$failed" ] && [ "$failed" != "None" ]; then echo "$failed" >&2; exit 1; fi
-          done
-          aws s3 cp state.json "$STATE" --cache-control no-cache
-          echo "Deleted $(wc -l < delete.txt) superseded file(s); $(node -p "Object.keys(require('./state.json')).length") waiting out their week."
+  jp:
+    # igniteui-actions finds this language's job as "jp / Dispatch the deploy": keep the name.
+    name: jp
+    if: github.ref == 'refs/heads/vNext' || github.ref == 'refs/heads/master'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_deploy-site.yml
+    with:
+      lang: jp
+    secrets:
+      IGNITEUI_GITHUB_APP_CLIENT_ID: ${{ secrets.IGNITEUI_GITHUB_APP_CLIENT_ID }}
+      IGNITEUI_GITHUB_APP_PRIVATE_KEY: ${{ secrets.IGNITEUI_GITHUB_APP_PRIVATE_KEY }}
